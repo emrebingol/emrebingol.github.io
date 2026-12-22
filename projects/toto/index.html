@@ -108,7 +108,7 @@ if(rec){
   <p class="ozet"><b>${esc(on.kolon)} kolon · ${tl(on.tutar)}</b> · 12+ ihtimali ${p1(on.p12)} · tutarsa tipik ikramiye ~${tl(Math.round(on.ortanca/50)*50)}</p>
   <ol>${ms.map(m=>`<li class="${m.rec.length>1?"cok":""}"><small>${esc(m.no)}</small><b>${esc(m.rec.split("").join("-"))}</b></li>`).join("")}</ol>
   ${on.eksikOran?`<p>${esc(on.eksikOran)} maçın oranı henüz yok; onlarda ihtimal oynanma yüzdesinden kabaca tahmin edildi.</p>`:""}
-  <p>Kupon oranlar değiştikçe güncellenir, son hali kapanış günü çıkar. Çoğu hafta tutmaz: geçmiş 7 haftalık testte hiç 12 yapamadı.</p>`;
+  <p>Kupon oranlar değiştikçe güncellenir, son hali kapanış günü çıkar. Çoğu hafta tutmaz: geçmiş 14 haftalık testte 3 kez 12+ yaptı, ama yatırılan 6.720 TL’nin yalnızca 344 TL’si geri geldi.</p>${on.yuzdeSupheli?"<p><b>Bu haftanın oynanma yüzdeleri bozuk görünüyor;</b> kupon yalnızca oranlara göre kuruldu.</p>":""}`;
 }
 let byVal=false;
 function draw(){

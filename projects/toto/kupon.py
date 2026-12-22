@@ -2,7 +2,8 @@
 """Spor Toto kupon iyileştirici.
 Kullanım: python3 kupon.py data.json   -> data.json içine "oneri" yazar, özet basar.
 İhtimal = bahis oranlarından (marj orantılı çıkarılır). Oran yoksa oynanma yüzdesinden kaba tahmin (tahmini=true).
-Kalabalık = oynanma^1.43 (6 haftanın gerçek kazanan sayılarına oturtuldu)."""
+Kalabalık = oynanma^1.43 (6 haftanın gerçek kazanan sayılarına oturtuldu).
+Yüzdeler oranlarla çok uyumsuzsa (2026-27 17. ve 20. haftalar gibi bozuk veri) yüzdeler yok sayılır, yalnızca tutma ihtimaline göre kupon kurulur."""
 import sys,json,numpy as np
 KAPPA,RHO,US=1.43,0.75,0.64          # kalabalık keskinliği, havuz/satış, yüzde->ihtimal üssü
 PAY={12:.20,13:.17,14:.18,15:.45}    # 13. haftadan beri havuz payları (resmi ikramiyelerden çözüldü)
@@ -23,6 +24,12 @@ def kalabalik(oyn,P):
         a=np.maximum(np.array(q,float),.005) if q and all(x is not None for x in q) else p**(1/US)
         a=(a/a.sum())**KAPPA;C.append(a/a.sum())
     return np.array(C)
+def uyumsuzluk(oran,oyn):
+    v=[]                              # sağlam haftalarda 0,03-0,09; bozuk 20. haftada 0,41
+    for o,q in zip(oran,oyn):
+        if o and q and all(x and x>1 for x in o) and all(x is not None for x in q):
+            a=1/np.array(o,float);a/=a.sum();b=np.maximum(np.array(q,float),.01);b/=b.sum();v.append(float((a*np.log(a/b)).sum()))
+    return float(np.mean(v)) if len(v)>=5 else None
 class Sim:
     def __init__(s,P,C,havuz,devir=0,pay=PAY,n=60000,seed=1):
         r=np.random.default_rng(seed);s.P=P
@@ -78,12 +85,17 @@ def oner(P,C,havuz,devir=0,maxk=50,teta=.85,pay=PAY,n=40000):
 def yaz(k): return ["".join(AD[j] for j in a) for a in k]
 def main(yol):
     D=json.load(open(yol,encoding="utf-8"));m=D["maclar"]
-    P,T=ihtimal([x.get("oran") for x in m],[x.get("oyn") for x in m]);C=kalabalik([x.get("oyn") for x in m],P)
+    oran=[x.get("oran") for x in m];oyn=[x.get("oyn") for x in m]
+    u=uyumsuzluk(oran,oyn);sup=u is not None and u>.2
+    if sup: oyn=[None]*len(m)
+    P,T=ihtimal(oran,oyn);C=kalabalik(oyn,P)
     dv=float(D.get("devir") or 0);hv=float(D.get("havuzTahmini") or 100e6);maxk=int(float(D.get("butce") or 500)//float(D.get("kolonFiyat") or 10))
-    k,tut=oner(P,C,hv,dv,maxk);S=Sim(P,C,hv,dv,n=400000,seed=99);r=S.ev(k,True)
-    D["oneri"]={"secim":yaz(k),"kolon":kolon(k),"tutar":kolon(k)*float(D.get("kolonFiyat") or 10),"p12":round(r["p12"],4),"p13":round(r["p13"],4),"p14":round(r["p14"],5),"p15":round(r["p15"],6),"ortanca":round(r["med"]),"evKucuk":round(r["ev"]-r["ev15"]),"ev":round(r["ev"]),"ihtimal":[[round(float(x),3) for x in p] for p in P],"tahmini":T,"eksikOran":int(sum(T))}
+    k,tut=oner(P,C,hv,dv,maxk)
+    if sup: k=tut
+    S=Sim(P,C,hv,dv,n=400000,seed=99);r=S.ev(k,True)
+    D["oneri"]={"secim":yaz(k),"kolon":kolon(k),"tutar":kolon(k)*float(D.get("kolonFiyat") or 10),"p12":round(r["p12"],4),"p13":round(r["p13"],4),"p14":round(r["p14"],5),"p15":round(r["p15"],6),"ortanca":round(r["med"]),"evKucuk":round(r["ev"]-r["ev15"]),"ev":round(r["ev"]),"ihtimal":[[round(float(x),3) for x in p] for p in P],"tahmini":T,"eksikOran":int(sum(T)),"yuzdeSupheli":sup}
     s=json.dumps({a:b for a,b in D.items() if a!="maclar"},ensure_ascii=False)[:-1]+',"maclar":[\n'+",\n".join(json.dumps(x,ensure_ascii=False) for x in m)+"\n]}\n"
     json.loads(s);open(yol,"w",encoding="utf-8").write(s)
-    o=D["oneri"];print(o["kolon"],"kolon",o["tutar"],"TL | 12+ %.1f%%"%(100*o["p12"]),"| oranı eksik maç:",o["eksikOran"])
+    o=D["oneri"];print(o["kolon"],"kolon",o["tutar"],"TL | 12+ %.1f%%"%(100*o["p12"]),"| oranı eksik maç:",o["eksikOran"],"| UYARI: oynanma yüzdeleri bozuk görünüyor, kullanılmadı" if sup else "")
     for x,a in zip(m,o["secim"]): print(x["no"],x["mac"],"→",a)
 if __name__=="__main__": main(sys.argv[1])
