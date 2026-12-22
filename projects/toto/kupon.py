@@ -1,0 +1,89 @@
+#!/usr/bin/env python3
+"""Spor Toto kupon iyileştirici.
+Kullanım: python3 kupon.py data.json   -> data.json içine "oneri" yazar, özet basar.
+İhtimal = bahis oranlarından (marj orantılı çıkarılır). Oran yoksa oynanma yüzdesinden kaba tahmin (tahmini=true).
+Kalabalık = oynanma^1.43 (6 haftanın gerçek kazanan sayılarına oturtuldu)."""
+import sys,json,numpy as np
+KAPPA,RHO,US=1.43,0.75,0.64          # kalabalık keskinliği, havuz/satış, yüzde->ihtimal üssü
+PAY={12:.20,13:.17,14:.18,15:.45}    # 13. haftadan beri havuz payları (resmi ikramiyelerden çözüldü)
+OPS=[(0,),(1,),(2,),(0,1),(0,2),(1,2),(0,1,2)]
+AD="1X2"
+def ihtimal(oran,oyn):
+    P=[];T=[]
+    for o,q in zip(oran,oyn):
+        ok=o and len(o)==3 and all(x and x>1 for x in o)
+        if ok: a=1/np.array(o,float)
+        elif q and all(x is not None for x in q): a=np.maximum(np.array(q,float),.005)**US
+        else: a=np.array([.445,.245,.31])
+        P.append(a/a.sum());T.append(not ok)
+    return np.array(P),T
+def kalabalik(oyn,P):
+    C=[]
+    for q,p in zip(oyn,P):
+        a=np.maximum(np.array(q,float),.005) if q and all(x is not None for x in q) else p**(1/US)
+        a=(a/a.sum())**KAPPA;C.append(a/a.sum())
+    return np.array(C)
+class Sim:
+    def __init__(s,P,C,havuz,devir=0,pay=PAY,n=60000,seed=1):
+        r=np.random.default_rng(seed);s.P=P
+        u=r.random((n,15));s.y=(u[:,:,None]>P.cumsum(1)[None,:,:2]).sum(2)
+        c=C[np.arange(15),s.y];d=np.zeros((5,n));d[0]=1   # d[j]: j yanlış
+        for i in range(15):
+            q=c[:,i]
+            for j in (4,3,2,1): d[j]=d[j]*q+d[j-1]*(1-q)
+            d[0]*=q
+        N=havuz/(10*RHO);s.lam=N*d[:4]
+        s.pool=np.array([pay[15]*havuz+devir,pay[14]*havuz,pay[13]*havuz,pay[12]*havuz])
+    def ev(s,k,detay=False):
+        M=np.zeros((15,3),bool)
+        for i,a in enumerate(k): M[i,list(a)]=True
+        hit=M[np.arange(15),s.y];miss=15-hit.sum(1);ix=np.flatnonzero(miss<=3);h=hit[ix]
+        c=np.zeros((4,len(ix)));c[0]=1
+        for i,a in enumerate(k):
+            z=len(a);A=np.where(h[:,i],1.,0.);B=np.where(h[:,i],z-1.,z)
+            if z==1 and h[:,i].all(): continue
+            for j in (3,2,1): c[j]=c[j]*A+c[j-1]*B
+            c[0]=c[0]*A
+        L=s.lam[:,ix];g=np.where(c>0,c*s.pool[:,None]/(c+L),0)
+        g[0]=np.where(c[0]>0,s.pool[0]*(1-np.exp(-L[0]))/np.maximum(L[0],1e-12),0)
+        n=len(miss)
+        if not detay: return g.sum()/n
+        t=g.sum(0);return dict(ev=t.sum()/n,ev15=g[0].sum()/n,p12=len(ix)/n,p13=(miss<=2).mean(),p14=(miss<=1).mean(),p15=(miss==0).mean(),med=float(np.median(t)) if len(t) else 0)
+def p12(k,P):
+    d=[1.,0,0,0]
+    for i,a in enumerate(k):
+        h=sum(P[i][j] for j in a);m=1-h
+        d=[d[0]*h,d[1]*h+d[0]*m,d[2]*h+d[1]*m,d[3]*h+d[2]*m]
+    return sum(d)
+def kolon(k): return int(np.prod([len(a) for a in k]))
+def ara(f,k,maxk,taban=None):
+    """Yerel arama: tek maç ve ikili değişimler, ilk iyileşme."""
+    best=f(k);rng=np.random.default_rng(3);iyi=True
+    while iyi:
+        iyi=False
+        H=[((i,a),) for i in range(15) for a in OPS]+[((i,a),(j,b)) for i in range(15) for j in range(i) for a in OPS for b in OPS if len(a)*len(b)>1]
+        for t in rng.permutation(len(H)):
+            z=list(k)
+            for i,a in H[t]: z[i]=a
+            if z==list(k) or kolon(z)>maxk or (taban and not taban(z)): continue
+            v=f(z)
+            if v>best*(1+1e-6): best=v;k=z;iyi=True
+    return k
+def oner(P,C,havuz,devir=0,maxk=50,teta=.85,pay=PAY,n=40000):
+    bas=[(int(p.argmax()),) for p in P]
+    tut=ara(lambda k:p12(k,P),bas,maxk);t0=p12(tut,P)
+    if teta>=1: return tut,tut
+    S=Sim(P,C,havuz,devir,pay,n)
+    return ara(S.ev,tut,maxk,lambda k:p12(k,P)>=teta*t0),tut
+def yaz(k): return ["".join(AD[j] for j in a) for a in k]
+def main(yol):
+    D=json.load(open(yol,encoding="utf-8"));m=D["maclar"]
+    P,T=ihtimal([x.get("oran") for x in m],[x.get("oyn") for x in m]);C=kalabalik([x.get("oyn") for x in m],P)
+    dv=float(D.get("devir") or 0);hv=float(D.get("havuzTahmini") or 100e6);maxk=int(float(D.get("butce") or 500)//float(D.get("kolonFiyat") or 10))
+    k,tut=oner(P,C,hv,dv,maxk);S=Sim(P,C,hv,dv,n=400000,seed=99);r=S.ev(k,True)
+    D["oneri"]={"secim":yaz(k),"kolon":kolon(k),"tutar":kolon(k)*float(D.get("kolonFiyat") or 10),"p12":round(r["p12"],4),"p13":round(r["p13"],4),"p14":round(r["p14"],5),"p15":round(r["p15"],6),"ortanca":round(r["med"]),"evKucuk":round(r["ev"]-r["ev15"]),"ev":round(r["ev"]),"ihtimal":[[round(float(x),3) for x in p] for p in P],"tahmini":T,"eksikOran":int(sum(T))}
+    s=json.dumps({a:b for a,b in D.items() if a!="maclar"},ensure_ascii=False)[:-1]+',"maclar":[\n'+",\n".join(json.dumps(x,ensure_ascii=False) for x in m)+"\n]}\n"
+    json.loads(s);open(yol,"w",encoding="utf-8").write(s)
+    o=D["oneri"];print(o["kolon"],"kolon",o["tutar"],"TL | 12+ %.1f%%"%(100*o["p12"]),"| oranı eksik maç:",o["eksikOran"])
+    for x,a in zip(m,o["secim"]): print(x["no"],x["mac"],"→",a)
+if __name__=="__main__": main(sys.argv[1])
