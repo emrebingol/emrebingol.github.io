@@ -1,0 +1,17 @@
+{"prog":"24. Hafta · kapanış Cmt 26.12 15:30 · güncellendi 21.12 22:11 · 5 maçın oranı eksik","kolonFiyat":10,"maclar":[
+{"no":1,"mac":"Aston Villa – Leeds","zaman":"Cmt 15:30","oran":[2.55,3.59,2.91],"oyn":[0.52,0.32,0.17],"tercih":""},
+{"no":2,"mac":"Everton – Sunderland","zaman":"Cmt 18:00","oran":[1.88,3.4,3.8],"oyn":[0.6,0.33,0.08],"tercih":""},
+{"no":3,"mac":"Fulham – Brighton","zaman":"Cmt 18:00","oran":[4.08,3.76,1.99],"oyn":[0.1,0.37,0.53],"tercih":""},
+{"no":4,"mac":"Ipswich – Brentford","zaman":"Cmt 18:00","oran":[4.33,3.9,1.67],"oyn":[0.08,0.3,0.63],"tercih":""},
+{"no":5,"mac":"Tottenham – Bournemouth","zaman":"Cmt 18:00","oran":[2.15,3.4,3.1],"oyn":[0.58,0.33,0.1],"tercih":""},
+{"no":6,"mac":"Hull – Liverpool","zaman":"Cmt 20:30","oran":[4.75,4.33,1.55],"oyn":[0.1,0.34,0.57],"tercih":""},
+{"no":7,"mac":"Newcastle – Man City","zaman":"Cmt 23:00","oran":[3.8,4.0,1.77],"oyn":[0.14,0.3,0.57],"tercih":""},
+{"no":8,"mac":"Coventry – Chelsea","zaman":"Paz 17:00","oran":[4.2,4.1,1.7],"oyn":[0.19,0.09,0.72],"tercih":""},
+{"no":9,"mac":"Man Utd – Nottingham F.","zaman":"Paz 19:30","oran":[2.05,3.5,3.2],"oyn":[0.68,0.18,0.14],"tercih":""},
+{"no":10,"mac":"Crystal Palace – Arsenal","zaman":"Paz 22:00","oran":[7.0,4.2,1.42],"oyn":[0.06,0.17,0.77],"tercih":""},
+{"no":11,"mac":"Club Brugge – Charleroi","zaman":"Cmt 15:30","oran":[null,null,null],"oyn":[0.83,0.13,0.05],"tercih":""},
+{"no":12,"mac":"Kortrijk – Cercle Brugge","zaman":"Cmt 18:00","oran":[null,null,null],"oyn":[0.15,0.42,0.44],"tercih":""},
+{"no":13,"mac":"Standard – Union SG","zaman":"Cmt 22:45","oran":[null,null,null],"oyn":[0.12,0.34,0.55],"tercih":""},
+{"no":14,"mac":"Gent – Antwerp","zaman":"Paz 20:30","oran":[null,null,null],"oyn":[0.8,0.15,0.06],"tercih":""},
+{"no":15,"mac":"Mechelen – Zulte Waregem","zaman":"Paz 21:15","oran":[null,null,null],"oyn":[0.47,0.19,0.34],"tercih":""}
+]}
