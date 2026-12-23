@@ -1,0 +1,1842 @@
+[
+ {
+  "hafta": 11,
+  "mac": "Alanyaspor – Kocaelispor",
+  "sonuc": "2",
+  "oyn": [
+   43,
+   35,
+   23
+  ],
+  "oran": [
+   2.06,
+   3.14,
+   3.54
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 11,
+  "mac": "Eyüpspor – Kasımpaşa",
+  "sonuc": "2",
+  "oyn": [
+   12,
+   19,
+   70
+  ],
+  "oran": [
+   4.81,
+   3.61,
+   1.68
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 11,
+  "mac": "Gaziantep FK – Erzurumspor FK",
+  "sonuc": "2",
+  "oyn": [
+   52,
+   32,
+   17
+  ],
+  "oran": [
+   2.16,
+   3.21,
+   3.23
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 11,
+  "mac": "Samsunspor – Amed Sportif",
+  "sonuc": "2",
+  "oyn": [
+   26,
+   28,
+   47
+  ],
+  "oran": [
+   2.92,
+   3.38,
+   2.25
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 11,
+  "mac": "Konyaspor – Gençlerbirliği",
+  "sonuc": "1",
+  "oyn": [
+   54,
+   29,
+   18
+  ],
+  "oran": [
+   1.76,
+   3.48,
+   4.42
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 11,
+  "mac": "Göztepe – Çorum FK",
+  "sonuc": "1",
+  "oyn": [
+   45,
+   29,
+   27
+  ],
+  "oran": [
+   2.2,
+   3.42,
+   2.97
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 11,
+  "mac": "Beşiktaş – Başakşehir",
+  "sonuc": "1",
+  "oyn": [
+   83,
+   13,
+   5
+  ],
+  "oran": [
+   1.35,
+   5.04,
+   6.89
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 11,
+  "mac": "Ç.Rizespor – Trabzonspor",
+  "sonuc": "2",
+  "oyn": [
+   13,
+   20,
+   67
+  ],
+  "oran": [
+   3.81,
+   3.82,
+   1.78
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 11,
+  "mac": "Galatasaray – Fenerbahçe",
+  "sonuc": "1",
+  "oyn": [
+   48,
+   30,
+   23
+  ],
+  "oran": [
+   1.94,
+   3.76,
+   3.3
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 11,
+  "mac": "BVB Dortmund – Frankfurt",
+  "sonuc": "1",
+  "oyn": [
+   79,
+   14,
+   7
+  ],
+  "oran": [
+   1.38,
+   5.29,
+   6.55
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 11,
+  "mac": "Monaco – Lille",
+  "sonuc": "X",
+  "oyn": [
+   52,
+   31,
+   18
+  ],
+  "oran": [
+   1.89,
+   3.54,
+   3.96
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 11,
+  "mac": "Paris SG – Lyon",
+  "sonuc": "1",
+  "oyn": [
+   73,
+   16,
+   11
+  ],
+  "oran": [
+   1.32,
+   5.62,
+   7.98
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 11,
+  "mac": "Chelsea – Tottenham",
+  "sonuc": "2",
+  "oyn": [
+   71,
+   18,
+   12
+  ],
+  "oran": [
+   1.86,
+   3.87,
+   3.76
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 11,
+  "mac": "Barcelona – Real Madrid",
+  "sonuc": "2",
+  "oyn": [
+   55,
+   23,
+   23
+  ],
+  "oran": [
+   1.58,
+   5.65,
+   3.95
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 11,
+  "mac": "Napoli – Roma",
+  "sonuc": "X",
+  "oyn": [
+   27,
+   35,
+   39
+  ],
+  "oran": [
+   2.63,
+   3.26,
+   2.67
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 12,
+  "mac": "Konyaspor – Galatasaray",
+  "sonuc": "2",
+  "oyn": [
+   12,
+   22,
+   67
+  ],
+  "oran": [
+   5.11,
+   4.33,
+   1.52
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 12,
+  "mac": "Erzurumspor FK – Çorum FK",
+  "sonuc": "2",
+  "oyn": [
+   36,
+   32,
+   33
+  ],
+  "oran": [
+   2.68,
+   3.17,
+   2.52
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 12,
+  "mac": "Kocaelispor – Ç.Rizespor",
+  "sonuc": "X",
+  "oyn": [
+   43,
+   28,
+   30
+  ],
+  "oran": [
+   2.47,
+   3.3,
+   2.66
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 12,
+  "mac": "Fenerbahçe – Göztepe",
+  "sonuc": "2",
+  "oyn": [
+   73,
+   19,
+   8
+  ],
+  "oran": [
+   1.48,
+   4.47,
+   5.46
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 12,
+  "mac": "Amed Sportif – Eyüpspor",
+  "sonuc": "1",
+  "oyn": [
+   90,
+   7,
+   4
+  ],
+  "oran": [
+   1.28,
+   5.39,
+   9.28
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 12,
+  "mac": "Başakşehir – Samsunspor",
+  "sonuc": "1",
+  "oyn": [
+   66,
+   22,
+   13
+  ],
+  "oran": [
+   1.77,
+   3.77,
+   3.97
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 12,
+  "mac": "Trabzonspor – Gaziantep FK",
+  "sonuc": "1",
+  "oyn": [
+   92,
+   7,
+   2
+  ],
+  "oran": [
+   1.23,
+   6.22,
+   9.38
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 12,
+  "mac": "Kasımpaşa – Beşiktaş",
+  "sonuc": "X",
+  "oyn": [
+   13,
+   25,
+   63
+  ],
+  "oran": [
+   5.12,
+   4.38,
+   1.52
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 12,
+  "mac": "Gençlerbirliği – Alanyaspor",
+  "sonuc": "1",
+  "oyn": [
+   39,
+   31,
+   30
+  ],
+  "oran": [
+   2.62,
+   3.25,
+   2.53
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 12,
+  "mac": "Bayern – BVB Dortmund",
+  "sonuc": "X",
+  "oyn": [
+   77,
+   16,
+   7
+  ],
+  "oran": [
+   1.33,
+   5.81,
+   7.2
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 12,
+  "mac": "Chelsea – Man United",
+  "sonuc": "1",
+  "oyn": [
+   56,
+   25,
+   20
+  ],
+  "oran": [
+   2.16,
+   3.63,
+   3.07
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 12,
+  "mac": "Liverpool – Arsenal",
+  "sonuc": "2",
+  "oyn": [
+   32,
+   30,
+   39
+  ],
+  "oran": [
+   2.81,
+   3.53,
+   2.37
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 12,
+  "mac": "Ath. Bilbao – R. Sociedad",
+  "sonuc": "1",
+  "oyn": [
+   43,
+   27,
+   30
+  ],
+  "oran": [
+   1.94,
+   3.66,
+   3.69
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 12,
+  "mac": "Milan – Inter",
+  "sonuc": "1",
+  "oyn": [
+   25,
+   32,
+   44
+  ],
+  "oran": [
+   3.62,
+   3.5,
+   2.01
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 12,
+  "mac": "Juventus – Napoli",
+  "sonuc": "1",
+  "oyn": [
+   41,
+   34,
+   26
+  ],
+  "oran": [
+   2.2,
+   3.36,
+   3.23
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 14,
+  "mac": "Gaziantep FK – Kasımpaşa",
+  "sonuc": "2",
+  "oyn": [
+   36,
+   30,
+   35
+  ],
+  "oran": [
+   2.3,
+   3.54,
+   2.73
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 14,
+  "mac": "Eyüpspor – Kocaelispor",
+  "sonuc": "2",
+  "oyn": [
+   14,
+   20,
+   66
+  ],
+  "oran": [
+   3.91,
+   3.24,
+   1.92
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 14,
+  "mac": "Samsunspor – Konyaspor",
+  "sonuc": "1",
+  "oyn": [
+   42,
+   30,
+   28
+  ],
+  "oran": [
+   2.36,
+   3.32,
+   2.79
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 14,
+  "mac": "Galatasaray – Amed Sportif",
+  "sonuc": "1",
+  "oyn": [
+   72,
+   19,
+   10
+  ],
+  "oran": [
+   1.41,
+   4.8,
+   6.1
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 14,
+  "mac": "Göztepe – Başakşehir",
+  "sonuc": "2",
+  "oyn": [
+   47,
+   29,
+   25
+  ],
+  "oran": [
+   1.96,
+   3.54,
+   3.46
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 14,
+  "mac": "Ç.Rizespor – Erzurumspor FK",
+  "sonuc": "1",
+  "oyn": [
+   66,
+   22,
+   13
+  ],
+  "oran": [
+   1.83,
+   3.5,
+   3.98
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 14,
+  "mac": "Çorum FK – Fenerbahçe",
+  "sonuc": "2",
+  "oyn": [
+   12,
+   15,
+   74
+  ],
+  "oran": [
+   3.41,
+   3.68,
+   1.93
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 14,
+  "mac": "Alanyaspor – Trabzonspor",
+  "sonuc": "2",
+  "oyn": [
+   17,
+   26,
+   58
+  ],
+  "oran": [
+   5.19,
+   4.07,
+   1.55
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 14,
+  "mac": "Beşiktaş – Gençlerbirliği",
+  "sonuc": "1",
+  "oyn": [
+   88,
+   9,
+   4
+  ],
+  "oran": [
+   1.14,
+   7.56,
+   13.63
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 14,
+  "mac": "Stuttgart – Werder Bremen",
+  "sonuc": "1",
+  "oyn": [
+   50,
+   25,
+   26
+  ],
+  "oran": [
+   1.81,
+   4.22,
+   3.68
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 14,
+  "mac": "Man United – Aston Villa",
+  "sonuc": "X",
+  "oyn": [
+   45,
+   24,
+   32
+  ],
+  "oran": [
+   1.97,
+   3.95,
+   3.31
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 14,
+  "mac": "Valencia – Real Madrid",
+  "sonuc": "2",
+  "oyn": [
+   4,
+   8,
+   89
+  ],
+  "oran": [
+   10.84,
+   6.49,
+   1.23
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 14,
+  "mac": "Atl. Madrid – Barcelona",
+  "sonuc": "2",
+  "oyn": [
+   24,
+   24,
+   53
+  ],
+  "oran": [
+   3.45,
+   4.3,
+   1.86
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 14,
+  "mac": "Napoli – Lazio",
+  "sonuc": "X",
+  "oyn": [
+   31,
+   29,
+   40
+  ],
+  "oran": [
+   2.08,
+   3.67,
+   3.25
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 14,
+  "mac": "Inter – Como",
+  "sonuc": "1",
+  "oyn": [
+   49,
+   28,
+   24
+  ],
+  "oran": [
+   2.08,
+   3.89,
+   3.07
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 16,
+  "mac": "Gençlerbirliği – Gaziantep FK",
+  "sonuc": "1",
+  "oyn": [
+   43,
+   31,
+   27
+  ],
+  "oran": [
+   2.32,
+   3.52,
+   2.69
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 16,
+  "mac": "Amed Sportif – Ç.Rizespor",
+  "sonuc": "2",
+  "oyn": [
+   63,
+   23,
+   15
+  ],
+  "oran": [
+   1.82,
+   3.78,
+   3.67
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 16,
+  "mac": "Galatasaray – Samsunspor",
+  "sonuc": "1",
+  "oyn": [
+   85,
+   11,
+   4
+  ],
+  "oran": [
+   1.28,
+   5.64,
+   7.79
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 16,
+  "mac": "Kocaelispor – Fenerbahçe",
+  "sonuc": "X",
+  "oyn": [
+   8,
+   18,
+   74
+  ],
+  "oran": [
+   4.95,
+   4.03,
+   1.58
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 16,
+  "mac": "Erzurumspor FK – Göztepe",
+  "sonuc": "2",
+  "oyn": [
+   24,
+   31,
+   46
+  ],
+  "oran": [
+   2.61,
+   3.1,
+   2.63
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 16,
+  "mac": "Kasımpaşa – Alanyaspor",
+  "sonuc": "1",
+  "oyn": [
+   56,
+   27,
+   18
+  ],
+  "oran": [
+   1.82,
+   3.49,
+   3.99
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 16,
+  "mac": "Konyaspor – Beşiktaş",
+  "sonuc": "2",
+  "oyn": [
+   11,
+   21,
+   69
+  ],
+  "oran": [
+   5.39,
+   4.04,
+   1.53
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 16,
+  "mac": "Trabzonspor – Eyüpspor",
+  "sonuc": "1",
+  "oyn": [
+   97,
+   3,
+   1
+  ],
+  "oran": [
+   1.07,
+   10.48,
+   20.28
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 16,
+  "mac": "Başakşehir – Çorum FK",
+  "sonuc": "1",
+  "oyn": [
+   56,
+   25,
+   20
+  ],
+  "oran": [
+   1.86,
+   3.74,
+   3.56
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 16,
+  "mac": "Schalke 04 – Stuttgart",
+  "sonuc": "X",
+  "oyn": [
+   19,
+   26,
+   55
+  ],
+  "oran": [
+   3.41,
+   3.86,
+   1.95
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 16,
+  "mac": "Lille – Lyon",
+  "sonuc": "2",
+  "oyn": [
+   47,
+   31,
+   22
+  ],
+  "oran": [
+   2.31,
+   3.16,
+   3.14
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 16,
+  "mac": "Newcastle Utd. – Arsenal",
+  "sonuc": "X",
+  "oyn": [
+   13,
+   21,
+   67
+  ],
+  "oran": [
+   6.0,
+   4.38,
+   1.51
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 16,
+  "mac": "Liverpool – Man United",
+  "sonuc": "1",
+  "oyn": [
+   56,
+   25,
+   20
+  ],
+  "oran": [
+   1.76,
+   4.12,
+   4.01
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 16,
+  "mac": "Sevilla – R. Betis",
+  "sonuc": "X",
+  "oyn": [
+   33,
+   31,
+   37
+  ],
+  "oran": [
+   2.65,
+   3.27,
+   2.61
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 16,
+  "mac": "Atalanta – Inter",
+  "sonuc": "X",
+  "oyn": [
+   10,
+   23,
+   68
+  ],
+  "oran": [
+   4.84,
+   4.46,
+   1.59
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 18,
+  "mac": "Alanyaspor – Konyaspor",
+  "sonuc": "2",
+  "oyn": [
+   44,
+   32,
+   25
+  ],
+  "oran": [
+   2.62,
+   3.05,
+   2.66
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 18,
+  "mac": "Ç.Rizespor – Kasımpaşa",
+  "sonuc": "1",
+  "oyn": [
+   44,
+   27,
+   29
+  ],
+  "oran": [
+   1.91,
+   3.61,
+   3.5
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 18,
+  "mac": "Samsunspor – Gençlerbirliği",
+  "sonuc": "1",
+  "oyn": [
+   61,
+   24,
+   16
+  ],
+  "oran": [
+   1.77,
+   3.59,
+   4.12
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 18,
+  "mac": "Gaziantep FK – Amed Sportif",
+  "sonuc": "2",
+  "oyn": [
+   26,
+   24,
+   51
+  ],
+  "oran": [
+   2.98,
+   3.26,
+   2.25
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 18,
+  "mac": "Çorum FK – Kocaelispor",
+  "sonuc": "2",
+  "oyn": [
+   45,
+   27,
+   28
+  ],
+  "oran": [
+   1.98,
+   3.33,
+   3.58
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 18,
+  "mac": "Eyüpspor – Başakşehir",
+  "sonuc": "2",
+  "oyn": [
+   4,
+   9,
+   88
+  ],
+  "oran": [
+   8.33,
+   5.49,
+   1.28
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 18,
+  "mac": "Fenerbahçe – Erzurumspor FK",
+  "sonuc": "1",
+  "oyn": [
+   96,
+   3,
+   2
+  ],
+  "oran": [
+   1.22,
+   5.9,
+   10.68
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 18,
+  "mac": "Göztepe – Trabzonspor",
+  "sonuc": "2",
+  "oyn": [
+   21,
+   30,
+   50
+  ],
+  "oran": [
+   3.2,
+   3.49,
+   2.06
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 18,
+  "mac": "Beşiktaş – Galatasaray",
+  "sonuc": "X",
+  "oyn": [
+   45,
+   27,
+   28
+  ],
+  "oran": [
+   1.99,
+   3.57,
+   3.31
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 18,
+  "mac": "Freiburg – RB Leipzig",
+  "sonuc": "X",
+  "oyn": [
+   41,
+   23,
+   36
+  ],
+  "oran": [
+   2.5,
+   3.67,
+   2.54
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 18,
+  "mac": "BVB Dortmund – Leverkusen",
+  "sonuc": "2",
+  "oyn": [
+   61,
+   23,
+   17
+  ],
+  "oran": [
+   2.03,
+   3.93,
+   3.13
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 18,
+  "mac": "Lyon – Monaco",
+  "sonuc": "2",
+  "oyn": [
+   53,
+   26,
+   22
+  ],
+  "oran": [
+   2.27,
+   3.38,
+   3.02
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 18,
+  "mac": "Everton – Liverpool",
+  "sonuc": "X",
+  "oyn": [
+   13,
+   25,
+   63
+  ],
+  "oran": [
+   4.37,
+   3.99,
+   1.71
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 18,
+  "mac": "Arsenal – Man. City",
+  "sonuc": "X",
+  "oyn": [
+   53,
+   27,
+   21
+  ],
+  "oran": [
+   2.03,
+   3.71,
+   3.36
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 18,
+  "mac": "R. Sociedad – Sevilla",
+  "sonuc": "2",
+  "oyn": [
+   55,
+   29,
+   16
+  ],
+  "oran": [
+   2.08,
+   3.56,
+   3.3
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 19,
+  "mac": "Chelsea – Cry. Palace",
+  "sonuc": "1",
+  "oyn": [
+   75,
+   18,
+   7
+  ],
+  "oran": [
+   1.63,
+   4.29,
+   4.65
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 19,
+  "mac": "Hull – Nott. Forest",
+  "sonuc": "X",
+  "oyn": [
+   35,
+   35,
+   31
+  ],
+  "oran": [
+   4.31,
+   3.57,
+   1.82
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 19,
+  "mac": "Liverpool – Sunderland",
+  "sonuc": "1",
+  "oyn": [
+   90,
+   8,
+   3
+  ],
+  "oran": [
+   1.31,
+   5.51,
+   8.93
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 19,
+  "mac": "Man. City – Leeds Utd",
+  "sonuc": "1",
+  "oyn": [
+   70,
+   20,
+   11
+  ],
+  "oran": [
+   1.53,
+   4.37,
+   5.58
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 19,
+  "mac": "Aston Villa – Everton",
+  "sonuc": "1",
+  "oyn": [
+   45,
+   32,
+   24
+  ],
+  "oran": [
+   1.88,
+   3.67,
+   3.9
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 19,
+  "mac": "AFC Bournemouth – Brighton",
+  "sonuc": "X",
+  "oyn": [
+   41,
+   29,
+   30
+  ],
+  "oran": [
+   2.38,
+   3.45,
+   2.86
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 19,
+  "mac": "Brentford – Arsenal",
+  "sonuc": "X",
+  "oyn": [
+   18,
+   30,
+   53
+  ],
+  "oran": [
+   3.55,
+   3.57,
+   2.01
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 19,
+  "mac": "Newcastle Utd. – Man United",
+  "sonuc": "1",
+  "oyn": [
+   43,
+   28,
+   30
+  ],
+  "oran": [
+   2.34,
+   3.71,
+   2.75
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 19,
+  "mac": "R. Sociedad – Real Madrid",
+  "sonuc": "2",
+  "oyn": [
+   8,
+   15,
+   78
+  ],
+  "oran": [
+   6.33,
+   5.43,
+   1.38
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 19,
+  "mac": "Barcelona – Atl. Madrid",
+  "sonuc": "1",
+  "oyn": [
+   58,
+   27,
+   16
+  ],
+  "oran": [
+   1.42,
+   5.32,
+   5.81
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 22,
+  "mac": "Arca Çorum FK – Amed Sportif Faaliyetler",
+  "sonuc": "2",
+  "oyn": [
+   36,
+   28,
+   37
+  ],
+  "oran": [
+   2.42,
+   3.31,
+   2.71
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 22,
+  "mac": "Erzurumspor FK – Kasımpaşa",
+  "sonuc": "2",
+  "oyn": [
+   27,
+   35,
+   38
+  ],
+  "oran": [
+   2.34,
+   3.26,
+   2.86
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 22,
+  "mac": "Corendon Alanyaspor – Samsunspor",
+  "sonuc": "2",
+  "oyn": [
+   42,
+   31,
+   28
+  ],
+  "oran": [
+   2.44,
+   3.37,
+   2.64
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 22,
+  "mac": "ikas Eyüpspor – Galatasaray",
+  "sonuc": "2",
+  "oyn": [
+   2,
+   4,
+   95
+  ],
+  "oran": [
+   15.41,
+   8.45,
+   1.11
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 22,
+  "mac": "Kocaelispor – Natura Dünyası Gençlerbirliği",
+  "sonuc": "1",
+  "oyn": [
+   72,
+   20,
+   9
+  ],
+  "oran": [
+   1.79,
+   3.47,
+   4.21
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 22,
+  "mac": "Göztepe – Tümosan Konyaspor",
+  "sonuc": "1",
+  "oyn": [
+   59,
+   30,
+   11
+  ],
+  "oran": [
+   1.8,
+   3.43,
+   4.19
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 22,
+  "mac": "Çaykur Rizespor – Rams Başakşehir",
+  "sonuc": "1",
+  "oyn": [
+   38,
+   28,
+   35
+  ],
+  "oran": [
+   2.08,
+   3.78,
+   2.94
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 22,
+  "mac": "Fenerbahçe – Trabzonspor",
+  "sonuc": "1",
+  "oyn": [
+   47,
+   30,
+   24
+  ],
+  "oran": [
+   1.73,
+   3.97,
+   3.95
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 22,
+  "mac": "Gaziantep FK – Beşiktaş",
+  "sonuc": "2",
+  "oyn": [
+   7,
+   15,
+   79
+  ],
+  "oran": [
+   5.85,
+   4.55,
+   1.44
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 22,
+  "mac": "Werder Bremen – B. Leverkusen",
+  "sonuc": "2",
+  "oyn": [
+   20,
+   29,
+   52
+  ],
+  "oran": [
+   3.8,
+   4.02,
+   1.81
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 22,
+  "mac": "Lyon – Marsilya",
+  "sonuc": "2",
+  "oyn": [
+   46,
+   28,
+   26
+  ],
+  "oran": [
+   2.25,
+   3.39,
+   3.03
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 22,
+  "mac": "Liverpool – Leeds United",
+  "sonuc": "X",
+  "oyn": [
+   62,
+   24,
+   15
+  ],
+  "oran": [
+   1.95,
+   3.68,
+   3.62
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 22,
+  "mac": "Manchester City – Chelsea",
+  "sonuc": "X",
+  "oyn": [
+   69,
+   20,
+   12
+  ],
+  "oran": [
+   1.64,
+   4.32,
+   4.58
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 22,
+  "mac": "Lazio – AS Roma",
+  "sonuc": "1",
+  "oyn": [
+   39,
+   35,
+   27
+  ],
+  "oran": [
+   3.22,
+   3.49,
+   2.15
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 22,
+  "mac": "Napoli – AC Milan",
+  "sonuc": "X",
+  "oyn": [
+   28,
+   36,
+   36
+  ],
+  "oran": [
+   2.23,
+   3.43,
+   3.12
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 23,
+  "mac": "Amed Sportif Faaliyetler – Göztepe",
+  "sonuc": "1",
+  "oyn": [
+   44,
+   31,
+   25
+  ],
+  "oran": [
+   2.13,
+   3.37,
+   3.13
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 23,
+  "mac": "Kasımpaşa – Fenerbahçe",
+  "sonuc": "X",
+  "oyn": [
+   9,
+   23,
+   69
+  ],
+  "oran": [
+   6.73,
+   5.01,
+   1.36
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 23,
+  "mac": "Tümosan Konyaspor – ikas Eyüpspor",
+  "sonuc": "1",
+  "oyn": [
+   84,
+   13,
+   4
+  ],
+  "oran": [
+   1.3,
+   4.74,
+   9.83
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 23,
+  "mac": "Rams Başakşehir – Erzurumspor FK",
+  "sonuc": "X",
+  "oyn": [
+   79,
+   17,
+   4
+  ],
+  "oran": [
+   1.58,
+   4.07,
+   4.84
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 23,
+  "mac": "Galatasaray – Corendon Alanyaspor",
+  "sonuc": "X",
+  "oyn": [
+   85,
+   13,
+   3
+  ],
+  "oran": [
+   1.21,
+   6.31,
+   10.33
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 23,
+  "mac": "Natura Dünyası Gençlerbirliği – Arca Çorum FK",
+  "sonuc": "1",
+  "oyn": [
+   38,
+   30,
+   32
+  ],
+  "oran": [
+   2.61,
+   3.24,
+   2.54
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 23,
+  "mac": "Samsunspor – Gaziantep FK",
+  "sonuc": "X",
+  "oyn": [
+   58,
+   27,
+   16
+  ],
+  "oran": [
+   1.82,
+   3.62,
+   3.86
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 23,
+  "mac": "Beşiktaş – Çaykur Rizespor",
+  "sonuc": "1",
+  "oyn": [
+   65,
+   23,
+   12
+  ],
+  "oran": [
+   1.31,
+   5.47,
+   7.24
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 23,
+  "mac": "Trabzonspor – Kocaelispor",
+  "sonuc": "2",
+  "oyn": [
+   60,
+   29,
+   11
+  ],
+  "oran": [
+   1.58,
+   3.88,
+   5.14
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 23,
+  "mac": "B. Leverkusen – Eintracht Frankfurt",
+  "sonuc": "1",
+  "oyn": [
+   68,
+   22,
+   10
+  ],
+  "oran": [
+   1.4,
+   5.54,
+   5.89
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 23,
+  "mac": "Leipzig – B. Dortmund",
+  "sonuc": "1",
+  "oyn": [
+   30,
+   29,
+   42
+  ],
+  "oran": [
+   1.84,
+   4.31,
+   3.42
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 23,
+  "mac": "Liverpool – Tottenham",
+  "sonuc": "1",
+  "oyn": [
+   58,
+   28,
+   14
+  ],
+  "oran": [
+   1.81,
+   4.01,
+   3.86
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 23,
+  "mac": "Arsenal – Manchester United",
+  "sonuc": "1",
+  "oyn": [
+   77,
+   15,
+   8
+  ],
+  "oran": [
+   1.39,
+   5.33,
+   6.59
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 23,
+  "mac": "AC Milan – Como 1907",
+  "sonuc": "X",
+  "oyn": [
+   47,
+   33,
+   21
+  ],
+  "oran": [
+   2.59,
+   3.41,
+   2.61
+  ],
+  "kaynak": "AvgC"
+ },
+ {
+  "hafta": 23,
+  "mac": "AS Roma – Juventus",
+  "sonuc": "2",
+  "oyn": [
+   47,
+   36,
+   18
+  ],
+  "oran": [
+   2.1,
+   3.32,
+   3.5
+  ],
+  "kaynak": "AvgC"
+ }
+]
