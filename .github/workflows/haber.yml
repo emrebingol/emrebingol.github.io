@@ -1,5 +1,6 @@
 name: Haber topla
-# RSS akışlarını toplar ve yalnızca "haber-veri" dalına yazar. main dalına dokunmaz.
+# RSS akışlarını toplar, "haber-veri" dalına yazar.
+# Saatte bir de main dalındaki projects/haber/haberler.json kopyasını yeniler (başka dosyaya dokunmaz).
 on:
   schedule:
     - cron: "7,37 * * * *"
@@ -9,6 +10,7 @@ on:
     paths: ["projects/haber/topla.py", "projects/haber/kaynaklar.json", ".github/workflows/haber.yml"]
 permissions:
   contents: write
+  pages: write
 concurrency:
   group: haber
   cancel-in-progress: false
@@ -31,3 +33,22 @@ jobs:
           git add haberler.json
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Haberler $(date -u +%FT%H:%MZ)"
           git push --force origin HEAD:haber-veri
+      - name: Sitedeki kopyayı yenile
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          son=$(git show origin/main:projects/haber/haberler.json 2>/dev/null | python3 -c "import json,sys; print(json.load(sys.stdin)['guncel'])" || echo 0)
+          if [ $(( $(date +%s) - son )) -lt 3000 ] && [ "$GITHUB_EVENT_NAME" = "schedule" ]; then echo "Kopya yeterince taze"; exit 0; fi
+          for i in 1 2 3; do
+            git fetch --depth 1 origin main
+            git switch --force -C site-kopya FETCH_HEAD
+            cp /tmp/veri/haberler.json projects/haber/haberler.json
+            git add projects/haber/haberler.json
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Haber verisi $(date -u +%FT%H:%MZ)" || exit 0
+            if git push origin HEAD:main; then
+              gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1

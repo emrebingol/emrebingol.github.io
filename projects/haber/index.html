@@ -95,7 +95,10 @@ summary::before{content:"+";width:18px}details[open] summary::before{content:"�
   </footer>
 </main>
 <script>
-const VERI="https://raw.githubusercontent.com/emrebingol/emrebingol.github.io/haber-veri/haberler.json";
+// İlk adres sitenin kendisi (her ağda açılır); diğerleri daha taze olabilir ama bazı ağlarda engelli.
+const VERI=[["haberler.json"],
+  ["https://api.github.com/repos/emrebingol/emrebingol.github.io/contents/haberler.json?ref=haber-veri",{headers:{Accept:"application/vnd.github.raw+json"}}],
+  ["https://raw.githubusercontent.com/emrebingol/emrebingol.github.io/haber-veri/haberler.json"]];
 const $=s=>document.querySelector(s), TZ="Europe/Istanbul";
 const el=(t,o={},...c)=>{const e=Object.assign(document.createElement(t),o);e.append(...c.filter(x=>x!=null));return e};
 const guvenli=u=>/^https?:\/\//i.test(u||"")?u:null;
@@ -165,17 +168,24 @@ function ciz(){
 function gecen(t){const d=Math.max(0,Math.round((simdi()-t)/60));return d<1?"az önce":d<60?d+" dakika önce":d<1440?Math.round(d/60)+" saat önce":Math.round(d/1440)+" gün önce"}
 function ustYaz(){if(D)$("#guncel").textContent=`${gecen(D.guncel)} güncellendi, ${D.kaynaklar.filter(k=>k.ok).length} kaynak`}
 
+function uygula(y){
+  if(!Array.isArray(y?.haberler)||(D&&y.guncel<=D.guncel))return;
+  D=y;hazirla();ustYaz();
+  if(kat&&!D.kategoriler[kat])kat="";
+  const s=$("#kay"),v=s.value;s.length=1;
+  D.kaynaklar.map(k=>k.ad).sort((a,b)=>a.localeCompare(b,"tr")).forEach(a=>s.append(new Option(a,a)));s.value=v;
+  $("#kaynaklar").replaceChildren(...D.kaynaklar.map(k=>el("li",{className:k.ok?"":"h"},k.ad+(k.ok?"":" (şu an okunamıyor)"))));
+  ciz();
+}
+async function al([u,o={}]){
+  const r=await fetch(u+(u.includes("?")?"&":"?")+"t="+Math.floor(Date.now()/3e5),{...o,signal:AbortSignal.timeout(20000)});
+  if(!r.ok)throw r.status;uygula(await r.json());
+}
 async function yukle(){
-  try{
-    const r=await fetch(VERI+"?t="+Math.floor(Date.now()/3e5));if(!r.ok)throw r.status;
-    const y=await r.json();if(D&&y.guncel===D.guncel)return ustYaz();
-    D=y;hazirla();ustYaz();
-    if(kat&&!D.kategoriler[kat])kat="";
-    const s=$("#kay"),v=s.value;s.length=1;
-    D.kaynaklar.map(k=>k.ad).sort((a,b)=>a.localeCompare(b,"tr")).forEach(a=>s.append(new Option(a,a)));s.value=v;
-    $("#kaynaklar").replaceChildren(...D.kaynaklar.map(k=>el("li",{className:k.ok?"":"h"},k.ad+(k.ok?"":" (şu an okunamıyor)"))));
-    ciz();
-  }catch(e){if(!D)$("#guncel").textContent="Haberler şu an yüklenemedi. Birkaç dakika sonra sayfayı yenile."}
+  // Önce sitenin kendi kopyası; 25 dakikadan eskiyse daha taze kopya aranır.
+  try{await al(VERI[0])}catch{}
+  if(!D||simdi()-D.guncel>1500){try{await al(VERI[1])}catch{try{await al(VERI[2])}catch{}}}
+  if(D)ustYaz();else $("#guncel").textContent="Haberler şu an yüklenemedi. Birkaç dakika sonra sayfayı yenile.";
 }
 async function ozet(){
   try{
