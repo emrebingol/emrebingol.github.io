@@ -144,7 +144,11 @@ def main(eski, yeni, ayar):
     cik = []
     for c, v in A["kategoriler"].items():
         hs = [h for h in hepsi.values() if h["c"] == c and SIMDI - h["t"] < v["gun"] * GUN]
-        cik += sorted(hs, key=lambda h: -h["t"])[:AZAMI[c]]
+        say = Counter()
+        for h in sorted(hs, key=lambda h: -h["t"])[:AZAMI[c]]:
+            say[h["k"]] += 1
+            if (c != "urun" or say[h["k"]] <= 15) and not (c == "tek" and ALISVERIS.search(h["b"])):
+                cik.append(h)
     grupla(cik)
     cik.sort(key=lambda h: -h["t"])
     Path(yeni).write_text(json.dumps({"guncel": SIMDI, "kategoriler": {c: v["ad"] for c, v in A["kategoriler"].items()},
