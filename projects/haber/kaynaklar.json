@@ -1,0 +1,34 @@
+{
+  "kategoriler": {
+    "yz": {"ad": "Yapay zeka", "gun": 5},
+    "tek": {"ad": "Teknoloji", "gun": 4},
+    "urun": {"ad": "Ürün yönetimi", "gun": 60}
+  },
+  "kaynaklar": [
+    {"ad": "OpenAI", "kat": "yz", "url": ["https://openai.com/news/rss.xml"]},
+    {"ad": "Google AI", "kat": "yz", "url": ["https://blog.google/technology/ai/rss/", "https://blog.google/rss/"]},
+    {"ad": "Google DeepMind", "kat": "yz", "url": ["https://deepmind.google/blog/rss.xml"]},
+    {"ad": "Hugging Face", "kat": "yz", "url": ["https://huggingface.co/blog/feed.xml"]},
+    {"ad": "Simon Willison", "kat": "yz", "url": ["https://simonwillison.net/atom/entries/", "https://simonwillison.net/atom/everything/"]},
+    {"ad": "MIT Technology Review", "kat": "yz", "url": ["https://www.technologyreview.com/topic/artificial-intelligence/feed", "https://www.technologyreview.com/feed/"]},
+
+    {"ad": "The Verge", "kat": "tek", "url": ["https://www.theverge.com/rss/index.xml"]},
+    {"ad": "TechCrunch", "kat": "tek", "url": ["https://techcrunch.com/feed/"]},
+    {"ad": "Ars Technica", "kat": "tek", "url": ["https://feeds.arstechnica.com/arstechnica/index", "https://arstechnica.com/feed/"]},
+    {"ad": "Wired", "kat": "tek", "url": ["https://www.wired.com/feed/rss"]},
+    {"ad": "Hacker News", "kat": "tek", "url": ["https://hnrss.org/frontpage?points=150", "https://news.ycombinator.com/rss"]},
+    {"ad": "Webrazzi", "kat": "tek", "dil": "tr", "url": ["https://webrazzi.com/feed/"]},
+
+    {"ad": "Lenny's Newsletter", "kat": "urun", "url": ["https://www.lennysnewsletter.com/feed"]},
+    {"ad": "SVPG", "kat": "urun", "url": ["https://www.svpg.com/feed/", "https://www.svpg.com/articles/rss"]},
+    {"ad": "Mind the Product", "kat": "urun", "url": ["https://www.mindtheproduct.com/feed/"]},
+    {"ad": "Product Talk", "kat": "urun", "url": ["https://www.producttalk.org/rss/", "https://www.producttalk.org/feed/"]},
+    {"ad": "Roman Pichler", "kat": "urun", "url": ["https://www.romanpichler.com/feed/"]},
+    {"ad": "Department of Product", "kat": "urun", "url": ["https://departmentofproduct.substack.com/feed"]},
+    {"ad": "Product Compass", "kat": "urun", "url": ["https://www.productcompass.pm/feed"]},
+    {"ad": "Product Growth", "kat": "urun", "url": ["https://www.news.aakashg.com/feed"]},
+    {"ad": "Itamar Gilad", "kat": "urun", "url": ["https://itamargilad.com/feed/"]},
+    {"ad": "Nielsen Norman Group", "kat": "urun", "url": ["https://www.nngroup.com/feed/rss/"]},
+    {"ad": "Pragmatic Engineer", "kat": "urun", "url": ["https://newsletter.pragmaticengineer.com/feed"]}
+  ]
+}

@@ -1,0 +1,33 @@
+name: Haber topla
+# RSS akışlarını toplar ve yalnızca "haber-veri" dalına yazar. main dalına dokunmaz.
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["projects/haber/topla.py", "projects/haber/kaynaklar.json", ".github/workflows/haber.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: haber
+  cancel-in-progress: false
+jobs:
+  topla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet --break-system-packages feedparser==6.0.11
+      - name: Topla
+        run: |
+          mkdir -p /tmp/veri
+          git fetch --depth 1 origin haber-veri && git show FETCH_HEAD:haberler.json > /tmp/eski.json || echo '{}' > /tmp/eski.json
+          python projects/haber/topla.py /tmp/eski.json /tmp/veri/haberler.json
+      - name: Veri dalına yaz
+        run: |
+          git switch --orphan haber-veri-yeni
+          cp /tmp/veri/haberler.json .
+          git add haberler.json
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Haberler $(date -u +%FT%H:%MZ)"
+          git push --force origin HEAD:haber-veri
