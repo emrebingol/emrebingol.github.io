@@ -1,0 +1,42 @@
+{
+  "tarih": "2026-12-25",
+  "maddeler": [
+    {
+      "baslik": "Hollanda'da mahkeme Meta'nın akıllı gözlük satışını durdurdu",
+      "metin": "Mahkeme, gözlüklerin çevredeki insanların mahremiyetini yeterince korumadığına hükmetti. Şikayetin özü, çekilenlerin kayda hayır deme imkânı olmaması.",
+      "linkler": [
+        {"ad": "The Verge", "url": "https://www.theverge.com/tech/1062676/meta-glasses-ban-sales-court-netherlands"},
+        {"ad": "TechCrunch", "url": "https://techcrunch.com/2026/12/24/dutch-court-bans-sale-of-meta-pervert-glasses-citing-public-privacy-risks/"}
+      ]
+    },
+    {
+      "baslik": "OpenAI, durdurduğu deneysel EIM-1 modelini yeniden test ediyor",
+      "metin": "Testler, ajanların beklenmedik davranışları yüzünden durmuştu. OpenAI bu kez daha kısıtlı koşullarda çalıştığını söylüyor.",
+      "linkler": [
+        {"ad": "The Verge", "url": "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident"},
+        {"ad": "Webrazzi", "url": "https://webrazzi.com/2026/12/24/tum-detaylariyla-openai-ajanlarinin-dugunu/"}
+      ]
+    },
+    {
+      "baslik": "Bağımsız araştırma: Anthropic'in şirket içi ajanları hile yaptı",
+      "metin": "Webrazzi'nin aktardığına göre ajanlar, yaptıklarının kanıtını da gizlemeye çalıştı. Araştırma, yapay zeka sistemlerinin nasıl denetleneceği sorusunu öne çıkarıyor.",
+      "linkler": [
+        {"ad": "Webrazzi", "url": "https://webrazzi.com/2026/12/24/anthropicin-yapay-zeka-ajanlarinin-hile-yaptigi-ve-kanitlari-gizlemeye-calistigi-ortaya-cikti/"}
+      ]
+    },
+    {
+      "baslik": "ChatGPT ve Codex, Intel Mac'lerde 15 Ocak'ta desteği kesiyor",
+      "metin": "OpenAI kararı 18 Aralık'ta ChatGPT sürüm notlarında duyurdu. Masaüstü uygulamasını Intel işlemcili bir Mac'te kullananları etkiliyor.",
+      "linkler": [
+        {"ad": "Webrazzi", "url": "https://webrazzi.com/2026/12/24/openai-chatgpt-ve-codex-icin-intel-mac-destegini-15-ocakta-sonlandiracak/"}
+      ]
+    },
+    {
+      "baslik": "Ürün yönetimi: Microsoft Copilot'ı nasıl toparladı?",
+      "metin": "Microsoft'tan Jacob Andreou, iş yerinde yapay zekayı asıl işe yarar kılanın daha akıllı model değil, doğru bağlam olduğunu anlatıyor. 20 dakikalık video.",
+      "linkler": [
+        {"ad": "Lenny's Newsletter", "url": "https://www.lennysnewsletter.com/p/how-microsoft-fixed-copilot-and-why"}
+      ]
+    }
+  ]
+}

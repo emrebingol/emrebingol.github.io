@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Yapay zeka, teknoloji ve ürün yönetimi haberleri tek akışta.">
+<title>Haber Masası</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23123a5c'/%3E%3Cpath d='M8 10h16M8 16h16M8 22h9' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#eef2f5,#0d1318);--sheet:light-dark(#fff,#141c23);--ink:light-dark(#10202d,#e6edf2);--mute:light-dark(#55656f,#94a4af);
+--line:light-dark(#d8e0e6,#26323b);--navy:light-dark(#123a5c,#12304a);--onnavy:#eef5fa;--navymute:#b4cbdc;--link:light-dark(#0f5c96,#7dbdf0);--new:light-dark(#c8330e,#ff8a66)}
+:root[data-tema=acik]{color-scheme:light}:root[data-tema=koyu]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-wrap:anywhere}
+button,input,select{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px;border-radius:4px}
+.w{max-width:760px;margin:0 auto;padding:0 16px}
+[hidden]{display:none!important}
+header{background:var(--navy);color:var(--onnavy);padding:20px 0 24px}
+.ust{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{margin:0;font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+#tema{background:none;border:1px solid #ffffff55;color:inherit;border-radius:8px;min-height:44px;padding:0 14px;font-size:14px;cursor:pointer}
+#guncel{margin:4px 0 0;font-size:14px;color:var(--navymute)}
+#ozet{margin-top:22px;border-top:1px solid #ffffff38;padding-top:16px}
+#ozet h2{margin:0 0 4px;font-size:19px;font-weight:700}
+#ozet ul{list-style:none;margin:0;padding:0}
+#ozet li{padding:12px 0}
+#ozet li+li{border-top:1px solid #ffffff24}
+#ozet h3{margin:0;font-size:17px;line-height:1.35;font-weight:700;text-wrap:pretty}
+#ozet p{margin:4px 0 0;font-size:15px;color:#d5e3ed}
+#ozet .k{font-size:14px}
+#ozet .k a{color:#fff;display:inline-block;padding:4px 0;margin-right:14px}
+.ayar{position:sticky;top:0;z-index:2;background:var(--sheet);border-bottom:1px solid var(--line)}
+#sek{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+#sek::-webkit-scrollbar{display:none}
+#sek button{flex:none;background:none;border:0;border-bottom:3px solid transparent;min-height:50px;padding:3px 10px 0;font-size:15px;font-weight:600;color:var(--mute);cursor:pointer}
+#sek button:first-child{padding-left:0}
+#sek button[aria-pressed=true]{color:var(--ink);border-color:var(--link)}
+#sek i{font-style:normal;color:var(--new);font-size:13px;margin-left:4px}
+#sek button:focus-visible{outline-offset:-3px}
+.ara{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:14px 0 0}
+.ara input,.ara select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--sheet);padding:0 12px}
+#yeni{margin:14px 0 0;font-size:15px;color:var(--mute)}
+#yeni button{background:none;border:0;padding:8px 0;color:var(--link);font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.gun{margin:26px 0 8px;font-size:18px;font-weight:700}
+.liste{background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:0 14px}
+article{display:grid;grid-template-columns:48px 1fr;gap:0 10px;padding:14px 0}
+article+article{border-top:1px solid var(--line)}
+time{font-size:14px;line-height:1.6;color:var(--mute);font-variant-numeric:tabular-nums}
+article.y time{color:var(--new);font-weight:700}
+article h3{margin:0;font-size:17px;line-height:1.35;font-weight:600;text-wrap:pretty}
+article h3 a{text-decoration:none}
+article h3 a:hover{text-decoration:underline;text-underline-offset:3px}
+article h3 a:visited{color:var(--mute)}
+article p{margin:4px 0 0;font-size:15px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.kay{margin-top:4px;font-size:14px;color:var(--mute)}
+.kay b{font-weight:600;color:var(--ink)}
+.kay a{color:var(--link);display:inline-block;padding:3px 0}
+#daha{display:block;width:100%;min-height:48px;margin:16px 0 0;border:1px solid var(--line);border-radius:10px;background:var(--sheet);font-weight:600;cursor:pointer}
+.bos{padding:28px 0;color:var(--mute)}
+footer{margin:32px 0 40px;font-size:14px;color:var(--mute)}
+summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+summary::before{content:"+";width:18px}details[open] summary::before{content:"–"}
+#kaynaklar{margin:0;padding:0;list-style:none;columns:2;column-gap:16px}
+#kaynaklar li{padding:3px 0;break-inside:avoid}
+#kaynaklar .h{color:var(--new)}
+@media(min-width:700px){h1{font-size:36px}article{grid-template-columns:60px 1fr;padding:16px 4px}#kaynaklar{columns:3}}
+</style>
+</head>
+<body>
+<header><div class="w">
+  <div class="ust"><h1>Haber Masası</h1><button id="tema" type="button">Koyu tema</button></div>
+  <p id="guncel" role="status">Haberler yükleniyor…</p>
+  <section id="ozet" hidden aria-labelledby="ozb"><h2 id="ozb"></h2><ul></ul></section>
+</div></header>
+<div class="ayar"><div class="w" id="sek" role="group" aria-label="Konu"></div></div>
+<main class="w">
+  <div class="ara">
+    <input id="q" type="search" placeholder="Haberlerde ara" aria-label="Haberlerde ara">
+    <select id="kay" aria-label="Kaynak"><option value="">Tüm kaynaklar</option></select>
+  </div>
+  <p id="yeni" hidden></p>
+  <div id="akis"></div>
+  <button id="daha" type="button" hidden>Daha fazla göster</button>
+  <footer>
+    <details><summary>Kaynakların durumu</summary><ul id="kaynaklar"></ul></details>
+    <p>Başlıklar ve kısa alıntılar kaynakların kendi RSS akışlarından gelir. Haberin tamamı için başlığa dokun.</p>
+  </footer>
+</main>
+<script>
+const VERI="https://raw.githubusercontent.com/emrebingol/emrebingol.github.io/haber-veri/haberler.json";
+const $=s=>document.querySelector(s), TZ="Europe/Istanbul";
+const el=(t,o={},...c)=>{const e=Object.assign(document.createElement(t),o);e.append(...c.filter(x=>x!=null));return e};
+const guvenli=u=>/^https?:\/\//i.test(u||"")?u:null;
+const bag=(u,m,o={})=>el("a",{href:guvenli(u)||"#",target:"_blank",rel:"noopener noreferrer",...o},m);
+const oku=k=>{try{return localStorage.getItem(k)}catch{return null}}, yaz=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+const saat=new Intl.DateTimeFormat("tr",{hour:"2-digit",minute:"2-digit",timeZone:TZ});
+const gunF=new Intl.DateTimeFormat("tr",{day:"numeric",month:"long",weekday:"long",timeZone:TZ});
+const gunK=new Intl.DateTimeFormat("en-CA",{timeZone:TZ});
+const simdi=()=>Math.floor(Date.now()/1000);
+const kucuk=s=>s.toLocaleLowerCase("tr").replace(/ı/g,"i");
+
+// tema
+const koyuMu=()=>{const t=document.documentElement.dataset.tema;return t?t==="koyu":matchMedia("(prefers-color-scheme:dark)").matches};
+const temaYaz=()=>$("#tema").textContent=koyuMu()?"Açık tema":"Koyu tema";
+if(["acik","koyu"].includes(oku("haber.tema")))document.documentElement.dataset.tema=oku("haber.tema");
+temaYaz();$("#tema").onclick=()=>{const t=koyuMu()?"acik":"koyu";document.documentElement.dataset.tema=t;yaz("haber.tema",t);temaYaz()};
+
+// önceki ziyaret: 30 dakikadan uzun ara yeni ziyaret sayılır
+let onceki=+oku("haber.onceki")||0;
+{const son=+oku("haber.son")||0;if(son&&simdi()-son>1800){onceki=son;yaz("haber.onceki",son)}yaz("haber.son",simdi())}
+
+let D=null,H=[],kat=oku("haber.kat")||"",adet=40,sadeceYeni=false;
+const yeniMi=h=>onceki>0&&h.e>onceki;
+
+function hazirla(){
+  const g={};H=[];
+  for(const h of D.haberler){
+    if(h.g&&g[h.g]){g[h.g].diger.push(h);continue}
+    const n={...h,diger:[]};if(h.g)g[h.g]=n;H.push(n)}
+  for(const h of H)h.ara=kucuk([h,...h.diger].map(x=>x.b+" "+x.o+" "+x.k).join(" "));
+}
+function suz(k=kat){
+  const q=kucuk($("#q").value.trim()).split(/\s+/).filter(Boolean),s=$("#kay").value;
+  return H.filter(h=>(!k||h.c===k)&&(!s||h.k===s||h.diger.some(d=>d.k===s))&&q.every(w=>h.ara.includes(w)));
+}
+function satir(h){
+  const kay=el("div",{className:"kay"},el("b",{},h.k));
+  if(h.y)kay.append(" · ",bag(h.y,"yorumlar"));
+  h.diger.forEach((d,i)=>kay.append(i?", ":" · ayrıca ",bag(d.u,d.k,{title:d.b})));
+  const a=bag(h.u,h.b);a.lang=h.d||"en";
+  const y=yeniMi(h),t=el("time",{dateTime:new Date(h.t*1000).toISOString()},saat.format(h.t*1000));
+  if(y)t.append(el("br"),"yeni");
+  return el("article",{className:y?"y":""},t,el("div",{},el("h3",{},a),h.o?el("p",{lang:h.d||"en"},h.o):null,kay));
+}
+function ciz(){
+  const sek=$("#sek"),odak=document.activeElement?.dataset?.k;sek.textContent="";
+  for(const [k,ad] of [["","Hepsi"],...Object.entries(D.kategoriler)]){
+    const n=H.filter(h=>(!k||h.c===k)&&yeniMi(h)).length;
+    const b=el("button",{type:"button",onclick:()=>{kat=k;yaz("haber.kat",k);adet=40;ciz();if(scrollY>$(".ayar").offsetTop)scrollTo(0,$("main").offsetTop-50)}},ad,n?el("i",{title:n+" yeni haber"},n):null);
+    b.dataset.k=k;b.setAttribute("aria-pressed",k===kat);sek.append(b);if(odak===k)b.focus({preventScroll:true});if(k===kat&&k)sek.scrollLeft=b.offsetLeft+b.offsetWidth-sek.clientWidth-sek.offsetLeft+16}
+  let L=suz();const ny=L.filter(yeniMi).length,Y=$("#yeni");
+  Y.hidden=!onceki;Y.textContent="";
+  if(onceki){
+    if(!ny){sadeceYeni=false;Y.textContent="Son ziyaretinden beri burada yeni haber yok."}
+    else Y.append(`Son ziyaretinden beri ${ny} yeni haber. `,el("button",{type:"button",onclick:()=>{sadeceYeni=!sadeceYeni;adet=40;ciz()}},sadeceYeni?"Hepsini göster":"Yalnızca yenileri göster"))}
+  if(sadeceYeni)L=L.filter(yeniMi);
+  const A=$("#akis");A.textContent="";
+  if(!L.length)A.append(el("p",{className:"bos"},"Bu filtreyle haber bulunamadı. Aramayı kısalt ya da başka bir kaynak seç."));
+  const bugun=gunK.format(Date.now()),dun=gunK.format(Date.now()-864e5);let g="",kutu;
+  for(const h of L.slice(0,adet)){
+    const k=gunK.format(h.t*1000);
+    if(k!==g){g=k;const ad=gunF.format(h.t*1000);
+      A.append(el("h2",{className:"gun"},k===bugun?"Bugün, "+ad:k===dun?"Dün, "+ad:ad),kutu=el("div",{className:"liste"}))}
+    kutu.append(satir(h))}
+  $("#daha").hidden=L.length<=adet;
+}
+function gecen(t){const d=Math.max(0,Math.round((simdi()-t)/60));return d<1?"az önce":d<60?d+" dakika önce":d<1440?Math.round(d/60)+" saat önce":Math.round(d/1440)+" gün önce"}
+function ustYaz(){if(D)$("#guncel").textContent=`${gecen(D.guncel)} güncellendi, ${D.kaynaklar.filter(k=>k.ok).length} kaynak`}
+
+async function yukle(){
+  try{
+    const r=await fetch(VERI+"?t="+Math.floor(Date.now()/3e5));if(!r.ok)throw r.status;
+    const y=await r.json();if(D&&y.guncel===D.guncel)return ustYaz();
+    D=y;hazirla();ustYaz();
+    if(kat&&!D.kategoriler[kat])kat="";
+    const s=$("#kay"),v=s.value;s.length=1;
+    D.kaynaklar.map(k=>k.ad).sort((a,b)=>a.localeCompare(b,"tr")).forEach(a=>s.append(new Option(a,a)));s.value=v;
+    $("#kaynaklar").replaceChildren(...D.kaynaklar.map(k=>el("li",{className:k.ok?"":"h"},k.ad+(k.ok?"":" (şu an okunamıyor)"))));
+    ciz();
+  }catch(e){if(!D)$("#guncel").textContent="Haberler şu an yüklenemedi. Birkaç dakika sonra sayfayı yenile."}
+}
+async function ozet(){
+  try{
+    const r=await fetch("ozet.json?t="+Math.floor(Date.now()/3e5));if(!r.ok)return;
+    const o=await r.json();if(!o.maddeler?.length)return;
+    const gun=o.tarih===gunK.format(Date.now());
+    $("#ozb").textContent=(gun?"Bugünün özeti":"Son özet")+", "+gunF.format(new Date(o.tarih+"T12:00:00+03:00"));
+    $("#ozet ul").replaceChildren(...o.maddeler.map(m=>el("li",{},el("h3",{},m.baslik),el("p",{},m.metin),
+      el("div",{className:"k"},...(m.linkler||[]).filter(l=>guvenli(l.url)).map(l=>bag(l.url,l.ad))))));
+    $("#ozet").hidden=false;
+  }catch{}
+}
+let z;$("#q").oninput=()=>{clearTimeout(z);z=setTimeout(()=>{adet=40;D&&ciz()},150)};
+$("#kay").onchange=()=>{adet=40;D&&ciz()};
+$("#daha").onclick=()=>{adet+=40;ciz()};
+yukle();ozet();
+setInterval(ustYaz,60e3);setInterval(yukle,6e5);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){yukle();ozet()}});
+</script>
+</body>
+</html>

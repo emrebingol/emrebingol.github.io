@@ -1,7 +1,8 @@
 """RSS akışlarını toplar, tek JSON dosyasına yazar.
 Kullanım: python topla.py ESKI.json YENI.json [kaynaklar.json]
 """
-import calendar, hashlib, html, json, re, sys, time, urllib.request
+import calendar, hashlib, html, json, math, re, sys, time, urllib.request
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
@@ -12,6 +13,7 @@ GUN = 86400
 AZAMI = {"yz": 350, "tek": 400, "urun": 250}
 YZ = re.compile(r"\b(AI|A\.I\.|AGI|LLMs?|GPT\S*|ChatGPT|OpenAI|Anthropic|Claude|Gemini|DeepMind|Copilot|Mistral|DeepSeek|xAI|Grok|"
                 r"chatbots?|machine learning|neural|agentic|yapay zek[aâ]\w*)\b", re.I)
+ALISVERIS = re.compile(r"\b(coupons?|promo codes?|deals?\b.*(\$|% off|sale)|% off|percent off|gift guide|digital gifts|gift ideas|\$\d+ off|discount codes?|best .* \(20\d\d\))", re.I)
 DUR = set("the a an and or of to in on for with from by at is are was be its it this that as new how why what will has have you your "
           "says said after over into more than can now just about up out not but their they his her who we us our gets get "
           "ve ile bir bu için olarak yeni daha da de".split())
@@ -30,6 +32,7 @@ def duz(s, n):
     s = html.unescape(html.unescape(re.sub(r"<[^>]+>", " ", s)))
     s = re.sub(r"<[^>]+>", " ", s)
     s = re.sub(r"\s+", " ", s).strip()
+    s = re.sub(r"^((Watch|Listen)( and \w+)? now\s*(\(.*?\))?\s*(\|\s*)?)+", "", s)
     s = re.sub(r"\s*(The post .{0,200} appeared first on .*|\[(…|\.\.\.)\]|Read (the )?full (story|article).*|Continue reading.*)$", "", s)
     return s if len(s) <= n else s[:n].rsplit(" ", 1)[0].rstrip(",;:.–- ") + "…"
 
@@ -50,7 +53,7 @@ def oku(k):
             cik = []
             for e in f.entries[:60]:
                 link, bas = temiz_link(e.get("link")), duz(e.get("title"), 220)
-                if not link or not bas:
+                if not link or not bas or (k["kat"] == "tek" and ALISVERIS.search(bas)):
                     continue
                 t = e.get("published_parsed") or e.get("updated_parsed")
                 t = min(calendar.timegm(t), SIMDI) if t else None
@@ -72,24 +75,40 @@ def oku(k):
     return k["ad"], [], hata
 
 
+ESLE = {"dutch": "netherland", "halt": "stop", "ban": "stop", "banned": "stop", "block": "stop", "first": "ilk"}
+
+
 def sozler(b):
-    return {w for w in re.findall(r"[a-z0-9çğıöşü]+", b.lower().replace("’s", "").replace("'s", "")) if len(w) > 1 and w not in DUR}
+    cik = set()
+    for w in re.findall(r"[a-z0-9çğıöşü]+(?:[.-][a-z0-9]+)*", re.sub(r"[’'](s|t|re|ll|ve|d)\b", "", b.lower())):
+        if len(w) < 2 or w in DUR:
+            continue
+        if len(w) > 4 and w.isascii():
+            w = re.sub(r"(ing|ed|es|s)$", "", w)
+        cik.add(ESLE.get(w, w))
+    return cik
 
 
 def grupla(hs):
-    """Farklı kaynaklarda çıkan aynı haberi, başlık benzerliğiyle tek gruba alır."""
+    """Farklı kaynaklarda çıkan aynı haberi, başlıktaki ayırt edici ortak kelimelerle tek gruba alır."""
+    hs = sorted(hs, key=lambda h: h["t"])
+    S = {h["id"]: sozler(h["b"]) for h in hs}
+    say = Counter(w for s in S.values() for w in s)
+
+    def agir(ws):
+        return sum(math.log((len(hs) + 1) / say[w]) for w in ws)
+
+    def ayni(h, x):
+        s, o = S[h["id"]], S[x["id"]]
+        return x["k"] != h["k"] and len(s & o) >= 3 and agir(s & o) >= 0.45 * min(agir(s), agir(o))
+
     gruplar = []
-    for h in sorted(hs, key=lambda h: h["t"]):
+    for h in hs:
         h.pop("g", None)
         if h["c"] == "urun":
             continue
-        s = sozler(h["b"])
         for g in gruplar:
-            if h["t"] - g[0]["t"] > 2 * GUN or any(x["k"] == h["k"] for x in g):
-                continue
-            ilk = sozler(g[0]["b"])
-            ort = len(s & ilk)
-            if ort >= 3 and ort / len(s | ilk) >= 0.4:
+            if h["t"] - g[0]["t"] <= 2 * GUN and any(ayni(h, x) for x in g):
                 g.append(h)
                 break
         else:
