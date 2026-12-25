@@ -1,17 +1,17 @@
-{"prog": "24. Hafta · kapanış Cmt 26.12 15:30 · güncellendi 23.12 00:00 · tam", "kolonFiyat": 10, "devir": 59192374.46, "havuzTahmini": 125000000.0, "butce": 500, "oneri": {"secim": ["2", "12", "2", "2", "12", "2", "2", "2", "12", "2", "1", "12", "2", "1", "1X2"], "kolon": 48, "tutar": 480.0, "p12": 0.1291, "p13": 0.0403, "p14": 0.00785, "p15": 0.000685, "ortanca": 730, "evKucuk": 735, "ev": 1731, "ihtimal": [[0.387, 0.275, 0.339], [0.488, 0.27, 0.242], [0.242, 0.262, 0.496], [0.213, 0.236, 0.551], [0.43, 0.272, 0.298], [0.194, 0.213, 0.594], [0.244, 0.232, 0.524], [0.222, 0.228, 0.55], [0.449, 0.263, 0.288], [0.132, 0.219, 0.649], [0.683, 0.179, 0.138], [0.394, 0.262, 0.344], [0.162, 0.214, 0.624], [0.558, 0.242, 0.2], [0.33, 0.274, 0.396]], "tahmini": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], "eksikOran": 0, "yuzdeSupheli": false},"maclar":[
-{"no": 1, "mac": "Aston Villa – Leeds", "zaman": "Cmt 15:30", "oran": [2.55, 3.59, 2.91], "oyn": [0.5, 0.32, 0.19], "tercih": ""},
-{"no": 2, "mac": "Everton – Sunderland", "zaman": "Cmt 18:00", "oran": [1.88, 3.4, 3.8], "oyn": [0.56, 0.32, 0.13], "tercih": ""},
-{"no": 3, "mac": "Fulham – Brighton", "zaman": "Cmt 18:00", "oran": [4.08, 3.76, 1.99], "oyn": [0.12, 0.36, 0.53], "tercih": ""},
-{"no": 4, "mac": "Ipswich – Brentford", "zaman": "Cmt 18:00", "oran": [4.33, 3.9, 1.67], "oyn": [0.09, 0.31, 0.61], "tercih": ""},
-{"no": 5, "mac": "Tottenham – Bournemouth", "zaman": "Cmt 18:00", "oran": [2.15, 3.4, 3.1], "oyn": [0.53, 0.31, 0.16], "tercih": ""},
-{"no": 6, "mac": "Hull – Liverpool", "zaman": "Cmt 20:30", "oran": [4.75, 4.33, 1.55], "oyn": [0.14, 0.32, 0.54], "tercih": ""},
-{"no": 7, "mac": "Newcastle – Man City", "zaman": "Cmt 23:00", "oran": [3.8, 4.0, 1.77], "oyn": [0.15, 0.31, 0.55], "tercih": ""},
-{"no": 8, "mac": "Coventry – Chelsea", "zaman": "Paz 17:00", "oran": [4.2, 4.1, 1.7], "oyn": [0.14, 0.17, 0.7], "tercih": ""},
-{"no": 9, "mac": "Man Utd – Nottingham F.", "zaman": "Paz 19:30", "oran": [2.05, 3.5, 3.2], "oyn": [0.62, 0.2, 0.19], "tercih": ""},
-{"no": 10, "mac": "Crystal Palace – Arsenal", "zaman": "Paz 22:00", "oran": [7.0, 4.2, 1.42], "oyn": [0.06, 0.21, 0.74], "tercih": ""},
-{"no": 11, "mac": "Club Brugge – Charleroi", "zaman": "Cmt 15:30", "oran": [1.4, 5.35, 6.94], "oyn": [0.83, 0.12, 0.05], "tercih": ""},
-{"no": 12, "mac": "Kortrijk – Cercle Brugge", "zaman": "Cmt 18:00", "oran": [2.42, 3.64, 2.77], "oyn": [0.2, 0.37, 0.44], "tercih": ""},
-{"no": 13, "mac": "Standard – Union SG", "zaman": "Cmt 22:45", "oran": [5.9, 4.46, 1.53], "oyn": [0.12, 0.34, 0.54], "tercih": ""},
-{"no": 14, "mac": "Gent – Antwerp", "zaman": "Paz 20:30", "oran": [1.71, 3.95, 4.77], "oyn": [0.72, 0.21, 0.08], "tercih": ""},
-{"no": 15, "mac": "Mechelen – Zulte Waregem", "zaman": "Paz 21:15", "oran": [2.89, 3.48, 2.41], "oyn": [0.39, 0.26, 0.35], "tercih": ""}
+{"prog": "24. Hafta · kapanış Cmt 26.12 15:30 · güncellendi 25.12 11:46 · tam", "kolonFiyat": 10, "devir": 59192374.46, "havuzTahmini": 125000000.0, "butce": 500, "oneri": {"secim": ["12", "1", "2", "2", "1X2", "2", "2", "12", "12", "2", "1", "1", "2", "1", "12"], "kolon": 48, "tutar": 480.0, "p12": 0.1361, "p13": 0.0432, "p14": 0.00856, "p15": 0.00081, "ortanca": 521, "evKucuk": 463, "ev": 1091, "ihtimal": [[0.435, 0.272, 0.293], [0.508, 0.274, 0.218], [0.242, 0.259, 0.499], [0.21, 0.23, 0.559], [0.422, 0.268, 0.31], [0.172, 0.212, 0.616], [0.252, 0.238, 0.51], [0.203, 0.22, 0.577], [0.468, 0.255, 0.277], [0.14, 0.197, 0.664], [0.673, 0.181, 0.146], [0.386, 0.264, 0.35], [0.163, 0.217, 0.62], [0.55, 0.245, 0.205], [0.328, 0.273, 0.399]], "tahmini": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false], "eksikOran": 0, "yuzdeSupheli": false},"maclar":[
+{"no": 1, "mac": "Aston Villa – Leeds", "zaman": "Cmt 15:30", "oran": [2.16, 3.45, 3.2], "oyn": [0.5, 0.31, 0.2], "tercih": ""},
+{"no": 2, "mac": "Everton – Sunderland", "zaman": "Cmt 18:00", "oran": [1.85, 3.43, 4.3], "oyn": [0.55, 0.31, 0.15], "tercih": ""},
+{"no": 3, "mac": "Fulham – Brighton", "zaman": "Cmt 18:00", "oran": [3.88, 3.62, 1.88], "oyn": [0.17, 0.29, 0.54], "tercih": ""},
+{"no": 4, "mac": "Ipswich – Brentford", "zaman": "Cmt 18:00", "oran": [4.47, 4.08, 1.68], "oyn": [0.12, 0.25, 0.63], "tercih": ""},
+{"no": 5, "mac": "Tottenham – Bournemouth", "zaman": "Cmt 18:00", "oran": [2.22, 3.5, 3.02], "oyn": [0.55, 0.26, 0.19], "tercih": ""},
+{"no": 6, "mac": "Hull – Liverpool", "zaman": "Cmt 20:30", "oran": [5.44, 4.42, 1.52], "oyn": [0.18, 0.31, 0.52], "tercih": ""},
+{"no": 7, "mac": "Newcastle – Man City", "zaman": "Cmt 23:00", "oran": [3.72, 3.94, 1.84], "oyn": [0.21, 0.27, 0.53], "tercih": ""},
+{"no": 8, "mac": "Coventry – Chelsea", "zaman": "Paz 17:00", "oran": [4.62, 4.27, 1.63], "oyn": [0.1, 0.2, 0.71], "tercih": ""},
+{"no": 9, "mac": "Man Utd – Nottingham F.", "zaman": "Paz 19:30", "oran": [2, 3.68, 3.38], "oyn": [0.62, 0.22, 0.17], "tercih": ""},
+{"no": 10, "mac": "Crystal Palace – Arsenal", "zaman": "Paz 22:00", "oran": [6.69, 4.76, 1.41], "oyn": [0.07, 0.14, 0.8], "tercih": ""},
+{"no": 11, "mac": "Club Brugge – Charleroi", "zaman": "Cmt 15:30", "oran": [1.37, 5.11, 6.32], "oyn": [0.82, 0.13, 0.06], "tercih": ""},
+{"no": 12, "mac": "Kortrijk – Cercle Brugge", "zaman": "Cmt 18:00", "oran": [2.39, 3.49, 2.63], "oyn": [0.24, 0.32, 0.45], "tercih": ""},
+{"no": 13, "mac": "Standard – Union SG", "zaman": "Cmt 22:45", "oran": [5.65, 4.26, 1.49], "oyn": [0.11, 0.26, 0.64], "tercih": ""},
+{"no": 14, "mac": "Gent – Antwerp", "zaman": "Paz 20:30", "oran": [1.68, 3.77, 4.5], "oyn": [0.68, 0.21, 0.12], "tercih": ""},
+{"no": 15, "mac": "Mechelen – Zulte Waregem", "zaman": "Paz 21:15", "oran": [2.81, 3.38, 2.31], "oyn": [0.29, 0.31, 0.4], "tercih": ""}
 ]}
