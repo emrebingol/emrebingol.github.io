@@ -13,6 +13,7 @@ on:
 permissions:
   contents: write
   pages: write
+  actions: write
 concurrency:
   group: haber
   cancel-in-progress: false
@@ -54,3 +55,12 @@ jobs:
             sleep 5
           done
           exit 1
+      - name: Zincir koptuysa yeniden başlat
+        if: always() && github.event_name != 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          acik=$(gh run list --workflow haber-zincir.yml --limit 10 --json status --jq '[.[] | select(.status != "completed")] | length')
+          echo "Bekleyen tur: $acik"
+          if [ "$acik" = "0" ]; then gh workflow run haber-zincir.yml --ref main; fi

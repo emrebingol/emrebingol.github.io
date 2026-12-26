@@ -1,0 +1,37 @@
+name: Haber zinciri
+# GitHub'ın zamanlayıcısı güvenilir olmadığı için haberleri düzenli aralıkla bu zincir yeniler:
+# "haber-bekleme" ortamındaki bekleme süresi (Settings > Environments) dolunca haberleri toplatır ve bir sonraki turu başlatır.
+# Aralığı değiştirmek için o ortamdaki Wait timer değerini değiştir. Durdurmak için bu iş akışını Actions sayfasından kapat.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/haber-zincir.yml"]
+permissions:
+  actions: write
+concurrency:
+  group: haber-zincir
+  cancel-in-progress: false
+jobs:
+  tur:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: haber-bekleme
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Bekleme gerçekten oldu mu?
+        run: |
+          bas=$(gh api "repos/$GH_REPO/actions/runs/$GITHUB_RUN_ID" --jq .created_at)
+          gecen=$(( ($(date +%s) - $(date -d "$bas" +%s)) / 60 ))
+          echo "Bekleme: $gecen dakika"
+          if [ "$gecen" -lt 20 ]; then
+            echo "::error::Bekleme süresi çok kısa ya da kapalı; sürekli çalışmasın diye zincir durduruldu."
+            exit 1
+          fi
+      - name: Haberleri toplat
+        continue-on-error: true
+        run: gh workflow run haber.yml --ref main
+      - name: Sonraki turu başlat
+        run: gh workflow run haber-zincir.yml --ref main
