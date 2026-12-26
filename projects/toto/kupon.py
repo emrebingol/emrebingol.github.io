@@ -83,6 +83,36 @@ def oner(P,C,havuz,devir=0,maxk=50,teta=.85,pay=PAY,n=40000):
     S=Sim(P,C,havuz,devir,pay,n)
     return ara(S.ev,tut,maxk,lambda k:p12(k,P)>=teta*t0),tut
 def yaz(k): return ["".join(AD[j] for j in a) for a in k]
+FILTRE_KOLON=30                      # filtreli kuponun kolon sayısı
+def aralik(p):
+    """Sayının %80 ihtimalle içinde kaldığı aralık (sitedeki "beklenen aralıklar" ile aynı hesap)."""
+    v=np.array([1.])
+    for q in p: v=np.convolve(v,[1-q,q])
+    c=v.cumsum();return int((c>=.1).argmax()),int((c>=.9).argmax())
+def filtreli(P,n=FILTRE_KOLON,aday=2500,orn=60000,seed=5):
+    """1/X/2 sayıları aralıkta kalan kolonlardan, birlikte en çok durumda 12+ yapan n tanesini seçer (açgözlü kapsama)."""
+    R=[aralik(P[:,j]) for j in range(3)];esik=.2
+    while True:
+        ops=[[j for j in range(3) if P[i,j]>=esik or j==P[i].argmax()] for i in range(15)]
+        if np.prod([float(len(o)) for o in ops])<=1.6e6: break
+        esik+=.01
+    A=np.stack(np.meshgrid(*[np.array(o,np.int8) for o in ops],indexing="ij"),-1).reshape(-1,15)
+    A=A[np.all([(R[j][0]<=(A==j).sum(1))&((A==j).sum(1)<=R[j][1]) for j in range(3)],0)]
+    if len(A)<n: return None,R
+    A=A[np.argsort(-np.log(P)[np.arange(15),A].sum(1),kind="stable")[:aday]]
+    r=np.random.default_rng(seed);y=(r.random((orn,15))[:,:,None]>P.cumsum(1)[None,:,:2]).sum(2).astype(np.int8)
+    M=np.stack([(y==q).sum(1)>=12 for q in A]);acik=np.ones(orn,bool);sec=[]
+    for _ in range(n):
+        b=int((M&acik).sum(1).argmax());sec.append(A[b]);acik&=~M[b]
+    return np.array(sec),R
+def olc(S,K):
+    """Kolon listesinin 12+ ihtimali ve tutarsa ortanca ikramiyesi (seçimde kullanılmayan örneklemle)."""
+    c=np.zeros((4,len(S.y)))
+    for q in K:
+        w=15-(S.y==q).sum(1)
+        for j in range(4): c[j]+=w==j
+    t=(c*S.pool[:,None]/np.maximum(c+S.lam,1e-12)).sum(0);h=c.sum(0)>0
+    return dict(p12=float(h.mean()),p13=float((c[:3].sum(0)>0).mean()),p14=float((c[:2].sum(0)>0).mean()),med=float(np.median(t[h])) if h.any() else 0,evKucuk=float((c[1:]*S.pool[1:,None]/(c[1:]+S.lam[1:])).sum(0).mean()))
 def main(yol):
     D=json.load(open(yol,encoding="utf-8"));m=D["maclar"]
     oran=[x.get("oran") for x in m];oyn=[x.get("oyn") for x in m]
@@ -94,8 +124,15 @@ def main(yol):
     if sup: k=tut
     S=Sim(P,C,hv,dv,n=400000,seed=99);r=S.ev(k,True)
     D["oneri"]={"secim":yaz(k),"kolon":kolon(k),"tutar":kolon(k)*float(D.get("kolonFiyat") or 10),"p12":round(r["p12"],4),"p13":round(r["p13"],4),"p14":round(r["p14"],5),"p15":round(r["p15"],6),"ortanca":round(r["med"]),"evKucuk":round(r["ev"]-r["ev15"]),"ev":round(r["ev"]),"ihtimal":[[round(float(x),3) for x in p] for p in P],"tahmini":T,"eksikOran":int(sum(T)),"yuzdeSupheli":sup}
+    F,R=filtreli(P);D.pop("filtreli",None)
+    if F is not None:
+        f=olc(S,F);fk=float(D.get("kolonFiyat") or 10)
+        D["filtreli"]={"kolonlar":["".join(AD[j] for j in q) for q in F],"kolon":len(F),"tutar":len(F)*fk,"p12":round(f["p12"],4),"p13":round(f["p13"],4),"p14":round(f["p14"],5),"ortanca":round(f["med"]),"evKucuk":round(f["evKucuk"]),"aralik":R}
     s=json.dumps({a:b for a,b in D.items() if a!="maclar"},ensure_ascii=False)[:-1]+',"maclar":[\n'+",\n".join(json.dumps(x,ensure_ascii=False) for x in m)+"\n]}\n"
     json.loads(s);open(yol,"w",encoding="utf-8").write(s)
     o=D["oneri"];print(o["kolon"],"kolon",o["tutar"],"TL | 12+ %.1f%%"%(100*o["p12"]),"| oranı eksik maç:",o["eksikOran"],"| UYARI: oynanma yüzdeleri bozuk görünüyor, kullanılmadı" if sup else "")
     for x,a in zip(m,o["secim"]): print(x["no"],x["mac"],"→",a)
+    if F is not None:
+        f=D["filtreli"];print("FİLTRELİ:",f["kolon"],"kolon",f["tutar"],"TL | 12+ %.1f%%"%(100*f["p12"]),"| ortanca",f["ortanca"],"TL | aralık 1/X/2",R)
+        for i,q in enumerate(f["kolonlar"],1): print(i,q)
 if __name__=="__main__": main(sys.argv[1])
