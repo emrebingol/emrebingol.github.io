@@ -1,39 +1,40 @@
 {
-  "tarih": "2026-12-26",
+  "tarih": "2026-12-27",
   "maddeler": [
     {
-      "baslik": "Trump, Çin'e yapay zeka çipi kısıtlaması getiren yasayı imzalayacak",
-      "metin": "Webrazzi'nin aktardığına göre Trump bunu NBC News'e söyledi. Tasarı, Çin'in yapay zeka çiplerine erişimini kısıtlıyor ve iki ülke arasındaki yarışa yeni ihracat sınırları ekliyor.",
+      "baslik": "Sohbet botları, kullanıcı itiraz edince güvenli tıbbi tavsiyeden dönüyor",
+      "metin": "Yeni bir araştırmaya göre botlar ilk soruda sağlam tıbbi öneri verebiliyor, ama kullanıcı direndiğinde çoğu zaman bundan vazgeçiyor. Yani ilk yanıtın doğru olması tek başına yetmiyor.",
       "linkler": [
-        {"ad": "Webrazzi", "url": "https://webrazzi.com/2026/12/25/trump-cinin-yapay-zeka-ciplerine-erisimini-kisitlayan-yasa-tasarisini-imzalayacak/"}
+        {"ad": "TechCrunch", "url": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/"},
+        {"ad": "Science", "url": "https://www.science.org/doi/10.1126/science.ael6556?referrer=https%3A%2F%2Fvix.ing%2F"}
       ]
     },
     {
-      "baslik": "SpaceX'in 2027'de Nvidia'dan 250 milyar dolarlık çip alması bekleniyor",
-      "metin": "Webrazzi, tutarı The New York Times'ın haberine dayandırıyor. Rakam yaklaşık ve şimdilik bir beklenti.",
+      "baslik": "Sosyal medya şirketleri çocukları korumak için köklü değişime zorlanıyor",
+      "metin": "Wired bu dönemi tütün sektörünün hesap verdiği günlere benzetiyor. Dergiye göre şirketler, Frances Haugen'ın Meta ifşasından beş yıl sonra ilk kez kapsamlı değişiklik yapmak zorunda kalıyor.",
       "linkler": [
-        {"ad": "Webrazzi", "url": "https://webrazzi.com/2026/12/25/spacexin-2027de-nvidiadan-250-milyar-dolarlik-cip-satin-almasi-bekleniyor/"}
+        {"ad": "Wired", "url": "https://www.wired.com/story/expired-tired-wired-social-media-tobacco-moment/"}
       ]
     },
     {
-      "baslik": "WhatsApp, kuantum sonrası şifrelemeyi sohbetlere getiriyor",
-      "metin": "Webrazzi'nin haberine göre hibrit koruma bire bir sohbetlerde açılmaya başladı. Amaç, uçtan uca şifrelemeyi güçlendirmek.",
+      "baslik": "Kuzey Koreli hacker'lar kripto saldırılarında yapay zeka kullanıyor",
+      "metin": "TechCrunch'ın aktardığı iddiaya göre saldırılar, yapay zekayı sosyal mühendislikle birleştiriyor. Yani hedefte yalnızca sistemler değil, insanlar da var.",
       "linkler": [
-        {"ad": "Webrazzi", "url": "https://webrazzi.com/2026/12/25/whatsapp-sohbetlerde-kuantum-sonrasi-sifreleme-korumasini-devreye-aliyor/"}
+        {"ad": "TechCrunch", "url": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/"}
       ]
     },
     {
-      "baslik": "Yapay zeka araştırmacıları gelişim hızından kaygılanıp istifa ediyor",
-      "metin": "TechCrunch bunu 2026'nın eğilimlerinden biri sayıyor: Ayrılanlar, güvenliğin gelişmenin gerisinde kaldığından endişeli. Bu kaygı, düzenleme çağrılarını da güçlendiriyor.",
+      "baslik": "En ileri yapay zeka düzeyi laptop boyu açık modellere 11 ayda iniyor",
+      "metin": "Epoch AI'ın verisine göre dizüstü bilgisayara sığan açık modeller, en gelişmiş modellerin düzeyini yaklaşık 11 ay geriden yakalıyor.",
       "linkler": [
-        {"ad": "TechCrunch", "url": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/"}
+        {"ad": "Epoch AI", "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap"}
       ]
     },
     {
-      "baslik": "Ürün yönetimi: Bir PM ajan ekibini nasıl yönetir?",
-      "metin": "Product Growth'un rehberi, önce hangi ajanların kurulacağını ve onları her hafta geliştiren üç öğrenme döngüsünü anlatıyor. Claude Code, Grok Bot ve Hermes'i de karşılaştırıyor.",
+      "baslik": "Ürün yönetimi: Microsoft Copilot'u nasıl toparladı?",
+      "metin": "Lenny's Newsletter'a konuk olan Microsoft'tan Jacob Andreou, ekibinin Copilot'u nasıl düzelttiğini anlatıyor. Ona göre yapay zekayı işte yararlı kılan şey daha akıllı model değil, bağlam.",
       "linkler": [
-        {"ad": "Product Growth", "url": "https://www.news.aakashg.com/p/grok-bot-for-pms"}
+        {"ad": "Lenny's Newsletter", "url": "https://www.lennysnewsletter.com/p/how-microsoft-fixed-copilot-and-why"}
       ]
     }
   ]
