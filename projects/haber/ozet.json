@@ -1,40 +1,70 @@
 {
-  "tarih": "2026-12-28",
+  "tarih": "2026-12-29",
   "maddeler": [
     {
-      "baslik": "Google, Gemini'ın şifrelemeyi zayıflatmasına karşı önlem ekliyor",
-      "metin": "Google, Gemini'a kriptanalize özel güvenlik önlemleri getirdiğini duyurdu. TechCrunch, bir modelin yeteneklerini güvenlik gerekçesiyle kısıtlamanın şirketler için zor bir karar olabildiğine dikkat çekiyor.",
+      "baslik": "Mistral AI ihlali doğruladı, kimlik bilgilerini yenileyin diyor",
+      "metin": "Fransız yapay zeka şirketi, 27 Aralık'ta bir güvenlik ihlali yaşadığını açıkladı ve kullanıcılardan kimlik bilgilerini değiştirmelerini istedi. Ekibiniz Mistral kullanıyorsa duyuruya bakmakta fayda var.",
       "linkler": [
-        {"ad": "Google DeepMind", "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"},
-        {"ad": "TechCrunch", "url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/"}
+        {
+          "ad": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/"
+        },
+        {
+          "ad": "Webrazzi",
+          "url": "https://webrazzi.com/2026/12/28/mistral-ai-siber-saldiriya-ugradi-kullanici-verileri-risk-altinda/"
+        }
       ]
     },
     {
-      "baslik": "Trump, çip ihracatı tasarısına karşı Cumhuriyetçileri uyardı",
-      "metin": "TechCrunch'ın aktardığına göre Trump adına gönderilen mesajda, yeni çip ihracat kısıtlarının Tayvan'a saldırıyı kaçınılmaz kılacağı ve işin dünya savaşına varabileceği savunuluyor.",
+      "baslik": "Trump çip ihracatı tasarısını imzalamayacak ama yasalaşacak",
+      "metin": "Trump, Çin'in gelişmiş yapay zeka çiplerine erişimini sınırlayan tasarıya imza atmayacağını, yasalaşmasını da engellemeyeceğini söyledi. Daha önce Cumhuriyetçileri bu kısıtlara karşı uyardığı bildirilmişti.",
       "linkler": [
-        {"ad": "TechCrunch", "url": "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/"}
+        {
+          "ad": "The Verge",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act"
+        },
+        {
+          "ad": "Webrazzi",
+          "url": "https://webrazzi.com/2026/12/28/trump-cip-ihracatini-kisitlayan-yasa-tasarisini-imzalamayacagini-acikladi/"
+        }
       ]
     },
     {
-      "baslik": "Asya-Pasifik yılı yüksek siber alarmla kapatıyor",
-      "metin": "TechCrunch'a göre Çin'in ödeme sektörü, yapay zeka destekli olduğundan şüphelenilen bir saldırıya uğradı. Bölgedeki bir dizi veri sızıntısı da milyonlarca kişinin bilgilerini etkiliyor.",
+      "baslik": "Claude Desktop'ta gizli cihaz kontrolü iddiası",
+      "metin": "Hacker News'te öne çıkan paylaşımlar, Anthropic'in masaüstü uygulamasında gizli bir cihaz kontrolü olduğunu öne sürüyor; bunun bilgisayarınızda çalışıp çalışmadığını denetleyen bir araç da yayımlandı. Bir başlık, bir Anthropic mühendisinin uygulamaya \"truva atı\" konduğunu doğruladığını iddia ediyor.",
       "linkler": [
-        {"ad": "TechCrunch", "url": "https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/"}
+        {
+          "ad": "GitHub",
+          "url": "https://github.com/LayoutXML/Umber-Finch-check"
+        },
+        {
+          "ad": "X",
+          "url": "https://twitter.com/addyosmani/status/2137276318526148657"
+        }
       ]
     },
     {
-      "baslik": "Nvidia'nın yapay zeka çipleri EUV kapasitesinin %6-9'unu kullanıyor",
-      "metin": "Epoch AI'ın verisine göre bu çiplerin dünya EUV kapasitesindeki payı 2023'te %1'di.",
+      "baslik": "Springer Nature siteleri siber saldırı sonrası günlerdir kapalı",
+      "metin": "24 Aralık'ta fark edilen saldırının ardından Nature ve BioMed Central dahil yayıncının sitelerine ulaşılamıyor. Ars Technica'ya göre neyin ters gittiği ve erişimin ne zaman döneceği henüz açıklanmadı.",
       "linkler": [
-        {"ad": "Epoch AI", "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share"}
+        {
+          "ad": "The Verge",
+          "url": "https://www.theverge.com/tech/1062898/springer-nature-outage-cyberattack"
+        },
+        {
+          "ad": "Ars Technica",
+          "url": "https://arstechnica.com/science/2026/12/big-scientific-publisher-down-for-five-days-due-to-cybersecurity-incident/"
+        }
       ]
     },
     {
-      "baslik": "Ürün yönetimi: SVPG'ye göre 2027 \"ürün modeli\" yılı olacak",
-      "metin": "SVPG, yeni yıl için büyük bir tahminde bulunuyor: 2027, ürün modelinin yılı olacak. Yazar, bunun bir temenniden ibaret kalabileceğini de baştan kabul ediyor.",
+      "baslik": "Ürün: Loom, Mac uygulamasını yapay zekayla altı haftada yeniledi",
+      "metin": "Lenny's Newsletter'ın yeni bölümünde Loom'dan Zach Waugh ve Rick Messer, uygulamayı yapay zekayla nasıl sıfırdan yazdıklarını gösteriyor. Bölümün odağında Codex, Cursor ve küçük ekipler var.",
       "linkler": [
-        {"ad": "SVPG", "url": "https://www.svpg.com/2027-the-year-of-the-product-model/"}
+        {
+          "ad": "Lenny's Newsletter",
+          "url": "https://www.lennysnewsletter.com/p/inside-looms-ai-playbook-codex-cursor"
+        }
       ]
     }
   ]
