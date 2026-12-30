@@ -1,69 +1,69 @@
 {
-  "tarih": "2026-12-29",
+  "tarih": "2026-12-30",
   "maddeler": [
     {
-      "baslik": "Mistral AI ihlali doğruladı, kimlik bilgilerini yenileyin diyor",
-      "metin": "Fransız yapay zeka şirketi, 27 Aralık'ta bir güvenlik ihlali yaşadığını açıkladı ve kullanıcılardan kimlik bilgilerini değiştirmelerini istedi. Ekibiniz Mistral kullanıyorsa duyuruya bakmakta fayda var.",
-      "linkler": [
-        {
-          "ad": "BleepingComputer",
-          "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/"
-        },
-        {
-          "ad": "Webrazzi",
-          "url": "https://webrazzi.com/2026/12/28/mistral-ai-siber-saldiriya-ugradi-kullanici-verileri-risk-altinda/"
-        }
-      ]
-    },
-    {
-      "baslik": "Trump çip ihracatı tasarısını imzalamayacak ama yasalaşacak",
-      "metin": "Trump, Çin'in gelişmiş yapay zeka çiplerine erişimini sınırlayan tasarıya imza atmayacağını, yasalaşmasını da engellemeyeceğini söyledi. Daha önce Cumhuriyetçileri bu kısıtlara karşı uyardığı bildirilmişti.",
+      "baslik": "Anthropic, Claude'daki gizli cihaz tarama modülünü kaldırdı",
+      "metin": "Dün iddia olarak aktardığımız konuda yeni gelişme: Claude masaüstü uygulamasına kullanıcılara haber verilmeden eklenen ve bazı cihazlardan sessizce bilgi toplayan modül, tepkilerin ardından kaldırıldı.",
       "linkler": [
         {
           "ad": "The Verge",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act"
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner"
         },
         {
           "ad": "Webrazzi",
-          "url": "https://webrazzi.com/2026/12/28/trump-cip-ihracatini-kisitlayan-yasa-tasarisini-imzalamayacagini-acikladi/"
+          "url": "https://webrazzi.com/2026/12/29/anthropic-claudeun-kullanici-cihazlarini-tarayan-gizli-ozelligini-kaldirdi/"
         }
       ]
     },
     {
-      "baslik": "Claude Desktop'ta gizli cihaz kontrolü iddiası",
-      "metin": "Hacker News'te öne çıkan paylaşımlar, Anthropic'in masaüstü uygulamasında gizli bir cihaz kontrolü olduğunu öne sürüyor; bunun bilgisayarınızda çalışıp çalışmadığını denetleyen bir araç da yayımlandı. Bir başlık, bir Anthropic mühendisinin uygulamaya \"truva atı\" konduğunu doğruladığını iddia ediyor.",
-      "linkler": [
-        {
-          "ad": "GitHub",
-          "url": "https://github.com/LayoutXML/Umber-Finch-check"
-        },
-        {
-          "ad": "X",
-          "url": "https://twitter.com/addyosmani/status/2137276318526148657"
-        }
-      ]
-    },
-    {
-      "baslik": "Springer Nature siteleri siber saldırı sonrası günlerdir kapalı",
-      "metin": "24 Aralık'ta fark edilen saldırının ardından Nature ve BioMed Central dahil yayıncının sitelerine ulaşılamıyor. Ars Technica'ya göre neyin ters gittiği ve erişimin ne zaman döneceği henüz açıklanmadı.",
+      "baslik": "Sony, PlayStation verileriyle yapay zeka eğitiyor olabilir",
+      "metin": "The Verge'e göre Sony, PlayStation hesaplarından otomatik topladığı kişisel verileri birkaç aydır yapay zeka eğitiminde kullanıyor olabilir. Notebookcheck, yeni gizlilik politikasının kullanıcılara bunu reddetme seçeneği sunmadığını yazıyor.",
       "linkler": [
         {
           "ad": "The Verge",
-          "url": "https://www.theverge.com/tech/1062898/springer-nature-outage-cyberattack"
+          "url": "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training"
         },
         {
-          "ad": "Ars Technica",
-          "url": "https://arstechnica.com/science/2026/12/big-scientific-publisher-down-for-five-days-due-to-cybersecurity-incident/"
+          "ad": "Notebookcheck",
+          "url": "https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html"
         }
       ]
     },
     {
-      "baslik": "Ürün: Loom, Mac uygulamasını yapay zekayla altı haftada yeniledi",
-      "metin": "Lenny's Newsletter'ın yeni bölümünde Loom'dan Zach Waugh ve Rick Messer, uygulamayı yapay zekayla nasıl sıfırdan yazdıklarını gösteriyor. Bölümün odağında Codex, Cursor ve küçük ekipler var.",
+      "baslik": "Linux tarafında iki ciddi güvenlik açığı duyuruldu",
+      "metin": "oss-security listesindeki ConfusedTCP duyurusu, varsayılan ayarlardaki Linux çekirdeğinde uzaktan bellek bozulmasına yol açan bir açığı anlatıyor. Wakefield'ın ayrı araştırması ise glibc'de parolasız root yetkisi veren 26 yıllık bir hatayı bildiriyor.",
       "linkler": [
         {
-          "ad": "Lenny's Newsletter",
-          "url": "https://www.lennysnewsletter.com/p/inside-looms-ai-playbook-codex-cursor"
+          "ad": "oss-security",
+          "url": "https://www.openwall.com/lists/oss-security/2026/12/29/9"
+        },
+        {
+          "ad": "Wakefield",
+          "url": "https://wakefield.co/research/glibc-local-privilege-escalation"
+        }
+      ]
+    },
+    {
+      "baslik": "Meta'nın yapay zeka şefi, insanların çalışmadığı bir gelecek öngördü",
+      "metin": "The Verge'e göre Alexandr Wang, girişim kurucularına özel bir etkinlikte insanlara \"aptal\" dedi ve yapay zeka sonrası toplumda insanların çalışmayacağını söyledi. TechCrunch, bu sözlerin Meta'nın dışarıya anlattığı iyimser tabloyla çeliştiğini yazıyor.",
+      "linkler": [
+        {
+          "ad": "The Verge",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording"
+        },
+        {
+          "ad": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/"
+        }
+      ]
+    },
+    {
+      "baslik": "Ürün: Ajanlar gece çalışıyor, peki sabah kim kontrol ediyor?",
+      "metin": "Scrum.org yazısı, Sprint'i ajanların çalıştığı saatlere göre değil, insanların ayırabildiği saatlere göre planlamayı öneriyor. Verdiği örnekte ajanlar hafta sonu 50 iş bitiriyor, pazartesi sabahı ise hiçbirine henüz bakılmamış oluyor.",
+      "linkler": [
+        {
+          "ad": "Scrum.org",
+          "url": "https://www.scrum.org/resources/blog/ai-works-all-night-who-checks-it-morning"
         }
       ]
     }
