@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Üç sprint</title>
+<meta name="claude:search" content="Türkçe, seçimli bir Product Owner ve iş analisti simülasyon oyunu. Oyuncu kurgusal bir iş makinesi kiralama şirketinde üç sprint boyunca paydaşlara soru sorar, kapasiteye göre iş seçer, hayır der, sprint içi krizleri yönetir ve kararlarının gecikmeli sonuçlarını karnede görür. Petrol yeşili zemin, çizim karakterler ve makine parkı illüstrasyonu.">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--ink:#10282b;--mut:#4b6467;--line:#cfdedc;--soft:#e3f2ef;--deep:#0e4a50;--on:#f1fbf9;--hot:#cf3d17;--btn:#d6421b;--good:#0b6f5a}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#07282c;--ink:#eaf5f3;--mut:#a5c2c0;--line:#24525a;--soft:#0e3a40;--hot:#ff8a63;--good:#74dcc0}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,"Segoe UI",sans-serif;overflow-x:hidden;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,9vw,60px)}h2{font-size:clamp(30px,6vw,40px)}h3{font-size:23px}
+p{margin:0}
+button{font:600 17px/1.35 Barlow,"Segoe UI",sans-serif;color:inherit;cursor:pointer;min-height:48px;border-radius:8px}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.w{max-width:760px;margin:0 auto;padding:0 18px}
+.go{display:block;width:100%;background:var(--btn);color:#fff;border:0;padding:14px 20px;font-size:18px}
+.go:disabled{background:var(--line);color:var(--mut);cursor:not-allowed}
+.mut{color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#bar{background:var(--deep);color:var(--on);position:sticky;top:0;z-index:5;padding:10px 0 12px}
+#bar[hidden]{display:none}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px}
+.top button{background:none;border:0;min-height:44px;font-size:15px;font-weight:500;text-decoration:underline;padding:0 4px;margin:-6px 0}
+.ms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ms span{display:flex;justify-content:space-between;font-size:14px}
+.ms i{display:block;height:7px;border-radius:4px;background:#ffffff33;overflow:hidden}
+.ms i b{display:block;height:100%;background:#8fe3d2;transition:width .5s}
+.ms .low i b{background:#ff8a63}
+#ask{background:var(--soft);color:var(--ink);padding:12px 0}#ask[hidden]{display:none}
+#ask div{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+#ask button{border:1px solid var(--ink);background:none;padding:6px 16px;min-height:44px}
+</style>
+<header id="bar" hidden></header>
+<section id="ask" hidden><div class="w"><span>Bu oyun silinsin mi?</span><button id="yes">Sil, baştan başla</button><button id="no">Vazgeç</button></div></section>
+
+<style>
+#intro{background:var(--deep);color:var(--on);min-height:100vh}
+#intro[hidden]{display:none}
+#intro svg.yard{display:block;width:100%;height:clamp(230px,42vh,400px)}
+#intro .w{padding-top:22px;padding-bottom:36px;display:grid;gap:16px}
+#intro ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+#intro li{border-top:1px solid #ffffff40;padding-top:10px}
+</style>
+<main id="intro">
+<svg class="yard" viewBox="0 0 800 400" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Gün doğumunda bir iş makinesi parkı: depo, manlift, forklift ve jeneratör">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fb7b5"/><stop offset="1" stop-color="#ffd9b0"/></linearGradient></defs>
+<rect width="800" height="400" fill="url(#g)"/><circle cx="560" cy="215" r="58" fill="#fff0cf"/>
+<path d="M0 270V215h60v-40h50v50h70v-70h46v80h90v-50h60v60h120v-80h44v70h80v-45h60v60h120v25z" fill="#6fb0ab"/>
+<path d="M0 330V190L90 150l90 40 90-40 90 40v140z" fill="#17686d"/><path d="M0 330V190l90-40v180z" fill="#1f7c80"/>
+<path d="M40 330V230h100v100zM200 330V230h120v100z" fill="#0b3a3f"/><path d="M200 230h120v14H200zM200 252h120v6H200z" fill="#2a8d90"/>
+<rect y="326" width="800" height="74" fill="#3b5355"/><rect y="326" width="800" height="7" fill="#58777a"/>
+<path d="M0 372h90M150 372h90M300 372h90M450 372h90M600 372h90M750 372h60" stroke="#dfe9e6" stroke-width="6"/>
+<ellipse cx="640" cy="352" rx="120" ry="9" fill="#24383a"/>
+<path d="M600 300L700 190 610 108" fill="none" stroke="#c98f07" stroke-width="20" stroke-linejoin="round"/><path d="M600 296L696 188 608 106" fill="none" stroke="#f7c325" stroke-width="13" stroke-linejoin="round"/><circle cx="698" cy="189" r="10" fill="#0b3a3f"/>
+<path d="M556 66h78v44h-78z" fill="none" stroke="#0b3a3f" stroke-width="6"/><path d="M556 88h78" stroke="#0b3a3f" stroke-width="4"/><path d="M584 108V70q0-10 11-10t11 10v38z" fill="#f2542d"/><circle cx="595" cy="48" r="11" fill="#c98a63"/><path d="M582 46q0-14 13-14t13 14z" fill="#fff"/>
+<path d="M548 292h170l14 34H540z" fill="#f7c325"/><path d="M636 292h82l14 34h-96z" fill="#dca50e"/><g fill="#152b2d"><circle cx="572" cy="334" r="22"/><circle cx="700" cy="334" r="22"/></g><g fill="#9fb8b6"><circle cx="572" cy="334" r="9"/><circle cx="700" cy="334" r="9"/></g>
+<ellipse cx="400" cy="354" rx="112" ry="8" fill="#24383a"/>
+<path d="M372 326v-54l22-50h56l20 60v44z" fill="#f2542d"/><path d="M430 222h20l20 60v44h-40z" fill="#c23c18"/><path d="M394 270l14-36h32l12 36z" fill="#d6efec"/>
+<path d="M356 190v148M344 190v148" stroke="#152b2d" stroke-width="6"/><path d="M356 336h-70" stroke="#152b2d" stroke-width="7"/><path d="M290 286h50v46h-50z" fill="#e0a565"/><path d="M322 286h18v46h-18z" fill="#bd8145"/><path d="M290 303h50" stroke="#8f5f2f" stroke-width="3"/>
+<g fill="#152b2d"><circle cx="388" cy="336" r="20"/><circle cx="456" cy="338" r="17"/></g><g fill="#9fb8b6"><circle cx="388" cy="336" r="8"/><circle cx="456" cy="338" r="7"/></g>
+</svg>
+<div class="w">
+<h1>Üç sprint</h1>
+<p>Rampa Kiralama'da forklift, manlift ve jeneratör kiralayan sistemin Product Owner'ısın. Aynı zamanda tek analistisin. Üç sprint sonra yönetim kurulu bu ürüne yatırıma devam edip etmeyeceğine karar verecek.</p>
+<button class="go" id="start">Birinci sprinte başla</button>
+<ul>
+<li>Sorman gereken her şeyi sormaya hakkın yetmeyecek. Yapılması istenen her işe kapasiten de yetmeyecek.</li>
+<li>Kimse neyi atladığını o an söylemez. Bazı kararlar bir iki sprint sonra önüne gelir.</li>
+<li>Değer, güven, ekip veya kalite sıfırlanırsa oyun biter.</li>
+</ul>
+<p style="font-size:15px;opacity:.85">Yaklaşık 25 dakika. Kaldığın yer bu cihazda saklanır. Şirket ve kişiler kurgudur.</p>
+</div>
+</main>
+
+<style>
+#game{padding:24px 0 110px}#game[hidden]{display:none}
+#game>.w{display:grid;gap:20px}
+.who{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center}
+.who svg{width:64px;height:64px;border-radius:50%;display:block}
+.who b{display:block;font-size:18px;line-height:1.25}.who span{font-size:15px;color:var(--mut)}
+.it{border-top:2px solid var(--ink);padding-top:16px;display:grid;gap:14px}
+.say{font-size:18px;background:var(--soft);padding:14px 16px;border-radius:4px 14px 14px 14px}
+.qs{display:grid;gap:8px}
+.op{display:block;width:100%;text-align:left;background:none;border:1px solid var(--line);padding:11px 14px;font-weight:500}
+@media(hover:hover){.op:hover:not(:disabled){border-color:var(--ink)}}
+.op:disabled{cursor:default;color:var(--mut)}
+.op[aria-pressed=true]{background:var(--deep);color:var(--on);border-color:var(--deep)}
+.pt{display:flex;justify-content:space-between;gap:14px;align-items:center}.pt em{flex:none;font-style:normal;font-weight:700;white-space:nowrap}
+.an{padding:4px 0 8px 14px;border-left:1px solid var(--line);margin-left:4px}.an b{display:block;font-weight:600}
+.tag{font-size:15px;font-weight:600;color:var(--hot)}
+.foot{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px 0 14px}
+.foot .w{display:grid;gap:8px}.foot p{font-size:15px}
+.cap{height:12px;background:var(--soft);border-radius:6px;overflow:hidden}.cap b{display:block;height:100%;background:var(--good);transition:width .3s}.cap.over b{background:var(--btn)}
+.dl{display:flex;flex-wrap:wrap;gap:6px 18px;font-weight:700}.up{color:var(--good)}.dn{color:var(--hot)}
+.res{border-top:1px solid var(--line);padding-top:14px;display:grid;gap:6px}
+.src{font-size:16px}.src b{font-weight:600}
+.less{font-size:16px;color:var(--mut)}
+.sum{display:grid;gap:12px;background:var(--soft);padding:18px;border-radius:10px}
+.sum div{display:grid;grid-template-columns:62px minmax(0,1fr) 84px;gap:12px;align-items:center}
+.sum i{height:14px;background:var(--bg);border-radius:7px;overflow:hidden}.sum i b{display:block;height:100%;background:var(--good)}
+.sum span:last-child{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.verd{background:var(--deep);color:var(--on);padding:24px 20px;border-radius:12px;display:grid;gap:12px}
+details{border-top:1px solid var(--line);padding-top:6px}summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer;text-decoration:underline}
+details li{margin-bottom:8px}
+</style>
+<main id="game" hidden></main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const MN=['Değer','Güven','Ekip','Kalite'];
+
+/* ---------- Kişiler ---------- */
+const P={
+ nur:{n:'Nurcan Tezel',r:'Satış direktörü',loud:1,c:['#f4b49b','#e6b48f','#6b2f1c','#b3261e'],h:'long'},
+ hal:{n:'Haluk Ersin',r:'Genel müdür yardımcısı',loud:1,c:['#a9d5d0','#d9a47f','#c9ced0','#1c3b52'],h:'short',x:'tie'},
+ der:{n:'Derya Aksu',r:'Grup müdürü, yöneticin',loud:1,c:['#f6d98a','#edc3a0','#2b2320','#3d6b4f'],h:'bob',x:'glass'},
+ fig:{n:'Figen Oral',r:'Finans müdürü',c:['#c8dcb4','#e9bd98','#8a5a34','#5a4a78'],h:'bun',x:'glass'},
+ mer:{n:'Mert Yalın',r:'Depo ve saha şefi',c:['#ffc98f','#b97a52','#241a16','#f2542d'],h:'hat',x:'beard'},
+ tol:{n:'Tolga Sezer',r:'Kıdemli developer',c:['#b9d3ea','#dba985','#3a2a20','#2d5f5d'],h:'short',x:'beard'},
+ sib:{n:'Sibel Kaya',r:'Developer',c:['#f0c4cf','#cf9a72','#1d1613','#d9921a'],h:'long',x:'glass'}
+};
+function face(k){const p=P[k],[bg,sk,ha,sh]=p.c;
+ const back={long:`<path d="M27 46Q25 20 50 19T73 46V74H27z" fill="${ha}"/>`,bob:`<path d="M28 46Q26 20 50 19T72 46V60H28z" fill="${ha}"/>`,bun:`<circle cx="50" cy="17" r="10" fill="${ha}"/><path d="M31 48Q29 22 50 22T69 48z" fill="${ha}"/>`}[p.h]||'';
+ const front={long:`<path d="M32 43Q34 26 52 26T68 43Q58 40 52 31 44 41 32 43z" fill="${ha}"/>`,bob:`<path d="M32 42Q32 25 50 25T68 42Q50 34 32 42z" fill="${ha}"/>`,bun:`<path d="M32 40Q34 25 50 25T68 40Q50 30 32 40z" fill="${ha}"/>`,short:`<path d="M31 43Q28 22 50 21T69 43L65 35Q50 31 36 35z" fill="${ha}"/>`,hat:`<path d="M30 37Q30 18 50 18T70 37z" fill="#f7c325"/><path d="M50 18Q70 18 70 37H56z" fill="#dca50e"/><rect x="25" y="35" width="50" height="5" rx="2.5" fill="#f7c325"/>`}[p.h];
+ const x=p.x==='glass'?'<g fill="none" stroke="#1b2b2d" stroke-width="2"><circle cx="42" cy="48" r="6.5"/><circle cx="58" cy="48" r="6.5"/><path d="M48.500 48h3"/></g>':p.x==='beard'?`<path d="M32 51Q33 71 50 71T68 51Q64 58 58 57T50 57 42 57 32 51z" fill="${p.h==='hat'?ha:'#4a3527'}"/>`:p.x==='tie'?'<path d="M47 78h6l3 22H44z" fill="#d6421b"/>':'';
+ return `<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="${bg}"/>${back}<path d="M12 100Q14 77 42 74h16q28 3 30 26z" fill="${sh}"/><path d="M50 74h8q28 3 30 26H50z" fill="#0002"/><path d="M43 62h14v13q-7 7-14 0z" fill="${sk}"/><path d="M43 66q7 6 14 0v4q-7 6-14 0z" fill="#0002"/><path d="M32 44Q32 26 50 26T68 44 60 66 50 69 40 66 32 44z" fill="${sk}"/>${front}<g fill="#1b2b2d"><circle cx="42" cy="48" r="2.300"/><circle cx="58" cy="48" r="2.300"/></g>${p.x==='beard'?x:''}<path d="M45 60q5 3.500 10 0" stroke="${p.x==='beard'?'#f3d6c4':'#7d3f2e'}" stroke-width="2.200" fill="none" stroke-linecap="round"/>${p.x!=='beard'?x:''}</svg>`}
+const who=(k,ex)=>`<div class="who">${face(k)}<div><b>${P[k].n}</b><span>${P[k].r}${ex?' · '+ex:''}</span></div></div>`;
+
+/* ---------- İşler. fx: [değer, güven, ekip, kalite] ----------
+ q: t soru, a cevap, k gizli kural ya da daha iyi çözüm çıkarır mı
+ v: need = bu soru sorulduysa görünür, hide = bu soru sorulduysa kaybolur */
+const I=[
+{id:'kopya',s:1,w:'nur',n:'Teklif kopyalama',m:'Teklif ekranına kopyala butonu koyun. Ekip aynı müşteriye her seferinde sıfırdan teklif yazıyor. Bu hafta olsun, iş kaçırıyoruz.',
+ q:[{t:'Buton ekranda nerede dursun?',a:'Görünür bir yerde işte. Onu sen bilirsin.'},
+    {t:'Kopyalanan teklifte hangi fiyat gelsin?',a:'Bugünkü tabii. Yakıt zammından sonra eski fiyatla iş alırsak zarar yazarız.',k:1},
+    {t:'Kaçan son on teklife birlikte bakabilir miyiz?',a:'Baktık. Altısında fiyat değil hız sorunmuş. Makine o tarihte boşta mı diye depoya telefon açılıyor, cevap bir buçuk günde geliyor.',k:1}],
+ v:[{n:'Kopyala butonu',p:3,hide:1,fx:[4,5,0,0],r:'Satış ekibi butonu ilk gün kullanmaya başladı.',late:{fx:[-9,-5,0,-4],r:'On bir teklif eski fiyatla kopyalandı. İkisi imzalandı ve zararına kiralandı.',src:'Kopyalanan teklifte hangi fiyatın geleceğini sormamıştın.',less:'Kopyala, aktar ve varsayılan değer içeren her istekte sor: hangi veri taşınmalı, hangisi yenilenmeli?'}},
+    {n:'Kopyala butonu, güncel fiyatla',p:5,need:1,fx:[5,5,0,1],r:'Kopyalanan teklifler güncel fiyatla açılıyor. Satış memnun, kaçan iş sayısı pek değişmedi.'},
+    {n:'Teklif ekranında makine müsaitliği',p:8,need:2,fx:[14,4,0,2],r:'Teklifler bir buçuk gün yerine yarım saatte çıkıyor. Nurcan butonu bir daha sormadı.',less:'İstenen çözüm kopyalama butonuydu, sorun beklemekti. Son gerçek örneklere bakmak ikisini ayırır.'}]},
+{id:'gecik',s:1,w:'fig',n:'Gecikme bedeli',m:'Geç dönen makinelerin gecikme bedelini elle hesaplıyorum. Ay sonunda iki günüm gidiyor. Acil değil, sıraya alırsanız sevinirim.',
+ q:[{t:'Çıktı hangi formatta olsun?',a:'Excel yeter, gerçekten. Kesilecekleri göreyim, faturayı ben keserim.',k:1},
+    {t:'Ayda kaç tane oluyor, atlanan var mı?',a:'Kırk civarı. Yetişemediğim on, on iki tanesi hiç faturalanmıyor. Kimseye söylemedim ama canımı sıkıyor.',k:1},
+    {t:'Geciken gün nasıl sayılıyor, istisnası var mı?',a:'Makine arızalıysa saymayız. Şantiye resmi olarak kapalıysa onu da saymayız. Bunu bir ben bilirim, bir de Mert.',k:1}],
+ v:[{n:'Otomatik gecikme faturası',p:13,hide:2,fx:[17,3,0,0],early:1,r:'Gecikme bedelleri artık kendiliğinden faturalanıyor. Kaçan tutar ilk kez görünür oldu.',late:{fx:[-6,-10,0,-7],r:'Arızalı makineler için de gecikme faturası kesildi. Üç müşteri itiraz etti, Figen iki gün iade düzeltti.',src:'Geciken günün istisnalarını sormamıştın.',less:'Hesap içeren işlerde istisnayı en çok işi elle yapan bilir. "Bunu ne zaman saymazsınız?" diye sor.'}},
+    {n:'Otomatik gecikme faturası, istisnalarla',p:13,need:2,fx:[22,5,0,2],early:1,r:'Gecikme bedelleri doğru faturalanıyor, itiraz yok. Figen ay sonunu ilk kez erken kapattı.'},
+    {n:'Gecikme listesi, Excel çıktısı',p:5,need:0,fx:[13,5,0,1],early:1,r:'Figen listeyi açıp faturaları yarım günde kesiyor. Atlanan kalmadı.',less:'"Hangi format?" sorusu önemsiz görünüyordu. Kullanıcının razı olduğu en basit çıktı, işi 13 puandan 5 puana indirdi.'}]},
+{id:'foto',s:1,w:'mer',n:'Hasar fotoğrafı',m:'Teslimde çektiğimiz hasar fotoğrafları telefonda kalıyor. Sisteme yüklesek iyi olurdu. Vaktiniz olursa tabii.',
+ q:[{t:'Kaç fotoğraf yeterli?',a:'Dört köşe, bir de sayaç. Fazlasına kimse bakmaz.'},
+    {t:'Fotoğraf olmayınca ne yaşanıyor?',a:'Müşteri "bende olmadı" diyor, tamiri biz ödüyoruz. Geçen ay üç tane oldu.',k:1},
+    {t:'Fotoğrafı çektiğiniz yerde internet var mı?',a:'Şantiyede mi? Çoğunda çekmiyor. Depoya dönünce hallederiz diyoruz, sonra unutuluyor.',k:1}],
+ v:[{n:'Teslim ekranından fotoğraf yükleme',p:5,hide:2,fx:[3,3,0,0],r:'Ekran canlıda. Demoda herkes beğendi.',late:{fx:[-4,-5,-3,0],r:'Fotoğraf ekranını kimse kullanmıyor. Şantiyede internet yok, yükleme her seferinde hata veriyor.',src:'Fotoğrafın çekildiği yerde internet olup olmadığını sormamıştın.',less:'Saha işlerinde ekranı değil, kullanıldığı yeri sor: internet, eldiven, güneş, acele.'}},
+    {n:'Fotoğraf yükleme, internetsiz de çalışır',p:8,need:2,fx:[10,5,0,2],r:'Ekip fotoğrafı şantiyede çekiyor, sistem sonra gönderiyor. İlk hasar itirazı fotoğrafla kapandı.'}]},
+{id:'tekno',s:1,w:'tol',n:'Fatura servisinin yenilenmesi',m:'Fatura servisi desteği bitmiş bir kütüphanede çalışıyor. Bir gün patlayacak. Ne zaman bilmiyorum, o yüzden kimseye anlatamıyorum.',
+ q:[{t:'Patlarsa ne durur, ne kadar sürede döneriz?',a:'Ay sonu faturalar durur. Geri dönmek bir iki gün sürer. Ay sonuna denk gelirse kötü.',k:1},
+    {t:'En riskli parçayı ayırabilir miyiz?',a:'Aslında evet. Bağlantı katmanını değiştirsem risk büyük ölçüde biter, 3 puan. Kalanı bekler.',k:1}],
+ v:[{n:'Fatura servisini tümüyle yenile',p:8,fx:[0,0,7,13],r:'Fatura servisi yenilendi. Dışarıdan kimse fark etmedi, Tolga rahat uyuyor.'},
+    {n:'Yalnızca riskli bağlantı katmanı',p:3,need:1,fx:[0,0,5,10],r:'Riskli katman değişti. Tolga kalan kısmı backlog\'a not düştü.',less:'Teknik işi "ya hep ya hiç" diye bırakma. "En riskli parça hangisi?" sorusu çoğu zaman küçük bir iş çıkarır.'}],
+ skip:{at:2,fx:[-7,-11,-7,-15],r:'Fatura servisi ay sonunda çöktü. Faturalar bir buçuk gün gecikti, ekip gece çalıştı.',src:'Tolga\'nın uyardığı fatura servisi iki sprinttir sırada bekliyordu.',less:'Tarihi belli olmayan risk listede hep sona düşer. "Olursa ne durur?" sorusu onu iş diline çevirir.'}},
+{id:'kurul',s:1,w:'hal',n:'Kurul beklentisi',info:1,m:'Üç sprint sonra kuruldayız. Bu ürünün geleceğini konuşacaklar. Güzel bir şeyler görmek isterim.',
+ q:[{t:'Nasıl bir sunum istersiniz?',a:'Kısa olsun. On dakika.'},
+    {t:'Kurul hangi sayıya bakıp karar verecek?',a:'Gelir kaçağı. Geçen yıl tahsil edemediğimiz bedeller kurulun canını sıktı. Yeni ekran değil, o sayının indiğini görmek istiyorlar.',k:1}]},
+
+{id:'app',s:2,w:'hal',n:'Müşteri mobil uygulaması',m:'Rakip mobil uygulama çıkarmış. Bizde de olmalı, kurula gösterelim. Ne zaman biter?',
+ q:[{t:'iOS mu, Android mi?',a:'İkisi de. Bunu sormanıza şaşırdım.'},
+    {t:'Rakibin uygulamasında en çok neyi beğendiniz?',a:'Müşteri makinesinin ne zaman geleceğini görüyor. Bizde bunu öğrenmek için arıyorlar, o telefonlar bana kadar geliyor.',k:1},
+    {t:'Kurula bu konuda bir söz verildi mi?',a:'Adını andım, tarih vermedim. Şimdi olmazsa dünya yıkılmaz.',k:1}],
+ v:[{n:'Mobil uygulama, ilk sürüm',p:20,fx:[3,2,-10,-4],r:'İki haftada giriş ekranı ve boş bir ana sayfa çıktı. Haluk Bey nazikçe "devamı gelir" dedi.',less:'Rakipte görülen çözüm, ihtiyacın kendisi değildir. "En çok neyi beğendiniz?" sorusu asıl ihtiyacı söyletir.'},
+    {n:'Teslim saatini SMS ile bildirme',p:5,need:1,fx:[9,9,2,0],r:'"Makinem nerede?" telefonları üçte bire indi. Haluk Bey mobil uygulamayı bir daha açmadı.'}]},
+{id:'prim',s:2,w:'nur',n:'Satışçı prim ekranı',m:'Satışçılar primini ekranda görsün. Motivasyonları buna bağlı, ekibe de söyledim.',
+ q:[{t:'Görünmeyince ne oluyor?',a:'Ay sonunda herkes bana soruyor. Yarım günüm gidiyor.'},
+    {t:'Prim kuralını kim belirliyor, yazılı mı?',a:'İnsan kaynaklarında bir Excel var. Bu ay değişecekmiş, son halini ben de görmedim.',k:1}],
+ v:[{n:'Prim ekranı',p:8,hide:1,fx:[2,6,0,0],r:'Prim ekranı açıldı. Satış katında alkış var.',late:{fx:[-3,-10,0,-4],r:'Prim kuralı değişti, ekran eski kuralla hesapladı. Satışçılar eksik ödeme aldığını düşündü.',src:'Prim kuralının kime ait olduğunu ve değişip değişmeyeceğini sormamıştın.',less:'Hesap kuralının sahibi, talebi getiren kişi olmayabilir. "Bu kural kimin, ne sıklıkla değişir?" diye sor.'}},
+    {n:'Prim ekranı, kuralı ayarlanabilir',p:13,need:1,fx:[3,7,0,1],r:'Kural değişti, ekran aynı gün güncellendi. Düzgün iş, ama 13 puanın karşılığı yarım günlük bir rahatlama oldu.',less:'Doğru yapılmış iş, doğru seçilmiş iş demek değildir. Bu 13 puanla ne yapılabilirdi?'}]},
+{id:'bakim',s:2,w:'mer',n:'Bakım kontrolü',m:'Bakımı gelmiş bir makine yine kiraya çıkmış geçen hafta. Haberiniz olsun diye yazdım.',
+ q:[{t:'Hangi makineydi, ne olabilirdi?',a:'Manlift. Fren bakımıydı. Bir şey olmadı, ama şansımıza.',k:1},
+    {t:'Bakım tarihi sistemde duruyor mu?',a:'Duruyor da kiralama ekranı ona bakmıyor. Baksa yeter aslında.',k:1},
+    {t:'Bakımı geçen makine hiç mi çıkamaz?',a:'Servis şefi bakıp onaylarsa çıkar. Küçük bakımlarda oluyor.',k:1}],
+ v:[{n:'Bakım takip modülü',p:8,fx:[5,4,0,8],ex:2,r:'Bakım takibi ayrı bir modül olarak açıldı. Süresi geçen makine kiraya çıkmıyor.'},
+    {n:'Süresi geçen makineye kiralama engeli',p:3,need:1,fx:[6,5,1,8],ex:2,r:'Kiralama ekranı bakım tarihine bakıyor. İlk hafta dört makine durduruldu.'}],
+ ex:{fx:[0,-6,0,-2],r:'Küçük bakımı geciken makineler de durdu. Satış iki teslimatı kaçırdı, servis şefinin onay verecek ekranı yoktu.',src:'Bakım engelinin istisnasını sormamıştın.',less:'Bir şeyi engelleyen her kuralda sor: kim, hangi durumda bunu aşabilmeli?'},
+ skip:{at:3,fx:[-6,-15,-3,-13],r:'Fren bakımı gecikmiş bir manlift şantiyede arızalandı. Yaralanan yok. İş bir gün durdu, müşteri tutanak tuttu.',src:'Mert sana 2. sprintte "haberiniz olsun" diye yazmıştı.',less:'En ciddi risk çoğu zaman en alçak sesle gelir. Mesajın tonuna değil, olabileceklerin en kötüsüne bak.'}},
+
+{id:'pano',s:3,w:'hal',n:'Kurul için yönetim panosu',m:'Kurulda canlı demo yapalım. Her şeyin bir arada göründüğü bir pano olsun.',
+ q:[{t:'Kurula tek cümle söyleseniz, ne olurdu?',a:'"Kaçak şu kadardı, şu kadara indi." Bunu diyebilsem yeter.',k:1},
+    {t:'Rakamları kurulda kim sorgular?',a:'Finanstan gelen üye. Figen\'in tablosunu ezbere bilir, küsuratına kadar.',k:1},
+    {t:'Hangi renkleri tercih edersiniz?',a:'Kurumsal olsun.'}],
+ v:[{n:'Yönetim panosu, 12 gösterge',p:8,fx:[3,3,-3,0],ex:1,r:'Pano açıldı, on iki gösterge var. Kurul üyeleri hangisine bakacağını sordu.'},
+    {n:'Tek ekran: gelir kaçağı',p:3,need:0,fx:[12,6,0,0],ex:1,dep:'gecik',no:{fx:[1,-4,0,0],r:'Ekran hazır, içi boş. Gecikme bedeli işi yapılmadığı için gösterecek bir düşüş yok.'},r:'Tek ekranda tek çizgi: kaçak aşağı iniyor. Haluk Bey sunumun geri kalanını sildi.'}],
+ ex:{fx:[-4,-7,0,-3],r:'Kurulda bir üye ekrandaki rakamın finans tablosuyla tutmadığını söyledi. Beş dakika bu konuşuldu.',src:'Rakamları kimin sorgulayacağını sormamıştın.',less:'Yönetime rakam göstermeden önce o rakamı en iyi bilen kişiyle karşılaştır.'}},
+{id:'kuzey',s:3,w:'nur',n:'Kuzey İnşaat onay akışı',m:'Kuzey İnşaat kendine özel onay akışı istiyor. İmza bu hafta. Olmazsa gidiyorlar, bunu Haluk Bey de biliyor.',
+ q:[{t:'Bu müşteri cironun ne kadarı?',a:'Yüzde dördü. Az değil.'},
+    {t:'Bu özellik sözleşmede şart mı?',a:'Şart yazmıyor. "Olursa iyi olur" demişler. Ben biraz hızlı aktarmış olabilirim.',k:1},
+    {t:'Kuzey\'de bunu isteyen kişiyle konuşabilir miyim?',a:'Satın alma müdürü açtı: "Akış istemiyoruz, onaylayanın adı kayıtta görünsün yeter. Denetçi onu soruyor."',k:1}],
+ v:[{n:'Kuzey\'e özel onay akışı',p:13,fx:[6,6,-8,-5],r:'Akış yetişti, Kuzey imzaladı. Artık tek müşteri için ayrı bir kod dalı taşıyorsunuz.'},
+    {n:'Onaylayanın adı kayıtta görünsün',p:3,need:2,fx:[9,8,0,0],r:'Kuzey imzaladı. Aynı özelliği iki müşteri daha kullanmaya başladı.',less:'Talep iki kişiden geçince büyür. İsteyen kişiyle konuşmak burada 10 puan kazandırdı.'}],
+ skip:{at:4,fx:[-3,-5,0,0],soft:1,r:'Kuzey imzayı bir ay erteledi. Vazgeçmediler, ama Nurcan bunu kurulda andı.',src:'Kuzey İnşaat\'ın isteği hiç alınmadı.',less:'"Olmazsa gidiyorlar" cümlesi bir varsayımdır. Almasan bile aslını kaynağından öğren.'}},
+{id:'kvkk',s:3,w:'fig',n:'Eski kimlik fotokopileri',m:'Eski müşterilerin kimlik fotokopileri hâlâ sistemde duruyor. KVKK denetimi olacakmış. Bilginize sunarım.',
+ q:[{t:'Denetim ne zaman?',a:'Üç hafta sonra. Sprint bitince bir haftamız kalıyor.',k:1},
+    {t:'Fotokopiyle birlikte silinmemesi gereken bir şey var mı?',a:'Var. Sözleşme kaydı saklanmak zorunda, aynı klasörde duruyorlar.',k:1}],
+ v:[{n:'Süresi dolan kimlik fotokopilerini sil',p:5,fx:[0,5,0,8],ex:1,r:'Fotokopiler temizlendi. Denetçi listeye bakıp geçti.'}],
+ ex:{fx:[0,-6,-3,-12],r:'Fotokopilerle birlikte 140 eski sözleşme de silindi. Yedekten dönmek üç gün sürdü.',src:'Neyin silinmemesi gerektiğini sormamıştın.',less:'Silme işlerinde kabul kriteri ikidir: ne gidecek ve ne kesinlikle kalacak.'},
+ skip:{at:4,fx:[0,-9,0,-9],r:'Denetçi fotokopileri buldu. Rapora bulgu yazıldı, 30 gün süre verildi.',src:'Figen\'in denetim notu sprinte alınmadı.',less:'Yasal tarihi olan iş, değer sıralamasına girmez. Önce tarihi öğren.'}}
+];
+const it=id=>I.find(x=>x.id===id);
+
+/* ---------- Sprint içi olaylar. o: t seçenek, fx, r tepki, late, sh = kısa vadeli rahatlık ---------- */
+const big=S=>{const a=S.plan.map(([id,v])=>it(id).v[v]).sort((x,y)=>y.p-x.p);return a[0]?a[0].n:'Sprintteki iş'};
+const EV={1:[
+ {w:'sib',d:'4. gün',m:()=>'Nurcan Hanım masama geldi. Teklif çıktısına kampanya görseli istiyor, "yarım gün sürer" dedi. Yapayım mı? Sana sormamı istemedi aslında.',
+  o:[{t:'Yap, yarım gün için kimseyi kırmayalım.',fx:[1,5,-3,0],sh:1,r:'Görsel öğlene hazırdı. Nurcan Sibel\'e kahve getirdi.',late:{at:2,cap:1,fx:[0,0,-5,0],r:'Artık üç kişi işini doğrudan developer masasına götürüyor. Bu sprintte kapasiten 3 puan eksikti.',src:'1. sprintte Sibel\'e kapıdan gelen işi yaptırmıştın.',less:'Küçük bir istisna, herkese açık yeni bir kapıdır. İşin boyutuna değil, geldiği yola bak.'}},
+     {t:'Bana yönlendir, Nurcan\'la ben konuşurum.',fx:[0,-3,5,0],r:'Nurcan ile iki dakika konuştun. Hoşnut değildi ama görseli backlog\'a yazdırdı.'},
+     {t:'Herkese talep sürecini hatırlatan bir mail at.',fx:[0,-9,3,0],r:'Mail doğruydu. Nurcan bunu kendisine yazılmış saydı ve haklıydı.'}]},
+ {w:'tol',d:'8. gün',m:S=>`"${big(S)}" düşündüğümüzden büyük çıktı. Bu gidişle demoya yetişmez. Ne yapalım?`,
+  o:[{t:'Bu haftalık mesaiyle kapatalım.',fx:[0,2,-13,-2],sh:1,r:'Yetişti. Tolga demoda hiç konuşmadı.'},
+     {t:'Kapsamı keselim, kalanını sonraki sprinte yazarım.',fx:[-3,-3,3,1],r:'Demoda eksik parçayı sen anlattın. İki kişi yüzünü buruşturdu.'},
+     {t:'Testi kısaltalım, işlev tamam olsun.',fx:[0,2,0,-7],sh:1,r:'Demo sorunsuz geçti.',late:{at:2,fx:[-3,-6,-4,-8],r:'Son teslimden iki hata canlıya kaçtı. Düzeltmesi, kısalttığınız testten uzun sürdü.',src:'1. sprintte yetişsin diye testi kısaltmıştın.',less:'Test kesintisi görünmeyen borçtur. Kapsamı kesince paydaş bilir, testi kesince yalnızca sen bilirsin.'}}]}],
+2:[
+ {w:'der',d:'3. gün',m:()=>'Haluk Bey haftalık durum raporu bekliyor. Bir iş geride, biliyorum. Hepsine yeşil yazalım, haftaya toparlarız. Kurul öncesi panik olmasın.',
+  o:[{t:'Hepsini yeşil yaz.',fx:[0,5,0,0],sh:1,r:'Haluk Bey "güzel" yazdı.',late:{at:3,fx:[-2,-14,0,0],r:'Haluk Bey gecikmeyi satıştan öğrendi. "Raporda yeşildi" dedi, başka bir şey demedi.',src:'2. sprintte geride olan işi rapora yeşil yazmıştın.',less:'Kötü haberi yönetici başkasından duyarsa, sonraki yeşillerine de inanmaz.'}},
+     {t:'Sarı yaz. Nedenini, planı ve yeni tarihi ekle.',fx:[0,-3,2,0],r:'Derya gerildi ama göndermene izin verdi. Haluk Bey cevap yazmadı.',late:{at:3,fx:[0,11,0,0],r:'Haluk Bey bir toplantıda "bu ekibin raporuna bakın, neyse onu yazıyor" dedi.',src:'2. sprintte geciken işi rapora açıkça yazmıştın.',less:'Sarı; nedeni, planı ve tarihiyle gelirse güven kaybettirmez.'}},
+     {t:'Rapora renk koyma, işleri düz listele.',fx:[0,0,0,0],r:'Rapor gitti. Kimse bir şey sormadı.',late:{at:3,fx:[0,-6,0,0],r:'Haluk Bey: "Listede gecikme yazmıyordu. Bana ben sormadan söyleyin."',src:'2. sprintte gecikmeyi raporda açıkça belirtmemiştin.',less:'Eksik bırakmak da bir mesajdır. Yönetici sonradan bunu saklama olarak okur.'}}]},
+ {w:'fig',d:'7. gün',m:()=>'Bir müşteri aynı faturayı iki kez almış. Belki tek bir hatadır, belki değildir. Bugün 200 fatura daha kesmem lazım.',
+  o:[{t:'Tek müşteri. Sprint bitince bakarız.',fx:[0,-9,2,-8],sh:1,r:'Akşama otuz dört müşteri daha aradı.'},
+     {t:'Bütün ekip işi bıraksın, buna baksın.',fx:[-6,3,-3,6],r:'Hata iki saatte bulundu. Günün kalanı dağıldı, sprint işlerinden biri yarım kaldı.'},
+     {t:'Kesimi yarına bırak. Tolga kaç faturanın etkilendiğine baksın.',fx:[-1,4,-2,5],r:'Otuz dört fatura etkilenmiş. Kesim durduğu için hiçbiri müşteriye gitmedi. Figen bir gün gecikti ve teşekkür etti.'}]}],
+3:[
+ {w:'tol',d:'2. gün',m:S=>S.m[2]<45?'Başka bir yerden teklif aldım. Son iki sprintte hep yangın söndürdük, açıkçası yoruldum. Kuruldan önce söylemek istedim.':'Başka bir yerden teklif aldım. Gitmek istemiyorum ama burada teknik işlere hiç sıra gelecek mi, onu bilmek istiyorum.',
+  o:[{t:'Kurul geçsin, uzun uzun konuşalım.',fx:[0,0,-13,0],sh:1,r:'"Tamam" dedi. O günden sonra tam altıda çıktı.'},
+     {t:'Bugün dinle. Her sprintte teknik işe sabit pay ayırmayı Derya\'yla yazılı hale getir.',fx:[-2,0,11,3],r:'Tolga cevabını bir hafta erteledi. Derya payı onayladı: her sprintte yüzde on beş.'},
+     {t:'Derya\'dan zam iste, Tolga\'ya "hallediyoruz" de.',fx:[0,-4,2,0],r:'Derya bütçe olmadığını söyledi. Tolga zaten parayı sormamıştı.'}]},
+ {w:'hal',d:'9. gün',m:S=>S.done.gecik?'Yarın kuruldayız. Kaçak yüzde 22 inmiş. Yüzde 30 desek olur mu? Zaten oraya gidiyor.':'Yarın kuruldayız. Kaçakla ilgili elimizde rakam yok. "Ciddi ölçüde azaldı" desek olur mu?',
+  o:[{t:'Olur, öyle diyelim.',fx:[3,3,0,0],sh:1,r:'Haluk Bey slaytı değiştirdi.',late:{at:4,fx:[-8,-14,0,0],r:'Finanstan gelen üye hesabı sordu. Salonda kimse cevap veremedi, Haluk Bey sana baktı.',src:'Rakamı olduğundan iyi göstermeyi kabul etmiştin.',less:'Yöneticini korumanın yolu ona kolay cümleyi değil, savunabileceği cümleyi vermektir.'}},
+     {t:S=>S.done.gecik?'"Yüzde 22, hesabı ekte" yazalım. 30\'u hedef olarak koyalım.':'"Rakamı üç ay içinde getireceğiz, yöntemi bu" diyelim.',fx:[0,-2,0,0],r:'Haluk Bey düşündü, sonra "peki" dedi.',late:{at:4,fx:[4,9,0,0],r:'Üye hesabı sordu, Haluk Bey ek sayfayı açtı. Konu iki dakikada kapandı.',src:'Rakamı olduğu gibi yazdırmıştın.',less:'Mütevazı ama hesabı olan sayı, büyük ama hesabı olmayan sayıdan güçlüdür.'}},
+     {t:'Kaçak konusunu sunumdan çıkaralım.',fx:[-6,-3,0,0],r:'Slayt silindi. Kurulun merak ettiği tek konu da onunla gitti.'}]}]
+};
+const RIGHTS={1:5,2:4,3:4},BASE={1:20,2:20,3:15};
+
+/* ---------- Oyun mantığı ---------- */
+const fresh=()=>({v:1,s:1,ph:'intro',m:[40,50,60,55],asked:{},plan:[],done:{},rep:{},prom:{},queue:[],ev:null,ans:{},rows:null,m0:null,st:{open:0,vague:0,prom:0,sh:0,over:0,hist:[]}});
+let S=fresh();
+const clamp=x=>Math.max(0,Math.min(100,x));
+const add=fx=>{S.m=S.m.map((x,i)=>clamp(x+fx[i]))};
+const asked=(id,q)=>(S.asked[id]||[]).includes(q);
+const used=()=>I.reduce((n,x)=>n+(S.asked[x.id]||[]).filter(q=>S.asked[x.id+q]===S.s).length,0);
+const open=()=>I.filter(x=>x.s<=S.s&&!S.done[x.id]&&!(x.info&&x.s<S.s));
+const jobs=()=>open().filter(x=>!x.info);
+const vis=(x,v)=>(v.need===undefined||asked(x.id,v.need))&&(v.hide===undefined||!asked(x.id,v.hide));
+function capa(){let c=BASE[S.s],w=[];
+ if(S.s===3)w.push('Sibel bayram köprüsünde izinli: 5 puan eksik.');
+ if(S.s>1){const k=S.m[3],d=k<35?6:k<55?3:0;if(d){c-=d;w.push(`Canlı destek ${d} puan alıyor. Kalite düşük.`)}}
+ if(S.s===2&&S.back){c-=3;w.push('Kapıdan gelen küçük işler 3 puan yiyor.')}
+ return{c,w}}
+const pts=()=>S.plan.reduce((n,[id,v])=>n+it(id).v[v].p,0);
+const outs=()=>jobs().filter(x=>!S.plan.some(p=>p[0]===x.id)&&(x.s===S.s||S.prom[x.id]));
+const dead=()=>S.m.findIndex(x=>x<=0);
+
+function doAsk(id,q){if(used()>=RIGHTS[S.s]||asked(id,q))return;(S.asked[id]=S.asked[id]||[]).push(q);S.asked[id+q]=S.s}
+function pick(id,v){S.plan=S.plan.filter(p=>p[0]!==id);if(v>=0)S.plan.push([id,v])}
+function startSprint(){const o=pts()-capa().c;if(o>0){add([0,0,-2*o,-o]);S.st.over++;S.ov=o}else S.ov=0;S.rep={};S.ph=outs().length?'cevap':'olay';S.ev=0;S.ans={}}
+function closeReplies(){for(const x of outs()){const k=S.rep[x.id],L=P[x.w].loud;
+  if(k===0){S.st.open++;add([0,x.id==='app'&&asked('app',2)?0:L?-3:-1,0,0])}
+  if(k===1){S.st.vague++;S.queue.push({at:S.s+1,fx:[0,L?-7:-3,0,0],r:`${P[x.w].n}: "${x.n} için bakarız demiştiniz, haber çıkmadı."`,src:`${S.s}. sprintte bu isteğe belirsiz cevap vermiştin.`,less:'"Bakarız" karşı tarafta "evet" diye duyulur. Hayır, nedeni ve bir sonraki bakış tarihiyle söylenir.'})}
+  if(k===2){S.st.prom++;add([0,4,0,0]);S.prom[x.id]=S.s}}
+ S.ph='olay';S.ev=0}
+function answer(i){const o=EV[S.s][S.ev].o[i];S.ans[S.ev]=i;add(o.fx);if(o.sh)S.st.sh++;if(o.late){S.queue.push({...o.late});if(o.late.cap)S.back=1}}
+function nextEv(){if(dead()>=0){S.ph='son';return}if(S.ev<EV[S.s].length-1)S.ev++;else karne()}
+function karne(){const R=[];S.m0=[...S.m];
+ if(S.ov)R.push({n:'Kapasite aşımı',fx:[0,0,0,0],r:`Sprinte kapasitenden ${S.ov} puan fazla iş aldın. Bedeli baştan ekipten ve kaliteden düştü.`,src:'Sprint planı',less:'Sığmayan planı kabul etmek kararı ertelemektir. Neyin dışarıda kalacağını ekip değil, sen seçmelisin.'});
+ for(const [id,vi] of S.plan){const x=it(id),v=x.v[vi];let fx=v.fx,r=v.r,less=v.less;
+  if(v.dep&&!S.done[v.dep]&&!S.plan.some(p=>p[0]===v.dep)){fx=v.no.fx;r=v.no.r;less='Göstereceğin sonuç, önce yapılmış bir işe dayanır. Sunumu sona bırakma, sunulacak sayıyı ilk sprintte seç.'}
+  if(v.early&&S.s===3){fx=fx.map((n,i)=>i?n:Math.round(n*.6));r+=' Kurula kadar yalnızca iki haftalık veri birikti.'}
+  if(S.prom[id]){fx=fx.map((n,i)=>i===1?n+3:n);r+=' Verdiğin sözü tuttun.'}
+  R.push({n:v.n,ok:1,fx,r,less});
+  if(v.late)S.queue.push({at:S.s+1,...v.late});
+  if(v.ex!==undefined&&!asked(id,v.ex))S.queue.push({at:S.s+1,...x.ex});
+  S.done[id]=vi+1}
+ for(const x of jobs()){if(S.done[x.id])continue;
+  if(S.prom[x.id]&&S.prom[x.id]<S.s){R.push({fx:[0,-14,0,0],r:`${P[x.w].n} sözünü hatırlattı: "${x.n} bu sprintteydi hani?"`,src:`${S.prom[x.id]}. sprintte bu işe söz vermiştin.`,less:'Söz, gelecek sprintin kapasitesini bugünden harcar. Yeri belli olmayan işe tarih verme.'});delete S.prom[x.id]}
+  if(x.skip&&x.skip.at===S.s)R.push(x.skip)}
+ for(const q of S.queue.filter(q=>q.at===S.s))R.push(q);
+ S.queue=S.queue.filter(q=>q.at!==S.s);
+ R.forEach(r=>add(r.fx));S.st.hist.push([...S.m]);
+ S.rows=R.map(({n,ok,fx,r,src,less})=>({n,ok,fx,r,src,less}));S.plan=[];S.ph='karne'}
+function next(){if(dead()>=0){S.ph='son';return}
+ if(S.s<3){S.s++;S.ph='talep';S.plan=[];S.rows=null}
+ else{const R=[];for(const x of jobs())if(x.skip&&x.skip.at===4)R.push(x.skip);
+  for(const id in S.prom)if(!S.done[id])R.push({fx:[0,-8,0,0],r:`Kurul öncesi ${P[it(id).w].n} "${it(id).n}" sözünü sordu. Hâlâ ortada yoktu.`,src:`${S.prom[id]}. sprintte bu işe söz vermiştin.`,less:'Son sprintte verilen söz, bir sonraki dönemin ilk borcudur.'});
+  R.push(...S.queue.filter(q=>q.at===4));S.queue=[];S.m0=[...S.m];R.forEach(r=>add(r.fx));S.rows=R.map(({fx,r,src,less})=>({fx,r,src,less}));S.ph='son'}}
+function verdict(){const[d,g,e,k]=S.m,z=dead();
+ if(z>=0)return[['Ürün değer üretmiyor','Ürünün arkasında kimse kalmadı','Ekip dağıldı','Sistem güvenilmez hale geldi'][z],`${MN[z]} sıfırlandı. Kurul beklenmeden proje durduruldu.`,0];
+ if(S.done.gecik&&d>=75&&g>=55)return['Yatırım sürüyor, ekip büyüyor','Kurul gelir kaçağının indiğini gördü, anlatana da güvendi. Üçüncü developer için bütçe çıktı.',3];
+ if(d>=58&&g>=38)return['Yatırım sürüyor, ekip aynı','Kurul ürünü faydalı buldu. "Seneye daha net bir sayı görelim" notuyla onayladı.',2];
+ if(d>=42&&g>=20)return['Üç aylık şartlı onay','Kurul ne kazanıldığını tam anlayamadı. Üç ay sonra yeniden bakacaklar.',1];
+ return['Yatırım durduruldu','Kurul çok iş yapıldığını gördü, ama karşılığını göremedi.',0]}
+function habits(){let a=0,k=0,qu=0;for(const x of I)for(const q of S.asked[x.id]||[]){a++;if(x.q[q].k)k++;if(!P[x.w].loud)qu++}
+ const t=S.st,H=[];
+ H.push(a?`${a} soru sordun, ${k} tanesi gizli bir kuralı ya da daha küçük bir çözümü ortaya çıkardı.`:'Hiç soru sormadın.');
+ if(a)H.push(`Sorularının ${qu} tanesi alçak sesle isteyenlere (Figen, Mert, Tolga), ${a-qu} tanesi yüksek sesle isteyenlere gitti.`);
+ const n=t.open+t.vague+t.prom;if(n)H.push(`Almadığın işlerde ${t.open} kez açık hayır, ${t.vague} kez "bakarız", ${t.prom} kez söz verdin.`);
+ H.push(`Altı krizin ${t.sh} tanesinde o anı rahatlatan yolu seçtin.`);
+ let T='Bu oyunda sorgulamadan ve hayır demeden kaçmadın. Sıradaki denemede bir işi daha küçük haliyle teslim etmeye çalış.';
+ if(t.sh>=3)T='Kriz anında sor: "Bunun bedelini kim, ne zaman ödeyecek?" Rahatlatan seçeneklerin bedeli hep sonraki sprinte kaldı.';
+ else if(t.vague+t.prom>t.open)T='Bir sonraki oyunda almadığın her işe açık hayır de ve güvenin nasıl değiştiğini izle.';
+ else if(a&&qu/a<.45)T='Bir sonraki oyunda ilk iki sorunu en alçak sesle yazana sor.';
+ else if(a&&k/a<.75)T='Ekranın nasıl görüneceğini değil, istisnayı ve son yaşanan gerçek örneği sor.';
+ else if(t.over)T='Bir sonraki oyunda kapasitenin altında kal. Boş kalan puanın krizlerde ne işe yaradığını gör.';
+ return[H,T]}
+
+/* ---------- Ekranlar ---------- */
+const dl=fx=>{const a=fx.map((n,i)=>n?`<span class="${n>0?'up':'dn'}">${MN[i]} ${n>0?'+':'−'}${Math.abs(n)}</span>`:'').join('');return a?`<div class="dl">${a}</div>`:''};
+const row=r=>`<div class="res">${r.n?`<h3>${r.n}</h3>`:''}<p>${r.r}</p>${dl(r.fx)}${r.src&&r.n!=='Kapasite aşımı'?`<p class="src"><b>Kaynağı:</b> ${r.src}</p>`:''}${r.less?`<p class="less">${r.less}</p>`:''}</div>`;
+const sum=()=>`<div class="sum">${S.m.map((n,i)=>{const d=n-S.m0[i];return`<div><span>${MN[i]}</span><i><b style="width:${n}%"></b></i><span>${n} <span class="${d<0?'dn':'up'}">${d?(d>0?'+':'−')+Math.abs(d):''}</span></span></div>`}).join('')}</div>`;
+const foot=(b,x='',dis)=>`<div class="foot"><div class="w">${x}<button class="go" data-a="${b[0]}" ${dis?'disabled':''}>${b[1]}</button></div></div>`;
+const V={
+ talep(){const left=RIGHTS[S.s]-used();
+  const L=open().sort((a,b)=>b.s-a.s);
+  const intro={1:'Beş mesaj geldi. Her soru bir hak yer. Boşa sormak da serbest.',2:'Yeni istekler geldi, eskiler bekliyor. Bu sprintte dört soru hakkın var.',3:'Kuruldan önceki son sprint. Sibel bayram köprüsünde yok, kapasite dar.'}[S.s];
+  return`<h2>Gelen kutusu</h2><p>${intro}</p>`+L.map(x=>{const old=x.s<S.s;return`<section class="it">${who(x.w,old?(S.prom[x.id]?'söz verdin':'bekliyor'):'')}<p class="say">${x.m}</p><div class="qs">${x.q.map((q,i)=>asked(x.id,i)?`<div class="an"><b>${q.t}</b>${q.a}</div>`:`<button class="op" data-a="ask" data-i="${x.id}" data-n="${i}" ${left?'':'disabled'}>${q.t}</button>`).join('')}</div></section>`}).join('')
+  +foot(['toplan','Planlamaya geç'],`<p>${left?`${left} soru hakkın kaldı`:'Soru hakkın bitti'}</p>`)},
+ plan(){const{c,w}=capa(),p=pts();
+  return`<h2>Sprint planı</h2><p>Kapasiten ${c} puan. ${w.join(' ')} En fazla 5 puan aşabilirsin, bedelini ekip öder.</p>`+jobs().sort((a,b)=>b.s-a.s).map(x=>{const cur=(S.plan.find(q=>q[0]===x.id)||[0,-1])[1];
+   const o=x.v.map((v,i)=>vis(x,v)?`<button class="op pt" aria-pressed="${cur===i}" data-a="pick" data-i="${x.id}" data-n="${i}"><span>${v.n}</span><em>${v.p} puan</em></button>`:'').join('');
+   return`<section class="it"><div><h3>${x.n}</h3><span class="mut">${P[x.w].n}</span>${S.prom[x.id]?' <span class="tag">Söz verdin</span>':''}</div><div class="qs">${o}</div></section>`}).join('')
+  +foot(['basla',p?'Sprinti başlat':'Sprinti boş başlat'],`<div class="cap ${p>c?'over':''}"><b style="width:${Math.min(100,p/(c+5)*100)}%"></b></div><p>${p} / ${c} puan${p>c+5?'. Bu kadar iş sığmaz, bir şey çıkar.':p>c?`. ${p-c} puan aşım.`:''}</p>`,p>c+5)},
+ cevap(){const L=outs();const T=['Bu sprintte yok. Nedenini ve ne zaman yeniden bakacağımı söylerim.','Backlog\'a aldık, bakarız derim.','Sonraki sprinte söz veririm.'];
+  return`<h2>Almadığın işler</h2><p>Bu kişiler cevap bekliyor. Ne diyeceksin?</p>`+L.map(x=>`<section class="it">${who(x.w,x.n)}${S.prom[x.id]?'<p class="tag">Bu işe geçen sprint söz vermiştin.</p>':''}<div class="qs">${T.map((t,i)=>`<button class="op" aria-pressed="${S.rep[x.id]===i}" data-a="rep" data-i="${x.id}" data-n="${i}">${t}</button>`).join('')}</div></section>`).join('')
+  +foot(['cevapla','Cevapları gönder'],'',L.some(x=>S.rep[x.id]===undefined))},
+ olay(){const e=EV[S.s][S.ev],a=S.ans[S.ev];
+  return`<h2>Sprint ${S.s}, ${e.d}</h2>${who(e.w)}<p class="say">${e.m(S)}</p><div class="qs">${e.o.map((o,i)=>`<button class="op" aria-pressed="${a===i}" data-a="ans" data-n="${i}" ${a!==undefined?'disabled':''}>${typeof o.t==='function'?o.t(S):o.t}</button>`).join('')}</div>`+(a===undefined?'':`<div class="res" id="react"><p>${e.o[a].r}</p>${dl(e.o[a].fx)}</div>`+foot(['ev',S.ev<EV[S.s].length-1?'Devam et':'Sprinti kapat']))},
+ karne(){const ok=S.rows.filter(r=>r.ok),k=S.rows.filter(r=>!r.ok);
+  return`<h2>${S.s}. sprint karnesi</h2>${sum()}${ok.length?`<section class="qs"><h2>Teslim edilenler</h2>${ok.map(row).join('')}</section>`:'<p>Bu sprintte hiçbir iş teslim edilmedi.</p>'}${k.length?`<section class="qs"><h2>Önüne gelenler</h2>${k.map(row).join('')}</section>`:''}`+foot(['sonraki',S.s<3?`${S.s+1}. sprinte geç`:'Kurula gir'])},
+ son(){const[t,d]=verdict(),[H,T]=habits(),k=dead()<0||S.rows?.length&&S.s===3;
+  const miss=I.filter(x=>x.s<=S.s).flatMap(x=>x.q.map((q,i)=>q.k&&!asked(x.id,i)?`<li><b>${P[x.w].n}:</b> ${q.t}</li>`:'')).join('');
+  return`<div class="verd"><p>Kurul kararı</p><h1>${t}</h1><p>${d}</p></div>${S.m0?sum():''}${S.rows&&S.rows.length&&dead()<0?`<section class="qs"><h2>Kurul günü önüne gelenler</h2>${S.rows.filter(r=>!r.ok).map(row).join('')}</section>`:''}
+  <section class="qs"><h2>Nasıl karar verdin?</h2>${H.map(h=>`<p>${h}</p>`).join('')}</section><section class="sum"><h3>Sıradaki oyunda dene</h3><p>${T}</p></section>${miss?`<details><summary>Sormadığın önemli sorular (sürprizi bozar)</summary><ul>${miss}</ul></details>`:''}`+foot(['yeni','Yeniden oyna'])}
+};
+const KEY='uc-sprint-1';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+function draw(top){const g=S.ph!=='intro';$('intro').hidden=g;$('game').hidden=!g;$('bar').hidden=!g;
+ if(g){$('bar').innerHTML=`<div class="w"><div class="top"><span>Sprint ${S.s} / 3</span><button id="rst">Baştan başla</button></div><div class="ms">${S.m.map((n,i)=>`<div class="${n<30?'low':''}"><span>${MN[i]}<b>${n}</b></span><i><b style="width:${n}%"></b></i></div>`).join('')}</div></div>`;
+  $('game').innerHTML=`<div class="w">${V[S.ph]()}</div>`}
+ if(top)window.scrollTo(0,0);save()}
+const A={
+ ask:b=>{doAsk(b.dataset.i,+b.dataset.n);draw()},
+ toplan:()=>{S.ph='plan';draw(1)},
+ pick:b=>{const n=+b.dataset.n;pick(b.dataset.i,b.getAttribute('aria-pressed')==='true'?-1:n);draw()},
+ basla:()=>{startSprint();draw(1)},
+ rep:b=>{S.rep[b.dataset.i]=+b.dataset.n;draw()},
+ cevapla:()=>{closeReplies();draw(1)},
+ ans:b=>{answer(+b.dataset.n);draw();$('react')?.scrollIntoView({block:'center'})},
+ ev:()=>{nextEv();draw(1)},sonraki:()=>{next();draw(1)},yeni:()=>{S=fresh();S.ph='talep';draw(1)}};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+ if(b.id==='start'){S=fresh();S.ph='talep';draw(1)}
+ else if(b.id==='rst'){$('ask').hidden=false;window.scrollTo(0,0);$('yes').focus()}
+ else if(b.id==='yes'){$('ask').hidden=true;S=fresh();draw(1)}
+ else if(b.id==='no')$('ask').hidden=true;
+ else if(A[b.dataset.a])A[b.dataset.a](b)});
+const boot=d=>{try{const o=d?.v===1?d:JSON.parse(localStorage.getItem(KEY));if(o?.v===1&&(V[o.ph]||o.ph==='intro'))S=o}catch{}draw()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
+if(hot?.ready)hot.ready(boot);else boot(hot?.data);
+}
+</script>
+</body>
+</html>
