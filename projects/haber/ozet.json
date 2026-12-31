@@ -1,69 +1,53 @@
 {
-  "tarih": "2026-12-30",
+  "tarih": "2026-12-31",
   "maddeler": [
     {
-      "baslik": "Anthropic, Claude'daki gizli cihaz tarama modülünü kaldırdı",
-      "metin": "Dün iddia olarak aktardığımız konuda yeni gelişme: Claude masaüstü uygulamasına kullanıcılara haber verilmeden eklenen ve bazı cihazlardan sessizce bilgi toplayan modül, tepkilerin ardından kaldırıldı.",
+      "baslik": "FBI, Google'ın Gemini kodlarının çalınmasını soruşturuyor",
+      "metin": "The Verge'ün aktardığına göre FBI, Google'a yapılan siber saldırıyı inceliyor. Saldırganlar, kısa süre önce yayımlanan iki Gemini modelinin kodunu ele geçirmişti.",
       "linkler": [
         {
           "ad": "The Verge",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner"
-        },
+          "url": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi"
+        }
+      ]
+    },
+    {
+      "baslik": "Beş teknoloji CEO'su yapay zeka güvenliği için Kongre'de konuşacak",
+      "metin": "Webrazzi'nin aktardığına göre aralarında Altman, Musk ve Zuckerberg'in de olduğu beş CEO, 9 Şubat 2027'de ABD Kongresi'nde ifade verecek. Tarihi, Temsilciler Meclisi Enerji ve Ticaret Komitesi'nin yeni başkanı Frank Pallone duyurdu.",
+      "linkler": [
         {
           "ad": "Webrazzi",
-          "url": "https://webrazzi.com/2026/12/29/anthropic-claudeun-kullanici-cihazlarini-tarayan-gizli-ozelligini-kaldirdi/"
+          "url": "https://webrazzi.com/2026/12/30/altman-musk-ve-zuckerberg-dahil-bes-teknoloji-ceosu-yapay-zeka-guvenligi-icin-abd-kongresinde-ifade-verecek/"
         }
       ]
     },
     {
-      "baslik": "Sony, PlayStation verileriyle yapay zeka eğitiyor olabilir",
-      "metin": "The Verge'e göre Sony, PlayStation hesaplarından otomatik topladığı kişisel verileri birkaç aydır yapay zeka eğitiminde kullanıyor olabilir. Notebookcheck, yeni gizlilik politikasının kullanıcılara bunu reddetme seçeneği sunmadığını yazıyor.",
+      "baslik": "Kaliforniya'da müşteriye gerçek bir insanla görüşme hakkı geliyor",
+      "metin": "Washington Post'un haberine göre Kaliforniya'da müşterilerin bir insanla görüşmek istemesi yakında yasal bir hak olacak.",
+      "linkler": [
+        {
+          "ad": "Washington Post",
+          "url": "https://www.washingtonpost.com/nation/2026/12/30/california-is-giving-customers-right-speak-human/"
+        }
+      ]
+    },
+    {
+      "baslik": "Snapchat, gençlere günde 90 dakika sınırı getirecek",
+      "metin": "The Verge'e göre Snapchat, çocuk güvenliği davasındaki uzlaşma kapsamında gençler için günlük süre sınırını ve gece kısıtlamalarını kabul etti. Algoritmanın belirlediği akış için de yeni denetim seçenekleri gelecek.",
       "linkler": [
         {
           "ad": "The Verge",
-          "url": "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training"
-        },
-        {
-          "ad": "Notebookcheck",
-          "url": "https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html"
+          "url": "https://www.theverge.com/tech/1063552/snapchat-child-safety-lawsuit-settlement"
         }
       ]
     },
     {
-      "baslik": "Linux tarafında iki ciddi güvenlik açığı duyuruldu",
-      "metin": "oss-security listesindeki ConfusedTCP duyurusu, varsayılan ayarlardaki Linux çekirdeğinde uzaktan bellek bozulmasına yol açan bir açığı anlatıyor. Wakefield'ın ayrı araştırması ise glibc'de parolasız root yetkisi veren 26 yıllık bir hatayı bildiriyor.",
+      "baslik": "Ürün: PM rolü 2030'a kadar \"ürün geliştiren kişi\"ye dönüşebilir",
+      "metin": "Product Growth'un yeni bölümünde Products That Count kurucusu SC Moatti, ürün yöneticiliğinin nasıl değişeceğini anlatıyor. Bölüm, artık bir kişinin neden 12 kişilik iş yapabildiğini ve en iyi ürün liderlerinin nasıl yatırımcı gibi düşündüğünü ele alıyor.",
       "linkler": [
         {
-          "ad": "oss-security",
-          "url": "https://www.openwall.com/lists/oss-security/2026/12/29/9"
-        },
-        {
-          "ad": "Wakefield",
-          "url": "https://wakefield.co/research/glibc-local-privilege-escalation"
-        }
-      ]
-    },
-    {
-      "baslik": "Meta'nın yapay zeka şefi, insanların çalışmadığı bir gelecek öngördü",
-      "metin": "The Verge'e göre Alexandr Wang, girişim kurucularına özel bir etkinlikte insanlara \"aptal\" dedi ve yapay zeka sonrası toplumda insanların çalışmayacağını söyledi. TechCrunch, bu sözlerin Meta'nın dışarıya anlattığı iyimser tabloyla çeliştiğini yazıyor.",
-      "linkler": [
-        {
-          "ad": "The Verge",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording"
-        },
-        {
-          "ad": "TechCrunch",
-          "url": "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/"
-        }
-      ]
-    },
-    {
-      "baslik": "Ürün: Ajanlar gece çalışıyor, peki sabah kim kontrol ediyor?",
-      "metin": "Scrum.org yazısı, Sprint'i ajanların çalıştığı saatlere göre değil, insanların ayırabildiği saatlere göre planlamayı öneriyor. Verdiği örnekte ajanlar hafta sonu 50 iş bitiriyor, pazartesi sabahı ise hiçbirine henüz bakılmamış oluyor.",
-      "linkler": [
-        {
-          "ad": "Scrum.org",
-          "url": "https://www.scrum.org/resources/blog/ai-works-all-night-who-checks-it-morning"
+          "ad": "Product Growth",
+          "url": "https://www.news.aakashg.com/p/sc-moatti-podcast"
         }
       ]
     }
