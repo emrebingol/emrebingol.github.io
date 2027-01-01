@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1b1f3d">
+<title>Kapalı Kapı</title>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#eef1f8;--card:#fff;--ink:#1b1f3d;--mut:#565c80;--line:#cdd4e6;--night:#1b1f3d;--on:#eef1fb;--lamp:#ffc53d;--mark:#ffdf8a;--glass:#c9d6ea;--bad:#a8285a;--good:#17694f}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#14172e;--card:#20244482;--ink:#eceffb;--mut:#aab1d3;--line:#3b416b;--night:#0c0e20;--mark:#6a5312;--glass:#2c3260;--bad:#ff8fb6;--good:#7fdcb8}}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Instrument Sans",-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:"Bricolage Grotesque",-apple-system,"Segoe UI",sans-serif;font-weight:700;line-height:1.12;margin:0;letter-spacing:-.01em}
+h1{font-size:52px}h2{font-size:30px}h3{font-size:20px}
+p{margin:0}ul{margin:0;padding:0;list-style:none}
+button,input,textarea{font:600 17px/1.35 "Instrument Sans",-apple-system,"Segoe UI",sans-serif;color:inherit}
+button{cursor:pointer;min-height:48px;border-radius:10px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:2px}
+[hidden]{display:none!important}
+.w{max-width:680px;margin:0 auto;padding:0 18px}
+.mut{color:var(--mut)}.sm{font-size:15px}
+.go{display:block;width:100%;background:var(--lamp);color:#1b1f3d;border:0;padding:14px 20px;font-size:18px}
+.go:disabled{background:var(--line);color:var(--mut);cursor:default}
+.ln{background:none;border:0;text-decoration:underline;text-underline-offset:3px;padding:8px 4px;font-weight:500}
+.q{background:linear-gradient(transparent 12%,var(--mark) 12% 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 3px;margin:0 -3px}
+
+/* Giriş */
+#intro{background:var(--night);color:var(--on);min-height:100vh;padding-bottom:36px}
+#intro .room{display:block;width:100%;height:auto;max-height:46vh}
+#intro .w{display:grid;gap:18px;padding-top:20px}
+#intro ul{display:grid;gap:12px;font-size:16px}
+#intro li{padding-left:16px;border-left:3px solid var(--lamp)}
+#intro label{display:grid;gap:6px;font-size:15px}
+#intro input{background:#ffffff14;border:1px solid #ffffff55;color:#fff;border-radius:10px;padding:11px 14px;min-height:48px;width:100%;font-weight:500}
+#intro .ln{color:var(--on);font-size:15px}
+
+/* Üst şerit: dört sıra pencere */
+#bar{background:var(--night);color:var(--on);position:sticky;top:0;z-index:5;padding:8px 0 12px;padding-top:max(8px,env(safe-area-inset-top))}
+.top{display:flex;justify-content:space-between;align-items:center}
+.top b{font-family:"Bricolage Grotesque",sans-serif}
+.top button{background:none;border:0;min-height:44px;padding:0 4px;font-weight:600;text-decoration:underline;text-underline-offset:3px;font-size:16px}
+.ms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ms span{display:block;font-size:13px;line-height:1.3;margin-bottom:4px;white-space:nowrap}
+.win{display:grid;grid-template-columns:repeat(5,1fr);gap:3px}
+.win i{height:11px;background:#ffffff1f;position:relative;overflow:hidden;border-radius:1px}
+.win i b{position:absolute;left:0;right:0;bottom:0;background:var(--lamp);transition:height .6s}
+
+/* Oyun */
+#game{padding:24px 0 150px}
+#game>.w{display:grid;gap:20px}
+.face{display:block;border-radius:50%;width:64px;height:64px;flex:none}
+.who{display:flex;gap:14px;align-items:center}
+.who b{display:block;font-size:18px;line-height:1.25}.who span{font-size:15px;color:var(--mut);line-height:1.3;display:block}
+.say{background:var(--card);border:1px solid var(--line);border-radius:3px 16px 16px 16px;padding:13px 16px}
+.mine{justify-self:end;max-width:92%}
+.ops{display:grid;gap:8px}
+.op{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);padding:12px 14px;font-weight:500}
+.op[aria-pressed=true]{background:var(--night);color:var(--on);border-color:var(--night);box-shadow:inset 5px 0 0 var(--lamp)}
+.op[aria-pressed=true] .mut{color:var(--glass)}
+@media(prefers-color-scheme:dark){.op[aria-pressed=true]{background:#3a4180;border-color:var(--lamp)}.op[aria-pressed=true] .mut{color:#dfe4ff}}
+.op:disabled{opacity:.5}
+.job{display:grid;gap:10px;padding:14px}
+.job .who .face{width:52px;height:52px}
+.job h3{font-size:19px}
+.grp{display:grid;gap:8px}.grp h3{margin-top:4px}#s2,#s3{scroll-margin-top:118px}
+.ppl{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:10px}
+.ppl button{background:var(--card);border:1px solid var(--line);padding:12px 6px 10px;display:grid;justify-items:center;gap:6px;font-size:16px;align-content:start}
+.ppl button span{font-size:13px;font-weight:500;color:var(--mut);line-height:1.25}
+.ppl button[aria-pressed=true]{background:var(--night);color:var(--on);border-color:var(--night);box-shadow:inset 0 5px 0 var(--lamp)}
+.ppl button[aria-pressed=true] span{color:var(--glass)}
+.big{display:grid;justify-items:center;gap:8px;text-align:center}
+.big .face{width:136px;height:136px}
+.big span{color:var(--mut);font-size:15px}
+.foot{position:fixed;left:0;right:0;bottom:0;z-index:4;background:var(--bg);border-top:1px solid var(--line);padding:10px 0;padding-bottom:max(14px,env(safe-area-inset-bottom))}
+.foot .w{display:grid;gap:6px}.foot p{font-size:15px}
+.ear li{padding:12px 0;border-top:1px solid var(--line)}
+.sum{display:grid;gap:14px;background:var(--night);color:var(--on);padding:18px;border-radius:12px}
+.sum>div{display:grid;grid-template-columns:118px minmax(0,1fr) 62px;gap:12px;align-items:center}
+.sum .win i{height:20px}.sum span:last-child{text-align:right;font-size:15px;color:var(--glass)}
+@media(prefers-color-scheme:dark){.sum span:last-child,.ppl button[aria-pressed=true] span{color:#c9d6ea}}
+
+/* Kapalı oda */
+.oda{background:var(--night);border-radius:14px;padding:16px 10px 0;position:sticky;top:104px;z-index:3;box-shadow:0 10px 0 var(--bg),0 -10px 0 var(--bg)}
+.cam{background:linear-gradient(#ffe7ad,#f5c765);border-radius:6px 6px 0 0;padding:16px 8px 0;display:flex;justify-content:space-between;align-items:flex-end;height:118px;border:3px solid #3a4070;border-bottom:0;overflow:hidden}
+.cam .face{width:17%;height:auto;border-radius:0;filter:blur(3.5px) saturate(.5);opacity:.6;transition:all .35s}
+.cam .on{width:29%;filter:none;opacity:1}
+.masa{height:13px;background:#5d3a2a;border-radius:2px 2px 0 0;margin:0 3px}
+.tl{display:grid;gap:16px}
+.tl>div{display:grid;gap:6px}
+.tl b{font-size:15px}
+#son{scroll-margin-bottom:120px}
+.tl .x{font-style:italic;color:var(--mut)}
+.was{border-left:3px solid var(--lamp);padding-left:12px;font-size:15px;color:var(--mut)}
+.was .q{color:var(--ink)}
+
+/* Defter */
+#defter{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;padding:max(14px,env(safe-area-inset-top)) 0 48px}
+#defter .w{display:grid;gap:22px}
+#defter .hd{display:flex;justify-content:space-between;align-items:center}
+.nt{display:grid;gap:12px}.nt li{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:3px}
+textarea{width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:16px;font-weight:500;word-break:break-all}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.seg .op{text-align:center;padding:10px 4px;font-size:15px}
+
+/* Karne */
+.verd{background:var(--night);color:var(--on);padding:26px 20px;border-radius:14px;display:grid;gap:12px}
+.verd h1{font-size:42px}
+.sec{display:grid;gap:12px;padding-top:10px}
+.sec li{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:4px}
+.sec ul{display:grid;gap:12px}
+.pos{color:var(--good);font-weight:600}.neg{color:var(--bad);font-weight:600}
+.tag{justify-self:start;font-size:14px;font-weight:600;border-radius:5px;padding:2px 8px;border:1.5px solid currentColor}
+.tag.a{background:var(--night);color:var(--on);border-color:var(--night)}
+.sec a{color:inherit;text-underline-offset:3px}
+.ends{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ends li{border:1px dashed var(--line);border-radius:8px;padding:10px 12px;font-size:15px}
+.ends .ok{border:1px solid var(--night);background:var(--night);color:var(--on)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(max-height:620px){.oda{position:static}}
+
+</style>
+</head>
+<body>
+<header id="bar" hidden></header>
+<main id="intro">
+<svg class="room" viewBox="0 0 390 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Akşam saatinde bir ofis koridoru. Işığı yanan buzlu camlı toplantı odasında beş gölge oturuyor, kapı kapalı.">
+<defs><linearGradient id="isik" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9b5"/><stop offset="1" stop-color="#f3b94a"/></linearGradient><filter id="buz" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="3.2"/></filter><linearGradient id="yer" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc53d" stop-opacity=".5"/><stop offset="1" stop-color="#ffc53d" stop-opacity="0"/></linearGradient></defs>
+<rect width="390" height="300" fill="#262b52"/><rect width="390" height="34" fill="#1b1f3d"/><path d="M40 34h60M165 34h60M290 34h60" stroke="#ffe9b5" stroke-width="5"/>
+<rect y="238" width="390" height="62" fill="#1b1f3d"/><path d="M22 238H286L330 300H-20z" fill="url(#yer)"/>
+<rect x="18" y="62" width="272" height="176" fill="#3a4070"/><rect x="24" y="68" width="260" height="170" fill="url(#isik)"/>
+<g filter="url(#buz)" fill="#5a3b3f"><circle cx="58" cy="140" r="17"/><path d="M30 202q2-42 28-42t28 42z"/><circle cx="106" cy="128" r="17"/><path d="M78 200q2-50 28-50t28 50z" fill="#7a3b46"/><circle cx="154" cy="121" r="18"/><path d="M122 200q3-56 32-56t32 56z" fill="#3b3550"/><circle cx="203" cy="129" r="17"/><path d="M175 200q2-50 28-50t28 50z" fill="#5b5a4b"/><circle cx="250" cy="141" r="17"/><path d="M222 202q2-42 28-42t28 42z" fill="#4d4a72"/><rect x="34" y="192" width="240" height="18" rx="4" fill="#4b2f25"/></g>
+<path d="M111 68v170M198 68v170" stroke="#3a4070" stroke-width="5"/><path d="M24 150h260" stroke="#fff" stroke-opacity=".35" stroke-width="26"/>
+<rect x="300" y="62" width="74" height="176" fill="#3a4070"/><rect x="306" y="68" width="62" height="170" fill="#8a5a3c"/><rect x="306" y="68" width="62" height="170" fill="#00000014"/><circle cx="316" cy="158" r="4.500" fill="#ffd978"/><rect x="322" y="98" width="32" height="17" rx="2" fill="#ffe9b5"/><path d="M328 106.500h20" stroke="#8a5a3c" stroke-width="2.500"/>
+<path d="M306 237h62" stroke="#ffd978" stroke-width="3"/>
+</svg>
+<div class="w">
+<h1>Kapalı Kapı</h1>
+<p>Yılın sonunda beş kişi bir odaya girip senin hakkında konuşacak. Sen içeride olmayacaksın. Orada yalnızca yıl boyunca başkalarının aklında bıraktığın cümleler olacak.</p>
+<label>Oyundaki adın<input id="ad" maxlength="20" placeholder="Deniz" autocomplete="off"></label>
+<button class="go" data-a="basla">Yıla başla</button>
+<ul>
+<li>Her çeyrekte üç işe ve iki görüşmeye yerin var.</li>
+<li>Kimse neyi atladığını o an söylemez. Bazı kararlar aylar sonra önüne gelir.</li>
+<li>Terfi almak kazanmak demek değil, almamak da kaybetmek değil.</li>
+</ul>
+<p class="sm">Yaklaşık 25 dakika. Kaldığın yer bu telefonda saklanır. Şirket ve kişiler kurgudur.</p>
+<button class="ln" id="kodac" data-a="kodac" style="justify-self:start">Devam kodum var</button>
+<div id="kodkutu" hidden style="display:grid;gap:10px"><label>Devam kodu<input id="kodgir" autocomplete="off" autocapitalize="off" spellcheck="false"></label><button class="op" data-a="kodyukle" style="background:none;color:inherit;text-align:center">Koddan devam et</button><p id="kodhata" hidden>Bu kod okunamadı. Kodun tamamını, K1 ile başlayan kısmından itibaren kopyaladığından emin ol.</p></div>
+</div>
+</main>
+<main id="game" hidden></main>
+<section id="defter" hidden aria-label="Defter"></section>
+<script>
+(function(){'use strict';
+/* ---------- Kişiler ---------- */
+const P={
+ nal:{n:'Nalan Erdem',k:'Nalan',r:'Grup müdürü, yöneticin',ded:'Nalan’a'},
+ cev:{n:'Cevdet Bey',k:'Cevdet Bey',r:'Genel müdür yardımcısı',ded:'Cevdet Bey’e'},
+ fig:{n:'Figen Soylu',k:'Figen',r:'İş birimi müdürü',ded:'Figen’e'},
+ tol:{n:'Tolga Arıcan',k:'Tolga',r:'İK iş ortağı',ded:'Tolga’ya'},
+ sin:{n:'Sinan Başer',k:'Sinan',r:'Diğer ekibin grup müdürü',ded:'Sinan’a'},
+ ece:{n:'Ece Duman',k:'Ece',r:'Expert, Sinan’ın ekibinde',ded:'Ece’ye'},
+ bar:{n:'Baran Uslu',k:'Baran',r:'Ekibindeki analist',ded:'Baran’a'}
+};
+const KEYS=['nal','cev','fig','tol','sin','ece','bar'];
+const TABLE=['nal','cev','fig','tol','sin'];
+
+/* ---------- İşler ----------
+ tg: konu etiketleri, g: emeği dışarıdan görünmeyen iş
+ s: aynı işin dört anlatımı, z: net hatırlanırsa, y: bulanık hatırlanırsa */
+const J=[
+{id:'sevk',q:1,w:'fig',n:'Sevkiyat onayı',m:'Tır rampada dört gün bekliyor. Dört! Onay ekranını kim tasarladıysa gelsin, şoförle çay içsin.',tg:['hiz','soz'],fx:{en:-9,is:8,sv:3},
+ s:{sayi:'Tırların rampada bekleme süresi dört günden bire indi.',ekip:'Bekleme süresini düşüren fikir Baran’ındı, birlikte uyguladık.',etki:'Müşteri artık “tırım nerede” diye kimseyi aramıyor.',ben:'Yıllardır çözülemeyen sevkiyat sorununu ben çözdüm.'},
+ z:'Tırların bekleme süresini dört günden bire indirdi.',y:'Sevkiyatla ilgili bir şey yapmıştı, iyi de olmuştu.'},
+{id:'rapor',q:1,w:'nal',n:'Haftalık durum raporu',m:'Her cuma üç ekibin durumunu tek sayfada toplasan… yani sen zaten hızlısın. Ben de yukarıya… neyse, anladın.',tg:['yuk'],g:1,fx:{en:-6,is:2,sv:-7},
+ s:{sayi:'Üç ekibin durumu her cuma tek sayfada, iki dakikada okunuyor.',ekip:'Üç ekip kendi satırını kendisi yazıyor, ben yalnızca birleştiriyorum.',etki:'Cuma akşamı artık kimse kimseden durum sormuyor.',ben:'O raporu ben yazmasam kimsenin durumdan haberi olmaz.'},
+ z:'Üç ekibin durumunu her cuma tek sayfada önümüze koyuyor.',y:'Raporları düzenlidir.'},
+{id:'test',q:1,w:'bar',n:'Test ortamı',m:'Şey, test ortamı haftada iki kez düşüyor. Ben sabah erken gelip açıyorum. Sorun değil aslında.',tg:['sakin'],g:1,fx:{en:-6,is:4,sv:2},
+ s:{sayi:'Test ortamı üç aydır bir kez bile düşmedi.',ekip:'Baran test ortamını kalıcı olarak düzeltti, sabah nöbeti bitti.',etki:'Ekip her gün bir saat geri kazandı.',ben:'Test ortamını da ben toparladım.'},
+ z:'Sürekli düşen test ortamını kalıcı olarak düzelttirdi.',y:'Teknik bir şeyi toparlamıştı.'},
+{id:'demo',q:1,w:'sin',n:'Ortak müşteri demosu',m:'Bizim müşteriye senin modülü göstersek? Sen anlatırsın, ben alkışlarım. Şaka. Ama gerçekten sen anlat.',tg:['vitrin','gelir'],fx:{en:-7,is:5,sv:2},
+ s:{sayi:'Demodan sonra müşteri iki modül daha istedi.',ekip:'Demoyu iki ekip birlikte hazırladı, sahneyi paylaştık.',etki:'Müşteri yenileme görüşmesini kendisi istedi.',ben:'Demoyu tek başıma taşıdım.'},
+ z:'Demoda müşteriyi ikna etti, iki modül daha istediler.',y:'Bir demosu vardı, güzel geçmişti.'},
+{id:'egitim',q:1,w:'tol',n:'Yeni gelenlere eğitim',m:'Süreç açısından, yeni başlayan altı arkadaşa ürünü anlatacak birine ihtiyacımız var. Siz sade anlatıyormuşsunuz, öyle duydum.',tg:['insan'],g:1,fx:{en:-6,is:2,sv:6},
+ s:{sayi:'Yeni gelenler üç ayda değil, üç haftada işe başladı.',ekip:'Eğitimi Baran’la böldük, artık o da anlatabiliyor.',etki:'Ekipler yeni gelenin ısınmasını beklemiyor.',ben:'Yeni gelenleri ben yetiştirdim.'},
+ z:'Yeni gelenleri üç haftada işe hazırladı.',y:'Eğitim falan veriyordu.'},
+{id:'kesinti',q:1,w:'cev',n:'Gece kesintileri',m:'Bir müşteri gece beni aradı. Bir daha aramasın.',tg:['sakin'],fx:{en:-11,is:8,sv:1},
+ s:{sayi:'Gece kesintisi çeyrekte dokuzdan sıfıra indi.',ekip:'Kesintinin kaynağını Baran buldu, ben yolunu açtım.',etki:'Gece on birden sonra kimsenin telefonu çalmadı.',ben:'Gece kesintilerini ben bitirdim.'},
+ z:'Gece kesintilerini sıfıra indirdi.',y:'Bir kesinti meselesi vardı, galiba o bakmıştı.',
+ sk:{en:-4,is:-7,rel:{cev:-9},r:'Gece iki müşteri daha aramış. Bu kez doğrudan Cevdet Bey’i.',src:'Gece kesintileri işini almamıştın.',l:'sessizrisk'}},
+
+{id:'sayim',q:2,w:'fig',n:'Depo sayımı',m:'Sayım için depoyu iki gün kapatıyoruz. İki gün satış yok. Bana “planlıyoruz” deme, tarih ver.',tg:['hiz','gelir'],fx:{en:-10,is:9,sv:4},
+ s:{sayi:'Depo sayımı iki gün yerine altı saat sürüyor.',ekip:'Sayımı depo ekibiyle kurguladık, artık sahibi onlar.',etki:'Depo sayım için satışı durdurmuyor.',ben:'Sayım işini baştan sona ben yaptım.'},
+ z:'Depo sayımını iki günden altı saate indirdi.',y:'Depo tarafında bir iyileştirmesi vardı.'},
+{id:'butce',q:2,w:'nal',n:'Bütçe tablosu',m:'Bütçe tablosunu sen doldursan… bende altı toplantı var, biri de şu an başladı. Pazartesi lazım. Pardon, cuma.',tg:['yuk'],g:1,fx:{en:-7,is:2,sv:-9},
+ s:{sayi:'Bütçe tablosu ilk kez düzeltme istemeden geçti.',ekip:'Tabloyu üç ekipten birer kişiyle doldurduk.',etki:'Bütçe toplantısı iki saat yerine yirmi dakika sürdü.',ben:'Bütçeyi aslında ben yaptım.'},
+ z:'Bütçeyi ilk seferde, düzeltme istemeden geçirdi.',y:'Tablolara yardım ediyor.'},
+{id:'gumruk',q:2,w:'cev',n:'Gümrük entegrasyonu',m:'Gümrük işi. İki yıldır konuşuluyor. Biter mi?',tg:['gelir','hiz'],fx:{en:-15,is:12,sv:4},
+ s:{sayi:'Gümrük evrakı kırk dakikadan dört dakikaya indi.',ekip:'Gümrüğü üç ekip birlikte bitirdi, herkesin payı var.',etki:'Müşteri evrakı bizden istemiyor, kendisi alıyor.',ben:'İki yıldır bitmeyen işi ben bitirdim.'},
+ z:'İki yıldır duran gümrük işini bitirdi.',y:'Gümrükte bir payı vardı sanırım.'},
+{id:'mentor',q:2,w:'bar',n:'Baran’ın ilk analizi',m:'Bir analizi baştan sona ben yapsam olur mu? Yanlış yaparsam söylersin. Yani, olmasa da olur.',tg:['insan'],g:1,dev:1,fx:{en:-4,is:2,sv:3},
+ s:{sayi:'Analizlerin yarısını artık Baran yapıyor.',ekip:'Baran ilk analizini tek başına bitirdi, müşteri bu kez onu aradı.',etki:'Ben yokken de analiz işi yürüyor.',ben:'Baran’ı ben yetiştirdim.'},
+ z:'Ekibinde yerine bakacak birini yetiştirdi.',y:'Yanındaki arkadaşla iyi anlaşıyor.'},
+{id:'liste',q:2,w:'ece',n:'Ortak kabul kriterleri',m:'Bizim iki ekip aynı şeye farklı isim veriyor, sonra kavga çıkıyor. Yemekte konuştuğumuz listeyi yapsak ya? Yarısı benden.',tg:['sakin','denge'],fx:{en:-4,is:5,sv:4},
+ s:{sayi:'İki ekip arasında geri dönen iş sayısı yarıya indi.',ekip:'Listeyi Ece’yle birlikte yazdık.',etki:'İki ekip artık aynı kelimeyle aynı şeyi söylüyor.',ben:'İki ekibin dilini ben birleştirdim.'},
+ z:'İki ekibin kavgasını bitiren ortak listeyi kurdu.',y:'Bir liste hazırlamıştı.'},
+{id:'anket',q:2,w:'tol',n:'Anket aksiyon komitesi',m:'Süreç açısından anket sonuçları biraz… hassas. Aksiyon komitesine katılır mısınız? Dört toplantı. Belki altı.',tg:['insan'],g:1,fx:{en:-7,is:1,sv:-6},
+ s:{sayi:'Ankette en düşük çıkan madde on iki puan yükseldi.',ekip:'Önerilerin hepsi ekiplerden geldi, ben yazıya döktüm.',etki:'İnsanlar izninin onaylanıp onaylanmadığını aynı gün öğreniyor.',ben:'Komitede işi yürüten bendim.'},
+ z:'Ankette en düşük maddeyi yukarı çekti.',y:'Bir komitedeydi.'},
+
+{id:'yangin',q:3,w:'nal',n:'Kurtarma projesi',m:'Liman projesi dağılmış. Sen girsen toparlar… yani başkası da olabilir ama… olmaz aslında.',tg:['sakin','yuk'],g:1,fx:{en:-17,is:11,sv:-5},
+ s:{sayi:'Liman projesinde altı haftalık gecikme bir haftaya indi.',ekip:'Projeyi sahadaki ekip toparladı, ben önlerini açtım.',etki:'Liman tarafından artık şikâyet gelmiyor.',ben:'Ben girmesem o proje batmıştı.'},
+ z:'Dağılmış liman projesini toparlayıp yayına aldı.',y:'Bir projeyi kurtarmıştı, hangisiydi?'},
+{id:'fiyat',q:3,w:'fig',n:'Fiyat ekranı',m:'Satış fiyatı hâlâ Excel’den okuyor. Excel’den! Geçen hafta biri eski dosyayı açtı, yandık.',tg:['gelir','soz'],fx:{en:-9,is:9,sv:4},
+ s:{sayi:'Yanlış fiyatla çıkan teklif sayısı sıfıra indi.',ekip:'Fiyat kuralını satış yazdı, biz ekrana koyduk.',etki:'Satış teklifi tek seferde veriyor, müşteriyi geri aramıyor.',ben:'Fiyat ekranı tamamen benim işim.'},
+ z:'Yanlış fiyatla çıkan teklifleri sıfırladı.',y:'Satışa bir ekran yapmıştı.'},
+{id:'plan',q:3,w:'cev',n:'Üç yıllık ürün planı',m:'Üç yıl sonra bu ürün nerede? Bir sayfa. İki değil.',tg:['vitrin'],fx:{en:-8,is:5,sv:6},
+ s:{sayi:'Planda tek hedef var: üç yılda gelirin üçte biri depodan.',ekip:'Planı dört ekiple birlikte yazdık.',etki:'Hangi işe hayır diyeceğimiz artık yazılı.',ben:'Bu ürünün yönünü ben çizdim.'},
+ z:'Üç yılı tek sayfaya indirdi, herkes o sayfayı kullanıyor.',y:'Bir sunum yapmıştı.'},
+{id:'gecis',q:3,w:'sin',n:'Ortak altyapı geçişi',m:'Bizim ekiple sizin ekip aynı altyapıya geçecek. Sen gaz, ben fren. Kaza olursa tersini söyleriz.',tg:['sakin','denge'],fx:{en:-11,is:8,sv:1},
+ s:{sayi:'Altyapı geçişi bir gecede, sıfır kesintiyle bitti.',ekip:'Geçişte iki ekip aynı odada oturdu, kimse nöbeti tek başına tutmadı.',etki:'İki ürün artık aynı veriyi gösteriyor.',ben:'Geçişi ben yönettim, öbür ekip izledi.'},
+ z:'İki ekibin geçişini bir gecede, kesintisiz bitirdi.',y:'O geçişte bizimkilerle çalışmıştı.'},
+{id:'hata',q:3,w:'bar',n:'Sessiz stok hatası',m:'Bir şey buldum. Stok bazen eksi gösteriyor. Kimse fark etmemiş. Söylesem mi, düzeltsem mi, bilemedim.',tg:['sakin'],g:1,fx:{en:-6,is:5,sv:3},
+ s:{sayi:'Stok hatasından etkilenen üç yüz kayıt, kimse fark etmeden düzeldi.',ekip:'Stok hatasını Baran yakaladı.',etki:'Yıl sonu sayımında sürpriz çıkmayacak.',ben:'Kimsenin görmediği hatayı ben buldum.'},
+ z:'Yıl sonunda patlayacak bir stok hatasını önceden kapattı.',y:'Bir hata bulmuşlardı galiba.',
+ sk:{en:-5,is:-10,rel:{fig:-8,nal:-6,bar:-3},r:'Stok eksiye düşmüş, satış olmayan malı satmış. Figen’in sesi üst kattan duyuldu.',src:'Baran’ın çekinerek söylediği stok hatasını almamıştın.',l:'sessizrisk'}},
+{id:'panel',q:3,w:'tol',n:'Üniversite paneli',m:'Kariyer gününde şirketi temsil edecek biri lazım. Süreç açısından takdir edilir. Yani, teşekkür maili atıyoruz.',tg:['vitrin','insan'],g:1,fx:{en:-5,is:1,sv:0},
+ s:{sayi:'Panelden kırk başvuru geldi, ikisi işe başladı.',ekip:'Panele Baran’ı da götürdüm, soruların yarısını o aldı.',etki:'İki açık pozisyon ilan vermeden kapandı.',ben:'Şirketi sahnede ben temsil ettim.'},
+ z:'Bir panelden şirkete iki iyi insan kazandırdı.',y:'Bir yerde konuşma yapmıştı.'},
+
+{id:'yenile',q:4,w:'fig',n:'Büyük müşteri yenilemesi',m:'En büyük müşteri sözleşmeyi masaya koydu. Üç istekleri var. İkisini yaparsan sana börek yaparım, ciddiyim.',tg:['gelir','soz'],fx:{en:-12,is:11,sv:2},
+ s:{sayi:'En büyük müşterimiz iki yıl daha imzaladı.',ekip:'Müşterinin iki isteğini Baran’la satış ekibi birlikte çözdü.',etki:'Satış yeni yıla en büyük müşterisi cebinde giriyor.',ben:'O imzayı ben aldırdım.'},
+ z:'En büyük müşterinin iki yıl daha imzalamasını sağladı.',y:'Yenilemede adı geçmişti.'},
+{id:'kapanis',q:4,w:'nal',n:'Yıl sonu sunumu',m:'Yıl sonu sunumunu hazırlasan, ben sunsam… ya da birlikte… bakarız. Sen önce bir hazırla.',tg:['vitrin','yuk'],g:1,fx:{en:-8,is:3,sv:-6},
+ s:{sayi:'Yılın özeti tek sayfada: üç hedefin üçü de tuttu.',ekip:'Sunumda her işin yanında yapanın adı yazıyor.',etki:'Bütçe konuşması ilk kez bizim sayfadan açıldı.',ben:'O sunumun her satırını ben yazdım.'},
+ z:'Yıl sonu sunumunu hazırladı, bütçe onun sayfasından konuşuldu.',y:'Sunumlara yardım ediyor.'},
+{id:'rol',q:4,w:'tol',n:'Görev tanımları',m:'Süreç açısından rol tanımlarını güncelliyoruz. Expert ile Manager farkını yazacak birine ihtiyacım var. İroninin farkındayım.',tg:['denge'],g:1,fx:{en:-5,is:2,sv:1},
+ s:{sayi:'On iki rolün tanımı iki haftada netleşti.',ekip:'Tanımları o işi yapanlara yazdırdım.',etki:'Kimin neye karar verdiği artık sorulmuyor.',ben:'Rol tanımlarını ben yazdım.'},
+ z:'Kimin neye karar vereceğini netleştirdi.',y:'Bir belge yazmıştı.'},
+{id:'liman',q:4,w:'cev',n:'İkinci liman',m:'İkinci liman. Ocak. Olur mu, olmaz mı?',tg:['gelir','hiz'],fx:{en:-16,is:13,sv:1},
+ s:{sayi:'İkinci liman planlanandan üç hafta erken açıldı.',ekip:'İkinci limanı Baran kurdu, ben kapıları açtım.',etki:'Liman yeni yıla bizim sistemle giriyor.',ben:'İkinci limanı ben açtım.'},
+ z:'İkinci limanı üç hafta erken açtı.',y:'Liman tarafındaydı.'},
+{id:'izin',q:4,w:'ece',n:'Ece’nin yokluğu',m:'Babam ameliyat olacak, iki hafta yokum. Benim müşteriye bakar mısın? Kimseye sormadım, önce sana geldim.',tg:['sakin','denge'],g:1,er:14,fx:{en:-9,is:3,sv:-1},
+ s:{sayi:'Ece yokken müşterisinde tek bir iş bile aksamadı.',ekip:'Ece’nin müşterisine ekipçe baktık.',etki:'Ece’nin müşterisi onun yokluğunu fark etmedi.',ben:'Kendi işimin yanında Ece’ninkini de yaptım.'},
+ z:'Ece yokken onun müşterisini de idare etti, tek iş aksamadı.',y:'Bir ara başkasının müşterisine de baktı.'},
+{id:'arsiv',q:4,w:'bar',n:'Bildiklerini yazıya dökmek',m:'Her şeyi sana soruyorlar. Ben bir yere yazsam, sen baksan? Belki kimse okumaz ama.',tg:['insan'],g:1,dev:1,fx:{en:-4,is:2,sv:3},
+ s:{sayi:'Bana gelen günlük soru sayısı yarıya indi.',ekip:'Bildiklerimizi Baran yazıya döktü.',etki:'Ben izindeyken kimse beni aramak zorunda kalmadı.',ben:'Ekibin hafızası bende.'},
+ z:'Bildiğini yazıya döktü, o olmadan da iş yürüyor.',y:'Bir şeyler yazıyorlardı.'}
+];
+const FR={sayi:'Sayıyla',ekip:'Ekibi öne çıkararak',etki:'Karşı tarafa faydasıyla',ben:'“Ben yaptım” diyerek'};
+const FK=['sayi','ekip','etki','ben'];
+
+/* Cümleyi duyan kişinin o anki tepkisi. Ne hatırlayacağını göstermez. */
+const HEAR={
+ nal:{sayi:['“Güzel, bunu bir yere… not alıyorum.” Telefonu çalıyor.','h'],ekip:['“Baran mı? Hiç söylemiyor ki.” Kapıdan çıkarken dönüp bakıyor.','t'],etki:['“Hı hı. İyi olmuş.” Gözü ekranda, ama başını salladı.','n'],ben:['“Tabii, tabii. Eline sağlık.” Cümlesini bitirmeden ayağa kalktı.','n']},
+ cev:{sayi:['“Hmm.” Kalemi durdu.','t'],ekip:['“Kim?” Sonra başını salladı.','t'],etki:['“Anladım.” Anladı mı, belli değil.','n'],ben:['Sana iki saniye fazla baktı. “Peki.”','t']},
+ fig:{sayi:['“Ha şöyle! Bana böyle konuş.”','h'],ekip:['“Aferin onlara. Selam söyle.”','h'],etki:['“Farkındayım, telefonum sustu. Nazar değmesin.”','h'],ben:['“Ayol madalya mı takalım?” Gülüyor, ama tam değil.','t']},
+ tol:{sayi:['“Süreç açısından çok değerli. Yazılı da iletir misiniz?”','n'],ekip:['“Bunu duymak güzel. Gerçekten.”','h'],etki:['“Not ediyorum.” Gerçekten not ediyor.','n'],ben:['“Elbette.” Kalemi kapattı.','n']},
+ sin:{sayi:['“Vay. Bizimkilere göstermeyeyim, moralleri bozulur.”','h'],ekip:['“Ekibini öven adamdan korkacaksın. Şaka. Güzel iş.”','h'],etki:['“Doğru, bizim taraf da rahatladı.”','n'],ben:['“Tek başına ha? Biz de ekip kuruyoruz boşuna.”','t']}
+};
+
+/* ---------- Görüşme açılışları ---------- */
+const OPEN={
+ nal:['Nalan kahvesini ararken konuşuyor, kahve elinde. “Gel gel, iki dakikam var. Bir buçuk.”','Nalan’ın ekranında dört takvim üst üste. “Otur. Ya da oturma, yürüyelim.”','Nalan telefonu kulağında, sana “gel” işareti yapıyor. Hat boşmuş, yalnızca kaçmak için tutuyormuş.','Nalan’ın masasında yılbaşı çikolatası var, paketi açılmamış. “Yıl bitti. Ben ne yaptım, bilmiyorum.”'],
+ cev:['Cevdet Bey gözlüğünü çıkarıyor. “{yanlis}, değil mi?” “{ad}, efendim.” “Otur.”','Cevdet Bey’in masasında tek bir kâğıt var. Ters çevriliyor. “Dinliyorum.”','Cevdet Bey pencereden limana bakıyor. Dönmeden: “Kısa olsun.”','Cevdet Bey takvimine bakıyor. “Yedi dakika, {yanlis}.”'],
+ fig:['Figen kapıda karşılıyor. “İyi ki geldin, zaten sana kızacaktım. Çay?”','Figen iki telefonla birden konuşuyor, ikisini de kapatıyor. “Söyle, seni dinliyorum. Onlar beklesin.”','Figen sana kek uzatıyor. “Dün bağırdım, bugün kek. Ben böyleyim.”','Figen’in masası müşteri dosyası dolu. “Yıl sonu. Bana iyi bir şey söyle.”'],
+ tol:['Tolga kapıyı yavaşça kapatıyor. “Resmî bir görüşme değil. Yani, kayıt altında değil.”','Tolga iki bardak su koyuyor, ikisini de sana. “Buyurun, sizi dinliyorum.”','Tolga’nın ekranı filtreli, yandan hiçbir şey görünmüyor. “Süreç açısından uygun bir zaman.”','Tolga yorgun görünüyor. “Yıl sonu. Herkes haklı, kadro belli.”'],
+ sin:['Sinan seni görünce kollarını açıyor. “Rakip ekibin yıldızı! Gel, ajanlık yapıyorsan kapı açık.”','Sinan masa tenisi raketini bırakıyor. “Beş dakika. Kaybediyordum zaten.”','Sinan terasta, kahvesi iki kişilik. “Birini bekliyordum, sen ondan iyisin.”','Sinan kravat takmış. “Yönetim var. Kravat takınca daha az şaka yapıyorum, kimse inanmıyor.”'],
+ ece:['Ece tepsiyi karşına koyuyor. “Yine mercimek. Anlat, ne oldu?”','Ece’yle köşedeki masadasınız. Tatlısını ortaya itiyor, her zamanki gibi.','Ece’yle dışarıda yürüyorsunuz. “İçeride herkes duyuyor” diyor.','Ece bu kez tepsisini almamış. “Aç değilim. Yıl sonu işte.”'],
+ bar:['Baran kulaklığını çıkarıyor, hemen ayağa kalkıyor. “Bir şey mi yaptım?”','Baran ekranını küçültüyor. “Yok, müsaitim. Yani, olurum.”','Baran’ın masasında üç boş kahve bardağı var. “Dün biraz geç çıktım. Sorun değil.”','Baran sana bir not kâğıdı uzatıyor. “Sorarsın diye hazırladım.”']
+};
+
+/* ---------- Görüşmede sorulabilecekler. a(S) → [cevap, yüz, öğrenilen] ---------- */
+const ASK={
+ nal:[
+  {t:'Bu yıl en çok neye sıkışıyorsun?',a:S=>({yuk:['Nefes alamıyorum. Biri üstümden bir şey alsa… ama gerçekten alsa, yarısını geri getirmese.','w'],surpriz:['Kendi ekibimin derdini Cevdet Bey’den duymak. Geçen yıl iki kez oldu. Üçüncüsü… olmasın.','w'],vitrin:['Cevdet Bey üç kez “Sizinkiler ne yaptı?” dedi. Üçünde de elimde bir sayı… yoktu işte.','w']}[S.H.nal]),k:'nal'},
+  {t:'Terfi kararı aslında nasıl alınıyor?',a:()=>['Ben isim veriyorum, sonra beş kişi oturuyor. Ben çok översem “kendi adamı” diyorlar. Başkası överse… bir dakika, bunu açmam lazım.','t'],k:'surec'},
+  {t:'Cevdet Bey en çok neye bakıyor?',a:S=>({sayi:['Cümlede rakam yoksa dinlemez. Kibarca… bakar sana.','t'],sakin:['Telefonunun çalmamasına. Gerçekten. Sorunsuz insan sever.','t'],insan:['“O giderse yerine kim bakacak?” Hep bunu soruyor. Ben de her seferinde… terliyorum.','t']}[S.H.cev]),k:'cev'}],
+ cev:[
+  {t:'Bizden en çok ne bekliyorsunuz?',a:S=>({sayi:['Sayı.','n'],sakin:['Sessizlik. İyi anlamda.','n'],insan:['İnsan yetiştirmenizi. Kendinizi değil.','n']}[S.H.cev]),k:'cev'},
+  {t:'Seneye nereye büyüyoruz?',a:S=>({donuk:['Seneye bakarız.” Kâğıdı düzeltti. “Seneye.','s'],acik:['Her yere. Yetişebilirsek.','h'],tek:['Dikkatli büyüyoruz. Tek tek.','n'],yeni:['Yeni bir ekip düşünüyorum. Bunu duymadın.','t']}[S.H.kadro]),k:'kadro'},
+  {t:'Sizi en son ne şaşırttı?',a:()=>['Kızım. Satrançta yendi.” Uzun bir sessizlik. “İki kez.','h'],rel:{cev:6}}],
+ fig:[
+  {t:'Bizimle çalışırken seni en çok ne kızdırıyor?',a:S=>({soz:['Söz verip ortadan kaybolan! “Yapamam” de, ona kızmam. Sözü unutana kızarım, yıllarca.','s'],hiz:['Beklemek. Mükemmel olmasın, yarın olsun. Ben müşteriye “mükemmel” diyemiyorum, “yarın” diyorum.','s'],fayda:['Bana ekranı anlatmanız. Ekranı ne yapayım? Benim işime ne oldu, onu söyle.','s']}[S.H.fig]),k:'fig'},
+  {t:'Seni arayıp beni sorsalar ne dersin?',a:S=>figSays(S),k:'figmem'},
+  {t:'Terfi masasında senin sözün ne kadar geçiyor?',a:()=>['Bana da soruyorlar. Aklıma ne gelirse onu söylüyorum. Aklıma bir şey gelmezse susuyorum, kötü niyetten değil.','t'],k:'surec'}],
+ tol:[
+  {t:'Bu yıl Manager kadrosu var mı?',a:S=>({donuk:['Süreç açısından paylaşamam. Yalnızca şunu söyleyeyim: bu yıl yeni sandalye sipariş etmedik.','w'],acik:['Süreç açısından paylaşamam. Ama yeni sandalyeler salı günü geliyor.','h'],tek:['Süreç açısından paylaşamam. Bir sandalye sipariş ettik. Bir.','n'],yeni:['Süreç açısından paylaşamam. Kattaki boş köşeyi ölçtüler. Neden, bilmiyorum diyelim.','t']}[S.H.kadro]),k:'kadro'},
+  {t:'Masada seni ne ikna eder?',a:S=>({insan:['Adayın yanındakiler büyümüş mü? Büyümediyse sıfatlara inanmıyorum.','n'],kanit:['Ölçülebilir bir şey. “Çok iyi” yazan on iki form var elimde, on ikisi de aynı.','n'],denge:['Kendi yöneticisi dışında birinin konuşması. Her yönetici kendi adayını sever.','n']}[S.H.tol]),k:'tol'},
+  {t:'Expert ile Manager arasındaki fark ne?',a:()=>['Kâğıtta dört madde. Masada tek soru: “Bu kişi yokken işler yürüyor mu?” Bunu size söylememiş olayım.','t'],k:'surec'}],
+ sin:[
+  {t:'Ece için ne düşünüyorsun?',a:S=>S.H.ece>=2.6?['Bu yıl onun yılı. Bak ilk kez şaka yapmıyorum.','n']:['İyi gidiyor. Bir yılı daha var bence. Ona söyleme, üzülür. Bana da söyleme, ben de üzülürüm.','t'],k:'ece'},
+  {t:'O masada nasıl konuşulur?',a:()=>['Kısa. Kendi adayını övme, herkes övüyor. Birinin adı geçince susan çoksa, o isim düşer. Bu kısmı şaka değil.','n'],k:'surec'},
+  {t:'Bizim ekipten bir derdin var mı?',a:S=>({rakip:['Hiç yok. Hiç.” Biraz hızlı cevap verdi.','h'],takas:['Dert yok, alışveriş var. Siz bize, biz size.','h'],uzak:['Sizin işinize karışmam. Siz de karışmayın, sonsuza kadar arkadaş kalalım.','n']}[S.H.sin]),k:'sin',rel:{sin:4}}],
+ ece:[
+  {t:'Sen Manager olmak istiyor musun?',a:S=>S.H.eist?['İstiyorum galiba. Söyleyince tuhaf oldu. Sen?','w']:['Sinan istiyor. Ben… müşteriyle konuşmayı seviyorum. Bunu ilk kez yüksek sesle söylüyorum.','t'],k:'eist',rel:{ece:5}},
+  {t:'Sinan nasıl biri?',a:S=>({rakip:['Kendi ekibini korur. Bazen başkasının ekibinden. Gülerken dikkat et.','t'],takas:['Hiçbir şeyi karşılıksız yapmaz ama sözünü tutar. Pazarcı gibi, iyi anlamda.','n'],uzak:['Masada pek konuşmaz. Kavga sevmez. Şaka yapıp çıkar.','n']}[S.H.sin]),k:'sin'},
+  {t:'Ben kendimde neyi görmüyorum?',a:S=>eceSays(S),k:'ayna'}],
+ bar:[
+  {t:'Nereye varmak istiyorsun?',a:S=>({buyu:['Senin yaptığın işi yapmak. Yani seninkini değil! Öyle bir iş.','w'],git:['Bilmiyorum. Bir arkadaş başka yere geçti, onu düşünüyorum bazen.','w'],rahat:['Burası iyi. Kimse bağırmıyor. Az bağırıyorlar.','n']}[S.H.bar]),k:'bar',rel:{bar:5}},
+  {t:'Seni en çok ne yoruyor?',a:S=>S.load>=3?['Yok, iyiyim. Yalnızca… üç kişiden iş geliyor, hangisi önce, bilemiyorum.','w']:['Toplantıda bana söz gelmesi. Gelmeyince de üzülüyorum. Saçma, biliyorum.','w'],rel:{bar:4}},
+  {t:'Ekipte benim için ne diyorlar?',a:S=>S.slime+S.burn>=2?['Şey… “Yukarıya çalışıyor” diyen var. Ben demiyorum.','w']:S.g>=5?['“Ona sor, halleder.” Herkes öyle diyor. Hep.','n']:['İyi şeyler. Anlattığını herkes anlıyormuş. Ben de anlıyorum.','h'],k:'ekip'}]
+};
+
+/* ---------- Görüşmede istenebilecekler ---------- */
+const WANT={
+ nal:[
+  {id:'n1',t:'“Manager olmak istiyorum. Bunu senden saklamayayım dedim.”',if:S=>!S.told&&!S.toldNo,do(S){S.told=S.q;ap(S,{rel:{nal:S.H.fear==='kayip'?1:4}});return S.q>=4?['“Keşke daha önce… listeyi neredeyse verdim.” Takvimine baktı. “Bakayım ne yapabilirim.”','w']:S.H.fear==='kayip'?['Bir an durdu. “Tabii. Yani, tabii! Yalnızca… senin işleri kim yapacak, onu düşünüyorum.”','w']:['“İyi ki söyledin. Ben memnunsun sanıyordum.” İlk kez cümlesini bitirdi.','h']}},
+  {id:'n2',t:'“Manager olmak istemiyorum. Uzman kalmak istiyorum, bunun karşılığını konuşalım.”',if:S=>!S.toldNo,do(S){S.toldNo=S.q;S.told=0;ap(S,{rel:{nal:3},fl:'uzm'});return['“Bunu kimse böyle açık… Peki. Bir düşüneyim, ne verebilirim.” Şaşırdı, ama rahatladı da.','t']}},
+  {id:'n3',t:'“Elimdeki işlerden birini bırakmam lazım.”',do(S){if(S.rel.nal>=48){S.extra=1;ap(S,{en:7,rel:{nal:-2},g:-1});return['“Hangisini? Dur, söyleme. Peki… söyle.” Gelecek çeyrek için bir yer açtı.','w']}ap(S,{rel:{nal:-3}});return['“Şu dönemi bir atlatalım.” O dönemin bittiği görülmedi.','w']}},
+  {id:'n4',t:'“Masada benim için ne diyeceksin?”',if:S=>S.told&&S.q>=3,do(S){const m=best(S,'nal');S.hazir=1;ap(S,{rel:{nal:2}});return m&&m.st==='tam'?[`“${jb(m.j).z}” Durdu. “Bunu diyeceğim. Yeter mi sence?”`,'h']:['“Çok çalışkan… güvenilir…” Duydu kendini. “Bana daha iyi bir şey ver.”','w']}}],
+ cev:[
+  {id:'c1',t:'“Manager rolü için beni de düşünmenizi isterim.”',if:S=>!S.toldNo,do(S){S.skip=!S.told;const ok=S.mem.cev.length>0;ap(S,{rel:{cev:ok?6:-2}});if(S.skip)S.Q.push({at:S.q+1,rel:{nal:S.H.fear==='atla'?-13:-5},r:'Nalan seninle konuşurken fazla kibar.',src:'Terfi isteğini Nalan’a söylemeden Cevdet Bey’e açmıştın.',l:'atlama',k:'el'});return ok?['“Nalan biliyor mu?” Cevabını beklemeden not aldı.','t']:['“Ne iş yapıyordun sen?” Sordu, çünkü bilmiyordu.','t']}},
+  {id:'c2',t:'“Ayda bir, ürünün durumunu size ben anlatabilir miyim?”',do(S){ap(S,{rel:{cev:7},en:-5,sv:-3,fl:'erisim'});return['“On dakika. Ayın ilk salısı.” Takvimine kendisi yazdı.','n']}}],
+ fig:[
+  {id:'f1',t:'“Bu iş işine yaradıysa Nalan’a iki satır yazar mısın?”',if:S=>!S.fl.ref,do(S){if(S.rel.fig>=56){S.fl.ref=1;ap(S,{rel:{nal:3}});return['“İki satır mı? Roman yazarım.” Sen kalkmadan göndermişti.','h']}ap(S,{rel:{fig:-1}});return['“Yazarım yazarım.” Telefonu çaldı. Yazmadı.','n']}},
+  {id:'f2',t:'“Bir isteğini gelecek çeyreğe bırakabilir miyiz?”',do(S){if(S.rel.fig>=50){S.extra=1;ap(S,{en:4,rel:{fig:-3}});return['“Hangisini? Of. Peki. Ama tarihini yazıyorum buraya, bak, kırmızıyla.”','t']}ap(S,{rel:{fig:-5}});return['“Gelecek çeyrek ben de olmayabilirim!” Olacak. Ama konu kapandı.','s']}}],
+ tol:[
+  {id:'t1',t:'“Manager ölçütlerini yazılı görebilir miyim?”',if:S=>!S.fl.olcut,do(S){S.fl.olcut=1;ap(S,{rel:{tol:4}});return['“Kimse istemiyor bunu, biliyor musunuz?” Dört maddelik bir sayfa gönderdi. Üçüncü maddenin altını çizmişti: “Etkisi kendi ekibinin dışında da görülür.”','h']}},
+  {id:'t2',t:'“Yönetici olmadan yükselmenin bir yolu var mı?”',if:S=>!S.fl.uzm,do(S){S.fl.uzm=1;ap(S,{rel:{tol:4}});return['“Kâğıtta var. Baş uzmanlık. Şimdiye kadar iki kişi sordu, biri sizsiniz.”','t']}}],
+ sin:[
+  {id:'s1',t:'“Masada adım geçerse destek olur musun?”',if:S=>!S.fl.dsor,do(S){S.fl.dsor=1;if(S.H.sin==='takas'){S.fl.anlas=1;return['“Olurum. Sen de Ece için iki güzel laf edersen. Zaten iki değil, dört edersin.” Elini uzattı.','h']}if(S.H.sin==='rakip')return['“Tabii ki. Ne demek.” Gülümsedi ve konuyu hemen değiştirdi.','h'];return['“Karışmam. Ama karşı da çıkmam, bu da bir hediye.”','n']}},
+  {id:'s2',t:'“Ece’yle ortak bir işi birlikte sahiplensek?”',if:S=>!S.fl.ortak,do(S){S.fl.ortak=1;ap(S,{rel:{sin:8,ece:7},en:-5,is:3});return['“Ortak ha? Kim daha iyi, anlayamayacağız yani.” Kabul etti.','h']}}],
+ ece:[
+  {id:'e1',t:'“Ben de istiyorum. Bunu başkasından duymanı istemem.”',if:S=>!S.fl.durust&&!S.toldNo,do(S){S.fl.durust=1;ap(S,{rel:{ece:10}});return S.H.eist?['Uzun uzun sustu. “İyi ki söyledin. Hangimiz olursa, öbürü tatlıyı ısmarlar.”','t']:['“Al senin olsun!” Gülüyor. “Ciddiyim. Sinan’a da söyleyeceğim artık.”','h']}},
+  {id:'e2',t:'“Bu hafta bir işimi alabilir misin?”',do(S){if(S.rel.ece>=50){ap(S,{en:10,rel:{ece:-3}});return['“Ver. Ama o mercimek hesabı senden.”','h']}return['“Bu hafta ben de boğuluyorum.” Doğru söylüyordu.','w']}}],
+ bar:[
+  {id:'b1',t:'“Son işimizi yönetime sen anlatır mısın?”',do(S){ap(S,{rel:{bar:9,cev:S.H.cev==='insan'?5:1},dev:1,en:2});return S.H.bar==='rahat'?['“Ben mi?” Üç gün prova yaptı. Sesi titredi, sayıları şaşırmadı.','w']:['“Ben mi? Ben mi?” Anlattı. Çıkışta koridorda kendi kendine gülüyordu.','h']}},
+  {id:'b2',t:'“Yokken yerime bakar mısın?”',if:S=>!S.fl.vekil,do(S){S.fl.vekil=1;ap(S,{rel:{bar:6},dev:1,en:6});return['“Bakarım. Bir şey olursa ararım. Yani aramam. Ne yapayım?” “Arama.”','w']}}]
+};
+
+/* ---------- Koridor ---------- */
+const EV={1:[
+ {id:'sahip',w:'sin',h:'Salı toplantısı',d:'Cevdet Bey son çeyreğin en iyi işini övüyor. Senin işini. Sinan araya giriyor: “Sağ olun, bizim çocuklar epey uğraştı.”',
+  o:[{t:'“Düzelteyim, o iş bizim ekibindi.”',r:'Oda bir saniye sustu. Sinan “Tabii, tabii” dedi. Haklıydın ve herkes gerildi.',w:'s',rel:{sin:-9,cev:3}},
+     {t:'“Evet, iki ekip çalıştı. Bizim kısmı Baran anlatsın.”',r:'Baran kızardı, sonra anlattı. Sinan kimseye fark ettirmeden sana kadeh kaldırır gibi yaptı.',w:'h',rel:{bar:7,cev:4,sin:2},dev:1},
+     {t:'Sus, çıkışta Nalan’a söyle.',r:'Nalan “Duydum, duydum” dedi. Bir şey yapacağını söyledi. Yapıp yapmadığını bilmiyorsun.',w:'w',rel:{nal:1,bar:-3}},
+     {t:'Sus. İş bilenin.',r:'Toplantı bitti. Baran kapıda sana baktı, bir şey demedi.',w:'n',rel:{bar:-7},sil:1}]},
+ {id:'pazar',w:'nal',h:'Pazar, 21.40',d:'Nalan’dan mesaj: “Yarına bir slayt lazım… acil değil. Yani acil. Sen nasıl istersen.”',
+  o:[{t:'Hemen yap, gönder.',r:'23.15’te kalp emojisi geldi. Bir sonraki pazar yine mesaj geldi.',w:'h',en:-10,sv:-3,rel:{nal:6},g:1},
+     {t:'“Sabah sekizde sende.”',r:'“Harika, harika.” Sabah sekizde gönderdin. Sekiz buçukta açtı.',w:'n',en:-3,rel:{nal:3}},
+     {t:'Pazartesi görmüş gibi yap.',r:'Nalan sabah slaytı kendisi yapmıştı. “Sorun değil” dedi. Nokta koyarak.',w:'n',en:4,rel:{nal:-6}}]},
+ {id:'kim',w:'cev',h:'Asansör önü',d:'Cevdet Bey elindeki sayfayı gösteriyor. “İyi olmuş. Sen mi yaptın?” Sayfayı Baran yaptı.',
+  o:[{t:'“Evet.”',r:'“Güzel.” Asansör geldi. Sayfanın altında Baran’ın adı küçücük yazıyordu.',w:'n',rel:{cev:5},burn:1,Q:{rel:{bar:-15,ece:-4},r:'Baran artık taslaklarını sana değil, doğrudan gruba gönderiyor.',src:'Cevdet Bey’e Baran’ın işini kendi işin gibi anlatmıştın.',l:'pay'}},
+     {t:'“Baran yaptı. Ben yalnızca soruyu sordum.”',r:'“Baran.” Adı tekrar etti. Sonra sana baktı. “İyi soruymuş.”',w:'t',rel:{cev:3,bar:8},dev:1},
+     {t:'“Ekipçe yaptık.”',r:'“Hmm.” Ekipte kimin olduğunu sormadı.',w:'n',rel:{cev:1}}]}],
+2:[
+ {id:'hava',w:'cev',h:'Ürün toplantısı',d:'Cevdet Bey: “Saha ekranına hava durumu koyalım.” Herkes başını sallıyor. Kimse neden diye sormuyor.',
+  o:[{t:'“Harika fikir, hemen başlıyoruz.”',r:'Cevdet Bey memnun. Figen sana baktı, Baran önüne.',w:'h',rel:{cev:7},slime:1,is:-4,Q:{rel:{fig:-6,bar:-5,sin:-4},r:'Yemekhanede senin masaya gelirken bir konuşma kesildi.',src:'Cevdet Bey’in fikrini sorgulamadan, herkesin önünde övmüştün.',l:'yalaka'}},
+     {t:'“Hangi sorunu çözsün istiyoruz?”',r:'Uzun bir sessizlik. “Rüzgâr vinci durduruyor.” İlk kez iki cümle kurdu.',w:'t',rel:{cev:3,fig:4}},
+     {t:'“İki rampada deneyelim, sonucu size ben getireyim.”',r:'“İki hafta.” Not aldı. Senin adının yanına.',w:'n',rel:{cev:5},en:-5,is:3},
+     {t:'Başını salla, çıkışta Nalan’a sor.',r:'Nalan: “Ben de sana soracaktım.” İş backlog’a girdi, kimse dokunmadı.',w:'w'}]},
+ {id:'sir',w:'nal',h:'Kapı aralığı',d:'Ece dün sana bir hatasını anlattı: müşteriye yanlış dosya göndermiş. Nalan soruyor: “Ece’nin orada bir şey mi olmuş? Duydun mu?”',
+  o:[{t:'Anlat. Nalan’ın bilmesi gerekir.',r:'“Teşekkür ederim, çok… iyi ki söyledin.” Akşama bütün kat biliyordu.',w:'t',rel:{nal:6},burn:1,tattle:1,Q:{rel:{ece:-24,sin:-9,tol:-4},r:'Ece yemeğe başka masada oturdu. “Yer yoktu” dedi. Vardı.',src:'Ece’nin sana anlattığı hatayı Nalan’a söylemiştin.',l:'harca'}},
+     {t:'“Bunu Ece’den duyman daha doğru.”',r:'Nalan anladı. “Haklısın. Sorarım.” Ece akşam sana “Sağ ol” yazdı, başka bir şey yazmadı.',w:'t',rel:{nal:2,ece:9}},
+     {t:'“Bilmiyorum.”',r:'Nalan başını salladı. İnanmış gibi yaptı.',w:'n',rel:{ece:3},Q:{rel:{nal:-7},r:'Nalan dosya konusunu senin de bildiğini öğrenmiş.',src:'Ece’nin hatasını bilmediğini söylemiştin.',l:'surpriz'}}]},
+ {id:'yemek',w:'sin',h:'Perşembe akşamı',d:'Yönetim yemeğine son anda sen de davetlisin. Aynı akşam en yakın arkadaşının doğum günü var.',
+  o:[{t:'Yönetim yemeğine git.',r:'Cevdet Bey balığı anlattı, Sinan herkesi. Arkadaşın ertesi gün “Önemli değil” yazdı.',w:'h',rel:{cev:6,sin:5,tol:3},en:-9,hay:-1},
+     {t:'Doğum gününe git.',r:'Pastadan iki dilim yedin. Ertesi gün üç kişi dünkü şakayı anlattı, sen anlamadın.',w:'h',en:12,hay:1,rel:{sin:-1}},
+     {t:'Bir saat yemeğe, sonra doğum gününe.',r:'İkisine de geç kaldın. İkisi de fark etti.',w:'w',en:-5,rel:{cev:3}}]}],
+3:[
+ {id:'avci',w:'ece',h:'Telefon',d:'Bir işe alım danışmanı arıyor: başka bir şirkette Manager rolü. “Yalnızca bir kahve” diyor.',
+  o:[{t:'Kahveye git, kimseye söyleme.',r:'İyi bir kahveydi. Dışarıda ne ettiğini öğrendin. Dönüşte kendi masana biraz yabancı baktın.',w:'t',en:-4,fl:'dis'},
+     {t:'Nalan’a “teklif aldım, terfi olmazsa giderim” de.',r:'Nalan’ın rengi attı. “Halledeceğiz.” O günden sonra sana başka türlü baktı.',w:'w',rel:{nal:-5},fl:'tehdit',burn:1},
+     {t:'Nalan’a “aradılar, ben burada büyümek istiyorum” de.',r:'“Büyümek derken…” Bu kez telefonu açmadı, seni dinledi.',w:'t',rel:{nal:5},tell:1},
+     {t:'“İlgilenmiyorum” de, kapat.',r:'Telefon kapandı. Aklında rakam kaldı.',w:'n',en:2}]},
+ {id:'takas',w:'sin',h:'Teras',d:'Sinan: “Ece’nin son işini Cevdet Bey’e bir övsen. Ben de seninkini överim. İkimiz de dürüst oluruz.”',
+  o:[{t:'“Anlaştık.”',r:'Ece’yi övdün, zor olmadı. Sinan’ın ne yaptığını masaya kadar bilemeyeceksin.',w:'h',rel:{sin:6,ece:4},fl:'anlas'},
+     {t:'“Ece’yi zaten överim, karşılığı olmasın.”',r:'Sinan ilk kez şaka yapmadı. “Peki. Bunu da bir yere yazdım.”',w:'t',rel:{sin:8,ece:8}},
+     {t:'“Ben böyle şeylere girmem.”',r:'“Ben de girmem” dedi Sinan. “Herkes girmez.”',w:'n',rel:{sin:-5}}]},
+ {id:'suc',w:'fig',h:'Proje toplantısı',d:'Figen herkesin önünde sana yükleniyor: “Üç haftadır bekliyorum!” Gecikme senin değil, Sinan’ın ekibinin.',
+  o:[{t:'“O gecikme bizden değil, Sinan’ın ekibinden.”',r:'Doğruydu. Figen bu kez Sinan’a döndü, Sinan da sana.',w:'s',rel:{sin:-11,fig:1}},
+     {t:'“Haklısın. Beşte sana net tarihle döneceğim.”',r:'Beşe on kala aradın. Figen “Bağırdım, kusura bakma” dedi. Yanında kek vardı.',w:'h',rel:{fig:10,sin:6},en:-5},
+     {t:'“Bunu toplantıdan sonra konuşalım.”',r:'Konuştunuz. Figen sakinleşti, ama odadakiler yalnızca ilk yarıyı duydu.',w:'t',rel:{fig:2}},
+     {t:'Özür dile, geçsin.',r:'Geçti. Tutanakta gecikme senin adınla yazıyor.',w:'w',rel:{fig:-3},is:-4,sil:1}]}],
+4:[
+ {id:'cumle',w:'nal',h:'Listeden bir gün önce',if:S=>S.told&&!S.toldNo,d:'Nalan: “Listeyi yarın veriyorum. Adının yanına bir cümle yazmam lazım. Ne… yazayım?”',
+  o:[{t:'“Sen nasıl istersen. Beni biliyorsun.”',r:'“Biliyorum tabii.” Kalemi havada bekledi. Kâğıda “çok çalışkan” yazdı.',w:'w',fl:'bos'},
+     {t:'En iyi işinin sonucunu sayıyla söyle.',r:'“Dur, yazıyorum.” Cümleyi kelimesi kelimesine yazdı.',w:'h',fl:'csayi'},
+     {t:'“Ben izindeyken işleri Baran yürüttü” de.',r:'“Bunu yazayım mı? Bu sanki… evet. Yazayım.”',w:'t',fl:'cinsan'},
+     {t:'“Bunu Figen’e sor, o anlatsın.”',r:'Nalan Figen’i aradı. Figen’in sesi telefondan taşıyordu.',w:'h',fl:'cfig'}]},
+ {id:'tatil',w:'nal',h:'Takvim',d:'İzin haftan, masanın kurulduğu haftaya denk gelmiş. Nalan: “İznin tabii hakkın… ama o hafta burada olsan… yani sen bilirsin.”',
+  o:[{t:'İzni iptal et.',r:'O hafta kimse sana bir şey sormadı. Otelin iadesi yarım çıktı.',w:'n',en:-13,hay:-1,rel:{nal:3}},
+     {t:'Git, yerine Baran baksın.',r:'Telefonun üç kez çaldı, üçü de reklamdı.',w:'h',en:14,hay:1,dev:1,rel:{bar:5}},
+     {t:'Git, ama bilgisayarı da götür.',r:'Denizi otel lobisinden gördün. Sesi güzeldi.',w:'w',en:1,rel:{nal:1}}]},
+ {id:'ikimiz',w:'ece',h:'Köşedeki masa',d:'Ece: “Listede senin adın da varmış, benim de. Ne yapacağız?”',
+  o:[{t:'“İkimiz de isteyelim. Seni soran olursa iyi konuşurum.”',r:'“Ben de.” Tatlıyı ikiye böldü, büyük parçayı sana verdi.',w:'h',rel:{ece:10,sin:3},fl:'durust'},
+     {t:'“Benim haberim yok.”',r:'Haberin vardı. Ece bunu biliyordu.',w:'w',rel:{ece:-9}},
+     {t:'“Sen al, ben istemem.”',r:'Ece sana inanmadı. Sen kendine inandın mı, onu da bilmiyorsun.',w:'t',rel:{ece:3},geri:1},
+     {t:'“Sen bu yıl hazır mısın gerçekten?”',r:'Soru gibi başladı, öyle bitmedi. Ece tepsisini topladı.',w:'s',rel:{ece:-15,sin:-3},burn:1}]}]
+};
+
+/* ---------- Kulağına gelenler ---------- */
+const EAR={
+ kadro:{donuk:['Yemekhaneden tatlı kalktı. Duyuruda “geçici” yazıyor.','Kahve makinesinin kirası yenilenmemiş. Tolga suyun da güzel olduğunu söylüyor.'],
+  acik:['Üst kata altı yeni masa taşındı. Sahipleri belli değil.','Yılbaşı yemeği bu yıl dışarıda yapılacakmış. Hem de denize karşı.'],
+  tek:['İlan sayfasındaki dört pozisyon önce üçe, sonra bire indi.','Tolga koridorda birine tek parmağını gösterdi. Yol tarif ediyor olabilir.'],
+  yeni:['Kattaki boş köşede bir mezura unutulmuş.','Cevdet Bey iki kez “ikinci liman ekibi” dedi. İkincisinde sustu.']},
+ cev:{sayi:'Cevdet Bey bir sunumu üçüncü slaytta durdurup “Kaç?” diye sormuş.',sakin:'Cevdet Bey telefonunu masaya ters koyuyormuş artık. Gece arayanlardan yorulmuş.',insan:'Cevdet Bey ayrılan bir müdüre tek soru sormuş: “Yerine kim bakacak?”'},
+ son:'Cuma günü küçük toplantı odası bütün sabah için kapatılmış. Kapıda isim yazmıyor.'
+};
+
+/* ---------- Dersler. a: 1 araştırma, 0 varsayım ---------- */
+const L={
+ pay:{a:1,t:'İşini başkası anlatınca hem daha sevimli hem en az o kadar yetkin görünürsün. Bu, başkasının payını gizlediğinde tersine döner.',s:'Pfeffer, Fong, Cialdini ve Portnoy, 2006. Payı gizlemenin bedeli benim eklemem.',u:'https://www.gsb.stanford.edu/insights/why-you-need-agent-sing-your-praises'},
+ baskasi:{a:1,t:'Övünmeden görünür olmanın yolu, övgüyü başkasının ağzına taşımaktır. Deneylerde aynı başarı, başkası anlattığında daha olumlu karşılanıyor.',s:'Pfeffer, Fong, Cialdini ve Portnoy, 2006',u:'https://www.gsb.stanford.edu/insights/why-you-need-agent-sing-your-praises'},
+ ben:{a:1,t:'“Ben yaptım” cümlesi bazen işe yarar, bazen ters teper. Araştırmalar bu konuda birbirini tutmuyor, yani güvenli bir strateji değil.',s:'Higgins, Judge ve Ferris, 2003 (derleme)',u:'https://doi.org/10.1002/job.181'},
+ yalaka:{a:1,t:'Yukarıya şirin görünmek iş sonuçlarına yansıyabiliyor. Ama izleyenler bunu hemen fark ediyor ve hiç hoşlanmıyor. Masada izleyenler de oturuyor.',s:'Higgins ve ark., 2003; Vonk, 1998. Masadaki etkisi benim varsayımım.',u:'https://doi.org/10.1037/0022-3514.74.4.849'},
+ iste:{a:1,t:'İnsanlar, doğrudan istediklerinde “evet” duyma ihtimalini olduğundan düşük tahmin ediyor. Çalışma yardım istemekle ilgili, terfiye uyarlamak benim yorumum.',s:'Flynn ve Lake, 2008',u:'https://doi.org/10.1037/0022-3514.95.1.128'},
+ gorunmez:{a:1,t:'Her şirkette yapılması gereken ama terfide sayılmayan işler var. Bunlar hayır diyemeyenlerde birikiyor. Mesele hiç yapmamak değil, payından fazlasını almamak.',s:'Babcock, Recalde, Vesterlund ve Weingart, 2017',u:'https://gap.hks.harvard.edu/breaking-glass-ceiling-%E2%80%9Cno%E2%80%9D-gender-differences-declining-requests-non%E2%80%90promotable-tasks'},
+ masa:{a:1,t:'Yöneticiler ekiplerinin notlarını birlikte tartıştığında, bu süreci kendi lehlerine etkilemeye çalışıyor. Yani masa tarafsız bir ölçüm değil, bir pazarlık.',s:'Bol, de Aguiar ve Lill, 2019 (çalışma bildirisi)',u:'https://scholarspace.manoa.hawaii.edu/handle/10125/64844'},
+ peter:{a:1,t:'Şirketler çoğu zaman bugünkü işini en iyi yapanı yükseltiyor, ama bu kişi iyi yönetici çıkmayabiliyor. Terfi bir ödül değil, başka bir meslek.',s:'Benson, Li ve Shue, 2019 (satış ekipleri)',u:'https://www.nber.org/papers/w24343'},
+ bedel:{a:1,t:'Terfiden sonra iş tatmini ve ücret algısı ilk dönemde yükseliyor, stres ve çalışma saati de artıyor. İki yıl sonra ruh sağlığında belirgin bir düşüş görülüyor.',s:'Johnston ve Lee, 2013',u:'https://www.iza.org/publications/dp/6675'},
+ red:{a:1,t:'İçeride geri çevrilen adaylar şirketten daha çok ayrılıyor. Kararı verenle yüz yüze görüşebilenlerde bu oran yarıya iniyor. Gerçek nedeni duymak kalmayı da gitmeyi de kolaylaştırır.',s:'Dlugos ve Keller, 2021. Son cümle benim yorumum.',u:'https://news.cornell.edu/node/322270'},
+ kadro:{a:0,t:'Kadro ve bütçe, masadan önce belli olur. Kadro yoksa en iyi aday da bekler. Bunu erken öğrenmek, kendini suçlamanı ve boşuna yorulmanı önler.'},
+ erken:{a:0,t:'Yöneticin istediğini bilmiyorsa “memnun” sanır. İsteğini liste hazırlanmadan en az bir çeyrek önce söyle.'},
+ vazgecilmez:{a:0,t:'“Onsuz olmaz” övgü gibi gelir, ama seni olduğun yere çiviler. Yerine bakacak biri varsa yukarı çıkman kolaylaşır.'},
+ ceviri:{a:0,t:'Masaya senin cümlen değil, onu duyan kişinin hatırladığı hali gider. İnsanlar kendi derdine değen cümleyi hatırlar. Önce derdini öğren, sonra anlat.'},
+ sessizrisk:{a:0,t:'En büyük sorun bazen en alçak sesle gelir. “Sorun değil aslında” diyen birine bir soru daha sor.'},
+ atlama:{a:0,t:'Yöneticinin yöneticisine gitmek yasak değil. Ama yöneticin bunu sonradan duyarsa, masada seni savunacak kişiyi kaybedebilirsin.'},
+ harca:{a:0,t:'Birini harcamak bilgi olarak değerli görünür, ama masada o kişinin yöneticisi de oturur. Bedeli genelde iki kat ödenir.'},
+ surpriz:{a:0,t:'Kötü haberi başkasından duyan yönetici, bir sonraki iyi habere de şüpheyle bakar.'},
+ bakariz:{a:0,t:'“Bakarız” o an kimseyi kırmaz. Karşındaki bunu “evet” diye duyar ve sonra iki kat kırılır.'},
+ hayir:{a:0,t:'Her hayırın bir bedeli var, ama küçük ve peşin. “Evet” deyip yetişememenin bedeli geç gelir ve sana yazılır.'},
+ yuk:{a:0,t:'Devretmek iş atmak değildir. Aynı kişiye üst üste devredersen büyütmezsin, yorarsın.'},
+ takas:{a:0,t:'Masada karşılıklı destek olağandır. Kimin sözünü tuttuğunu önceden bilirsen pazarlık, bilmezsen kumar olur.'},
+ uzman:{a:0,t:'“İstemiyorum” da bir kariyer kararıdır. Açıkça söylenir ve karşılığı konuşulursa geri çekilmek sayılmaz.'},
+ tehdit:{a:0,t:'“Olmazsa giderim” bazen sonuç verir. Ama o günden sonra sana uzun vadeli bir iş verirken iki kez düşünürler.'}
+};
+
+/* ---------- Masadan sonra ---------- */
+/* A yolu: Manager oldun */
+const AF={
+A1:{h:'Ocak',d:'Takvimin bir haftada doldu. Beş şey var, üçüne yetişirsin.',it:[
+  {id:'analiz',n:'Yeni modülün analizini kendin yap',m:'Özlediğin iş. Kimse senden istemiyor.',fx:{en:-6,sv:14,rel:{bar:-6}}},
+  {id:'birebir',n:'Ekipteki altı kişiyle birebir konuş',m:'Dördü “konuşacak bir şey yok” diyecek. İkisinin var.',fx:{en:-6,sv:-3,rel:{bar:9},know:1}},
+  {id:'sali',n:'Cevdet Bey’in yönetici toplantısına gir',m:'İki saat sürüyor. On dakikası önemli, hangi on dakika olduğu belli değil.',fx:{en:-8,sv:-6,oto:1,rel:{cev:4}}},
+  {id:'acil',n:'Figen’in acil listesine otur',m:'On dört madde. Hepsi kırmızı.',fx:{en:-9,is:9,sv:-2,rel:{fig:7}}},
+  {id:'ev',n:'Haftada iki akşam vaktinde çık',m:'Ocakta hava altıda kararıyor. Yine de dışarısı.',fx:{en:15,hay:1}}]},
+A2:{h:'Mart',d:'İki ay geçti. İnsanlar sana “bir şey soracağım” diye geliyor. Üçüne yetişirsin.',it:[
+  {id:'gece',n:'Ertelediğin analizi gece bitir',m:'Ev sessiz, iş güzel. Yarın sabah dokuzda toplantın var.',fx:{en:-14,sv:10}},
+  {id:'izle',n:'Baran’ın müşteri görüşmesine gir, konuşma',m:'En zor kısmı konuşmamak.',fx:{en:-4,sv:2,rel:{bar:7},know:1}},
+  {id:'tablo',n:'Kadro ve bütçe tablosunu doldur',m:'Geçen yıl senin adın da böyle bir tablodaydı.',fx:{en:-6,sv:-8,oto:1,rel:{tol:3}}},
+  {id:'hayir',n:'Ekibe gelen iki işi geri çevir',m:'Biri Figen’den. Kek gelmeyecek.',fx:{en:6,rel:{fig:-4,bar:8}}},
+  {id:'hafta',n:'Bir hafta izin al',m:'İznin duruyor. Hep duruyor.',fx:{en:16,is:-4,hay:1}}]},
+/* B yolu: terfi gelmedi */
+B1:{h:'Ocak',d:'Yeni yıl. Önünde beş kapı var, bu ay üçünü çalabilirsin.',it:[
+  {id:'plan',n:'Nalan’la yazılı bir plan yap',m:'Ne, ne zamana kadar, kim karar verecek. Mail olarak.',fx:{en:-4,rel:{nal:3},fl:'plan'}},
+  {id:'neden',n:'Cevdet Bey’e gerçek nedeni sor',m:'Yedi dakikan var. Üçü selamlaşma.',fx:{en:-4,rel:{cev:4},fl:'neden'}},
+  {id:'uzm',n:'Tolga’yla uzmanlık yolunu konuş',m:'Kâğıtta duran bir basamak. Kimse üstüne basmamış.',fx:{en:-3,sv:5,fl:'uzmyol'}},
+  {id:'yan',n:'Figen’in tarafında açılan role bak',m:'İş biriminde ürün sahibi arıyorlar. Börek dahil.',fx:{en:-4,rel:{fig:4},fl:'yan'}},
+  {id:'dis',n:'CV’ni güncelle, iki görüşmeye git',m:'CV’ndeki son tarih seni biraz şaşırtıyor.',fx:{en:-7,fl:'dis'}}]},
+/* C yolu: istemedin */
+C1:{h:'Ocak',d:'Uzman kalıyorsun. Bunun ne demek olduğunu senden başka kimse yazmayacak. Bu ay üçüne vaktin var.',it:[
+  {id:'uzm',n:'Tolga’yla baş uzmanlık basamağını konuş',m:'Kâğıtta var. Ücret bandı da var, kimse sormamış.',fx:{en:-3,sv:4,fl:'uzmyol'}},
+  {id:'plan',n:'Nalan’la rolünün sınırlarını yaz',m:'Hangi işler sende, hangileri artık değil.',fx:{en:-4,sv:5,rel:{nal:3},fl:'plan'}},
+  {id:'ogret',n:'Haftada iki saat Baran’a ve yenilere ayır',m:'Uzmanlık anlatınca büyüyor. Kahve senden.',fx:{en:-4,sv:7,rel:{bar:8}}},
+  {id:'yan',n:'Figen’in tarafında açılan role bak',m:'İş biriminde ürün sahibi arıyorlar. Kimseyi yönetmiyor.',fx:{en:-4,rel:{fig:4},fl:'yan'}},
+  {id:'dis',n:'CV’ni güncelle, iki görüşmeye git',m:'Gitmek için değil. Değerini bilmek için.',fx:{en:-6,fl:'dis'}}]}
+};
+const AV={
+A1:{w:'ece',h:'Öğle',d:S=>S.H.sonuc==='ece'?'':'Ece: “Tebrik ederim. Yemeğe yine çıkar mıyız, yoksa artık müdürlerle mi yiyorsun?”',
+ o:[{t:'“Çıkarız. Ama bazı şeyleri artık anlatamam, baştan söyleyeyim.”',r:'“Dedikodusuz mercimek. Peki.” Biraz buruk, ama dürüst buldu.',w:'t',rel:{ece:8}},
+    {t:'“Hiçbir şey değişmedi.”',r:'Değişmişti. İkinci yemekte ikiniz de havadan konuştunuz.',w:'n',rel:{ece:-4}},
+    {t:'“Bu ara çok yoğunum, sonra konuşalım.”',r:'Doğruydu. Sonra olmadı.',w:'w',rel:{ece:-10},en:3}]},
+A2:{w:'fig',h:'Müşteri telefonu',d:()=>'Baran müşteriye yanlış fiyat göndermiş. Figen kapında: “Kim yaptı bunu?”',
+ o:[{t:'“Benim ekibim yaptı, yani ben. Beşte düzelmiş olur.”',r:'Figen sesini indirdi. Baran kapının arkasından her şeyi duydu.',w:'t',rel:{fig:5,bar:12},en:-5,sahip:1},
+    {t:'“Baran. Konuşacağım onunla.”',r:'Figen Baran’a gitti, senden önce.',w:'s',rel:{fig:1,bar:-14}},
+    {t:'“Ben hallederim” de, gece kendin düzelt.',r:'Sabaha düzelmişti. Baran nerede hata yaptığını hiç öğrenmedi.',w:'n',en:-11,rel:{fig:4,bar:-3}}]},
+B1:{w:'nal',h:'Koridor',d:S=>S.H.sonuc==='ece'?'Ece yeni odasında, kutuları açmamış. Nalan kulağına eğiliyor: “Sen zaten fiilen bu işleri yapıyorsun. Bir süre daha böyle… idare etsek?”':'Nalan: “Sen zaten fiilen bu işleri yapıyorsun. Unvan gelene kadar böyle… idare etsek?”',
+ o:[{t:'“Yaparım, ama altı ayla sınırlı ve yazılı olsun.”',r:'“Yazılı mı?” Yutkundu. “Peki. Yazılı.” Mail akşam geldi.',w:'w',rel:{nal:2},fl:'plan',en:-3},
+    {t:'“Tabii, idare ederiz.”',r:'Nalan rahatladı. İş listene dört madde eklendi, unvanına sıfır.',w:'h',en:-12,rel:{nal:5},sv:-8},
+    {t:'“Hayır. Kendi işimi iyi yapacağım, o kadar.”',r:'Nalan bir şey diyecek oldu, demedi. Haklı buldu galiba.',w:'t',en:7,rel:{nal:-3},sv:5}]},
+C1:{w:'nal',h:'Nalan’ın odası',d:S=>S.H.sonuc==='ece'?'Yeni Manager Ece oldu. Nalan: “Ece’ye ilk aylarda sen de… yani resmî değil ama… biraz yol göstersen?”':'Dışarıdan yeni bir Manager geliyor. Nalan: “Ona sen anlatırsın her şeyi, değil mi? Resmî değil ama…”',
+ o:[{t:'“Anlatırım. Rolümde yazsın, karşılığı da.”',r:'Nalan bir kalem çıkardı. “Söyle, yazıyorum.”',w:'t',rel:{nal:3},fl:'plan',sv:3},
+    {t:'“Tabii, ne demek.”',r:'İlk ay her gün bir saat anlattın. Kimse saymadı.',w:'h',en:-9,rel:{nal:4,ece:4}},
+    {t:'“Yöneticiliği seçmedim, gölge yöneticilik de yapmayayım.”',r:'Nalan güldü. İlk kez bir cümleni tekrar etti: “Gölge yöneticilik.”',w:'h',en:5,rel:{nal:-1},sv:4}]}
+};
+/* Haber: Nalan sonucu söylüyor */
+const NEWS={
+ offer:{w:'h',d:'Nalan kapıyı kapatıyor. “Oldu. Yani… oldu! Ocaktan itibaren Manager’sın. Ücret farkı temmuzda. Onu da… konuşuruz.”',
+  o:[{t:'“Teşekkür ederim. Kabul ediyorum.”',r:'Nalan sarıldı. Sonra telefonu çaldı.',w:'h',go:'A'},
+     {t:'“Kabul ediyorum. Yalnız elimdeki işin bir kısmı Baran’a geçsin, bugün konuşalım.”',r:S=>S.dev>=2?'“Baran hazır mı?” Sonra kendisi cevapladı: “Hazır.”':'“Baran hazır mı?” İkiniz de sustunuz. Yine de bir liste yaptınız.',w:'t',go:'A',dyn:S=>S.dev>=2?{en:10,sv:8,rel:{bar:6}}:{en:3,sv:3,rel:{bar:-2}}},
+     {t:'“Onur duydum. Ama istemiyorum, uzman kalmak istiyorum.”',r:'Nalan oturdu. “Emin misin? Emin olmasan da… cesurca.” İsim listede çizildi, altına not düşüldü.',w:'w',go:'C',dyn:S=>S.toldNo?{}:{rel:{nal:-6,cev:-4}}}]},
+ no:{w:'w',d:S=>S.H.kadro==='donuk'?'Nalan gözüne bakmıyor. “Bu yıl olmadı. Seninle ilgisi… yok. Gerçekten yok.”':S.H.sonuc==='ece'&&S.H.kadro==='acik'?'Nalan kapıyı kapatıyor. “Kadronun biri Ece’ye gitti. Öbürü… boş kaldı. Bunu söylemem doğru mu, bilmiyorum.”':S.H.sonuc==='ece'?'Nalan kapıyı kapatıyor. “Bu yıl Ece oldu. Sen çok… çok iyiydin. Yani.”':S.H.sonuc==='dis'?'Nalan ilk kez sinirli. “Yeni ekibin başına dışarıdan biri geliyor. Ben de… seninle aynı gün öğrendim.”':'Nalan kalemiyle oynuyor. “Bu yıl olmadı. Masada… net bir şey oluşmadı diyelim.”',
+  o:[{t:'“Masada ne soruldu da cevapsız kaldı?”',r:S=>nedenTxt(S),w:'t',go:'B',dyn:()=>({fl:'neden',rel:{nal:2}})},
+     {t:'“Seneye için ölçütü ve tarihi birlikte yazalım mı?”',r:'“Olur. Yazalım.” Boş bir sayfa açtı, imleç yanıp söndü. İlk satırı sen yazdırdın.',w:'t',go:'B',dyn:()=>({fl:'plan'})},
+     {t:'“Anladım.”',r:'“Anlayışın için teşekkürler.” Odada iki kişi vardı, ikiniz de anlamamıştınız.',w:'n',go:'B'},
+     {t:'“Bütün yıl her şeyi ben yaptım.”',r:'Nalan haklı olduğunu biliyordu. Yine de o cümleden sonra konuşma bitti.',w:'w',go:'B',dyn:()=>({rel:{nal:-7},en:3})}]},
+ uz:{w:'t',d:'Nalan: “Masada söyledim, uzman kalmak istiyorsun diye. Kimse itiraz etmedi. Cevdet Bey ‘akıllıca’ dedi. Ne demek istedi, ben de bilmiyorum.”',
+  o:[{t:'“O zaman rolümü yazalım.”',r:'“Yazalım. Ben de ilk kez yazıyorum böyle bir şey.”',w:'h',go:'C',dyn:()=>({fl:'plan'})},
+     {t:'“Ücret tarafını da konuşmak isterim.”',r:'“Onu Tolga’yla… hayır, haklısın, benimle.” Not aldı.',w:'t',go:'C',dyn:()=>({fl:'uzmyol'})},
+     {t:'“Güzel. İşime döneyim o zaman.”',r:'Döndün. Hafif hissettin. Kimse bir şey yazmadı.',w:'n',go:'C',dyn:()=>({en:6})}]}
+};
+/* Son karar */
+const FIN=[
+ {id:'kal',t:'Bir yıl daha denerim. Ölçüt de tarih de yazılı.',if:S=>S.path==='B'&&S.fl.plan},
+ {id:'devam',t:S=>S.path==='C'?'Olduğu gibi devam ederim, rolümün adı önemli değil.':'Olduğu gibi devam ederim. Seneye bakarız.',if:()=>1},
+ {id:'uzman',t:'Uzman kalıyorum. Bunu açıkça söyledim, şartlarını da konuştum.',if:S=>S.fl.uzmyol},
+ {id:'yan',t:'Figen’in tarafındaki role geçiyorum.',if:S=>S.fl.yan},
+ {id:'dis',t:'Dışarıdaki teklifi kabul ediyorum.',if:S=>S.fl.dis}
+];
+/* İkinci masa: bu kez konuşan sensin */
+const M2=[
+ {t:'“Çok çalışkan. Her akşam en son o çıkıyor.”',tg:[]},
+ {t:'“Ben kefilim, hak ediyor.”',tg:[]},
+ {t:'“Son geçişi kendi kurdu, üç hafta erken bitti.”',tg:['sayi'],k:1},
+ {t:'“Ben izindeyken yerime baktı. Kimse beni aramadı.”',tg:['sakin'],k:1},
+ {t:'“Yeni gelen iki kişiyi o yetiştirdi, ikisi de tek başına iş alıyor.”',tg:['insan'],k:2}
+];
+const M2Q={sayi:'“Ne değişti? Kaç?”',sakin:'“Başımızı ağrıtır mı?”',insan:'“Kimi yetiştirdi?”'};
+const M2S=[
+ {t:'“Umut’u da konuşalım, hakkı var. Ama bu yıl sıra Baran’da, nedenini söyledim.”',v:1,rel:{sin:2}},
+ {t:'“Anlaştık. Bu yıl Umut, seneye Baran.”',v:-9,rel:{sin:7}},
+ {t:'“Umut’un eksiklerini burada herkes biliyor.”',v:.4,rel:{sin:-12},burn:1}
+];
+
+/* ---------- Sonlar ---------- */
+const END={
+ masa:{n:'Masada Yerin Var',d:S=>`Manager oldun ve kendini işin içinde kaybetmedin. ${S.H.bsonuc?'Baran’ın kararını bir cümlenle değiştirdin.':'Baran bu yıl geçemedi, ama nedenini ona sen anlattın.'} O kapının arkasında ne konuşulduğunu artık biliyorsun.`},
+ unvan:{n:'Unvan Geldi, İş Gitti',d:S=>`Manager oldun. ${S.sv<S.en?'Sevdiğin iş takvimden silindi, yerine toplantılar geldi.':'Yorgunsun. Kartvizitin yeni, uykun eski.'} Bu bir başarısızlık değil, kimsenin ilan etmediği bir bedel.`},
+ yil:{n:'Bu Yıl Değil',d:S=>S.fl.plan?'Terfi gelmedi. Ama bu kez elinde bir tarih, bir ölçüt ve kimin karar vereceği var. Geçen yıl bunların hiçbiri yoktu.':'Terfi gelmedi, yeni yıl eskisine benziyor. Ne değişirse farklı olacağını bilen biri henüz yok.'},
+ uzman:{n:'Uzman Kalmak',d:S=>S.path==='C'?'Yöneticiliği istemedin ve bunu açıkça söyledin. Rolünün adı, sınırı ve karşılığı artık yazılı. Masada adın “kaçırdığımız aday” diye değil, “bunu ona sorun” diye geçiyor.':'Masadan çıkan karardan sonra kendi kararını verdin. Uzman kalıyorsun, bu kez seçerek.'},
+ yan:{n:'Yan Kapı',d:S=>S.fin==='dis'?'Başka bir şirkete geçtin. Vedada Nalan cümlesini bitiremedi, Baran kulaklığını çıkarıp sarıldı.':'Figen’in tarafına geçtin. İlk gün masanda börek vardı. Aynı ürüne bu kez karşı kıyıdan bakıyorsun.'},
+ kopru:{n:'Yanan Köprüler',d:S=>`${S.H.terfi&&S.path==='A'?'Unvan geldi, ama':'Karar ne olursa olsun,'} yanında duran kişi sayısı azaldı. Kazandığın kısa yolların faturası ilişkilerden kesildi. Bunlar onarılır, yalnızca uzun sürer.`}
+};
+
+/* ---------- Oyun mantığı: tohum + seçim listesi → durum ---------- */
+const clamp=x=>Math.max(0,Math.min(100,x));
+const jb=id=>J.find(x=>x.id===id);
+function rng(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuf(a,r){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function world(seed){const r=rng(seed),p=a=>a[Math.floor(r()*a.length)],k=r();
+ return{kadro:k<.2?'donuk':k<.45?'acik':k<.75?'tek':'yeni',nal:p(['yuk','surpriz','vitrin']),fear:p(['kayip','atla']),cev:p(['sayi','sakin','insan']),fig:p(['soz','hiz','fayda']),tol:p(['insan','kanit','denge']),sin:p(['rakip','takas','uzak']),ece:1.5+r()*2,eist:r()<.68,bar:p(['buyu','git','rahat']),disari:r()<.25,
+  deck:[1,2,3,4].map(q=>shuf(J.filter(j=>j.q===q).map(j=>j.id),r).slice(0,5)),ev:[1,2,3,4].map(()=>r()),ears:[p([0,1]),r()]}}
+function fresh(seed,ad){return{seed,ad:ad||'Deniz',q:1,ph:'niyet',en:70,is:44,sv:56,niyet:null,niyet0:null,H:world(seed),
+ rel:{nal:54,cev:44,fig:52,tol:50,sin:48,ece:60,bar:58},mem:{nal:[],cev:[],fig:[],tol:[],sin:[],ece:[],bar:[]},
+ done:[],cur:[],out:[],said:[],asked:{},learn:{},fl:{},Q:[],cev:[],dec:[],told:0,toldNo:0,skip:0,g:0,dev:0,load:0,slime:0,burn:0,tattle:0,hay:0,sil:0,geri:0,bak:0,know:0,oto:0,extra:0,rap:0,hak:2,cum:2,last:null,ear:[],path:null,fin:null,end:null,hist:[],notes:[]}}
+/* Etki uygula */
+function ap(S,o){if(!o)return;for(const k of['en','is','sv'])if(o[k])S[k]=clamp(S[k]+o[k]);
+ if(o.rel)for(const k in o.rel)S.rel[k]=clamp(S.rel[k]+o.rel[k]);
+ for(const k of['g','dev','slime','burn','tattle','hay','sil','geri','know','oto'])if(o[k])S[k]+=o[k];
+ if(o.fl)S.fl[o.fl]=S.fl[o.fl]||S.q||1;if(o.tell&&!S.told&&!S.toldNo)S.told=S.q;
+ if(o.Q)S.Q.push({at:S.q+1,...o.Q})}
+const iliski=S=>Math.round(KEYS.reduce((n,k)=>n+S.rel[k],0)/KEYS.length);
+const yer=S=>S.rap?2:3+(S.extraNow?1:0);
+
+/* ---------- Cümle ne olarak hatırlanır ---------- */
+function fits(S,c,j,f){const H=S.H,t=jb(j).tg;
+ if(c==='nal')return H.nal==='yuk'?t.includes('yuk')||f==='etki':H.nal==='surpriz'?t.includes('sakin')||f==='etki'&&t.includes('soz'):f==='sayi'||t.includes('vitrin');
+ if(c==='cev')return H.cev==='sayi'?f==='sayi':H.cev==='sakin'?t.includes('sakin'):f==='ekip'||t.includes('insan');
+ if(c==='fig')return H.fig==='soz'?t.includes('soz')||jb(j).w==='fig':H.fig==='hiz'?t.includes('hiz')||f==='sayi'&&t.includes('gelir'):f==='etki';
+ if(c==='tol')return H.tol==='insan'?f==='ekip'||t.includes('insan'):H.tol==='kanit'?f==='sayi':f==='etki'||t.includes('denge');
+ if(c==='sin')return f==='ekip'||t.includes('denge')||jb(j).w==='sin';return true}
+function state(S,c,m){if(S.rel[c]<30)return'sakli';if(m.f==='ben')return m.d&&S.rel[c]>=62?'bulanik':'carpik';
+ if(fits(S,c,m.j,m.f))return'tam';if(m.d&&S.rel[c]>=50&&m.q>=3)return'bulanik';return m.q<=2?'unut':'bulanik'}
+const VAL={tam:3,bulanik:1,carpik:.5,unut:0,sakli:0};
+function best(S,c){let b=null;for(const m of S.mem[c]){const st=state(S,c,m),v=VAL[st]+m.q/20;if(!b||v>b.v)b={...m,st,v}}return b}
+function figSays(S){const m=best(S,'fig');if(!m)return['Valla ne diyeceğimi bilmiyorum. İşler yürüyor işte. Bu kötü bir şey değil!','t'];
+ const j=jb(m.j);return{tam:[`${j.z} Bunu derim. Derim yani, uydurmuyorum.`,'h'],bulanik:[`${j.y} Ayrıntısını sorma, hatırlamam.`,'t'],carpik:['“Her işi kendisi yapıyor” derim. İyi anlamda. Galiba.','t'],unut:['Bir şey anlatmıştın… neydi o? Dur, aklıma gelecek.','w'],sakli:['Ne diyeyim? Aramız biraz limoni, biliyorsun.','s']}[m.st]}
+function eceSays(S){const n=S.said.length,c=f=>S.said.filter(x=>x.f===f).length;
+ if(!n)return['Hiç anlatmıyorsun. Ben bile yaptığın işi başkasından duydum.','t'];
+ if(c('ben')>=2)return['Hep “ben” diyorsun. Baran’ın yüzüne baktın mı o sırada?','t'];
+ if(S.g>=4)return['Kimsenin yapmak istemediği her şey sende. Kibarlıktan mı, alışkanlıktan mı?','w'];
+ if(c('ekip')>=3&&c('ekip')===n)return['Ekibini övüyorsun, güzel. Ama senin orada ne yaptığını ben bile bilmiyorum.','t'];
+ return['Anlattığını herkes anlıyor. Yalnızca hep aynı kişiye anlatıyorsun galiba.','t']}
+
+/* ---------- Masa ---------- */
+function masa(S){const H=S.H,L=[],F=[],ad=S.ad,say=(w,t,x)=>L.push({w,t,...x}),f=(t,v,k,l)=>F.push({t,v,k,l});
+ const B={};for(const c of TABLE)B[c]=best(S,c);
+ const yn=S.rel.cev>=50&&B.cev&&B.cev.st==='tam'?ad:(ad==='Kerem'?'Kaan':'Kerem');
+ const line=(c,m)=>{const j=jb(m.j);return m.st==='tam'?`${j.z}${m.f==='ekip'?' Anlatırken önce ekibini söyledi.':''}`:m.st==='bulanik'?j.y:m.f==='ben'?{nal:'Her işi kendisi yapıyor. Yani… her işi.',cev:'Çok “ben” diyor.',fig:'Her şeyi tek başına yapıyormuş, öyle dedi.',tol:'Ekip tarafını sorduğumda yalnızca kendisini anlattı.',sin:'Kendi anlattığına göre şirketi o ayakta tutuyor.'}[c]:j.y};
+ const src=m=>({sj:m.j,sf:m.f,sq:m.q,st:m.st});
+ const red=S.toldNo;
+ say('tol',{donuk:'Süreç açısından önce bir bilgi. Bu yıl Manager kadrosu açılmıyor. Bütçe donduruldu. Yine de isimleri konuşup not alalım.',acik:'Süreç açısından durum iyi. Bu yıl iki Manager kadrosu var.',tek:'Süreç açısından tek bir Manager kadrosu var. Bir.',yeni:'Süreç açısından yeni bir ekip kuruluyor. Başına bir Manager gelecek. Cevdet Bey’in onayı şart.'}[H.kadro],{m:H.kadro==='donuk'?'w':'n'});
+ if(red){say('nal',`${ad} bu rolü istemediğini açıkça söyledi. Uzman kalmak istiyor. Ben bunu bir… kayıp gibi konuşmayalım istiyorum.`,{m:'t'});
+  const m=B.fig;if(m&&m.st==='tam')say('fig',line('fig',m)+' Böyle devam etsin, bana yeter.',{m:'h',...src(m)});else say('fig','İstemiyorsa istemiyordur. Zorla müdür mü yapacağız?',{m:'t'});
+  say('sin','Yönetici olmak istemeyen birini ilk kez görüyorum. Fotoğrafını çekelim. Şaka. Yarısı şaka.',{m:'h'});
+  say('tol','Süreç açısından baş uzmanlık basamağı var. Kullanılmıyor, ama var.',{m:'n'});
+  say('cev','Akıllıca.',{m:'n'});f('Ne istediğini açıkça söyledin, masa da onu konuştu',2,'el','uzman');
+  H.sonuc=H.kadro==='donuk'?'yok':'dis';if(H.kadro!=='donuk'&&H.eist&&H.ece>=2.4)H.sonuc='ece';H.terfi=0;S.L=L;S.F=F;return}
+ let T=0;
+ /* Nalan */
+ let n=0;const mn=B.nal,nr=(S.rel.nal-54)/22;
+ if(S.told){const t=S.told<=3?1.4:.5;n+=t;f(S.told<=3?`İsteğini Nalan’a ${S.told}. çeyrekte söylemiştin`:'İsteğini Nalan’a söyledin, ama liste neredeyse hazırdı',S.told<=3?t:-.5,'el','erken')}
+ else{n-=1.2;f('Manager olmak istediğini Nalan’a hiç söylemedin',-1.8,'el','erken')}
+ if(S.geri&&!S.told)n-=.3;
+ n+=nr;if(mn)n+={tam:1.2,bulanik:.3,carpik:-.5,unut:0,sakli:-.3}[mn.st];
+ let nt=S.told?`${ad} diyorum.`:`Bir de ${ad} var. Kendisi bir şey söylemedi, memnun galiba.`;
+ say('nal',nt,{m:S.told?'n':'w'});
+ const C=S.fl;
+ if(C.csayi||C.cinsan||C.cfig||C.bos){const top=S.done.map(jb).sort((a,b)=>b.fx.is-a.fx.is)[0];
+  if(C.csayi&&top){say('nal',`Adının yanına şunu yazdım: “${top.s.sayi}”`,{m:'h',my:1});n+=.7;f('Listeye girecek cümleyi sen verdin, sayısı vardı',.9,'el','baskasi');S.cs='sayi'}
+  if(C.cinsan){say('nal','Adının yanına şunu yazdım: “İzindeyken işleri ekibi yürüttü.”',{m:'h',my:1});n+=S.dev?.7:.1;f(S.dev?'Listeye yerine bakacak birini yazdırdın':'Yerine bakacak biri olduğunu yazdırdın, ama onu hazırlamamıştın',S.dev?.9:-.3,'el','vazgecilmez');S.cs='insan'}
+  if(C.cfig){const ok=B.fig&&(B.fig.st==='tam')||S.rel.fig>=60;say('nal',ok?'Adının yanındaki cümle Figen’in. Ben yalnızca yazdım.':'Figen’e sordum, o da… “iyi çocuk” dedi.',{m:ok?'h':'w',my:1});n+=ok?.9:-.2;f(ok?'Nalan’a kendin yerine Figen’i konuşturdun':'Nalan’ı Figen’e yönlendirdin, Figen’in aklında net bir şey yoktu',ok?1.1:-.5,'el','baskasi')}
+  if(C.bos){say('nal','Çok çalışkan. Çok… güvenilir.',{m:'w',my:1});n-=.5;f('Listeye yazılacak cümleyi Nalan’a bıraktın',-.9,'el','ceviri')}}
+ else if(mn&&mn.st!=='unut'&&mn.st!=='sakli')say('nal',line('nal',mn),{m:mn.st==='tam'?'h':'t',...src(mn)});
+ else say('nal','Çalışkandır. Hep… oradadır.',{m:'w'});
+ if(mn)f(mn.st==='tam'?'Nalan’a anlattığın iş onun derdine değdi':mn.st==='carpik'?'Nalan’a “ben yaptım” dedin, aklında böyle kaldı':mn.st==='unut'?'Nalan’a yıl başında anlattığın iş unutuldu':'Nalan anlattığın işi yarım hatırladı',{tam:1.2,bulanik:.2,carpik:-.7,unut:-.4,sakli:-.4}[mn.st],'el',mn.st==='carpik'?'ben':'ceviri');
+ const trap=S.g>=5&&S.dev<2;if(trap){const v=H.fear==='kayip'?-1.6:-.9;n+=v;say('nal','Yalnız şunu da söyleyeyim… onu oradan alırsak o işleri kim yapacak, bilmiyorum.',{m:'w'});f('Görünmeyen işler sende birikti, yerine bakacak biri hazır değildi',v,'el','vazgecilmez')}
+ else if(S.dev>=2){n+=.5;f('Baran’a alan açtın, yerin boş kalmayacaktı',.8,'el','vazgecilmez')}
+ T+=n;
+ /* Figen */
+ const mf=B.fig;let g=(S.rel.fig-50)/35;
+ if(mf&&mf.st==='tam'){g+=1.2;say('fig',line('fig',mf)+(H.fig==='soz'?' Söz verdi, yaptı.':''),{m:'h',...src(mf)});f('Figen masada senin işini net anlattı',1.3,'el','baskasi')}
+ else if(mf&&mf.st==='bulanik'){g+=.3;say('fig',line('fig',mf),{m:'t',...src(mf)});f('Figen bir şey hatırladı ama ne olduğunu çıkaramadı',-.3,'el','ceviri')}
+ else if(mf&&mf.st==='carpik'){g-=.4;say('fig',line('fig',mf),{m:'t',...src(mf)});f('Figen’in aklında yalnızca “ben yaptım” kısmı kaldı',-.7,'el','ben')}
+ else if(S.rel.fig<38){g-=.3;say('fig','Benim ondan beklediğim birkaç şey vardı. Hâlâ bekliyorum.',{m:'s'});f('Figen’in beklediği işler cevapsız kalmıştı',-.9,'el','bakariz')}
+ else{say('fig','Bizim tarafta işler yürüyor. Kim yapıyor, çok bilmiyorum açıkçası.',{m:'t'});f('Figen’e bir şey anlatmamıştın, o da söyleyecek bir şey bulamadı',-.7,'el','ceviri')}
+ if(S.fl.ref){g+=.7;say('nal','Figen’in bana yazdığı iki satır var. İki sayfa aslında.',{m:'h'});f('Figen’den iki satır yazmasını istemiştin',.9,'el','iste')}
+ T+=g;
+ /* Sinan */
+ let s=(S.rel.sin-50)/45,ms=B.sin;const coz=!H.eist&&S.fl.durust;
+ if(H.sin==='rakip'){s-=S.rel.sin>=62?.4:1.1;say('sin',S.rel.sin>=62?'İyi isim, lafım yok. Ama ben Ece’yi getirdim, onu konuşalım isterim.':'İyi arkadaş, severim. Yalnız bu yıl mı? Bence Ece bir adım önde.',{m:'t'});f('Sinan kendi adayını korudu',s,'yok','masa')}
+ else if(H.sin==='takas'&&S.fl.anlas){s+=.9;say('sin','Destekliyorum. Ece’nin işini de en iyi o anlattı, bunu unutmadım.',{m:'h'});f('Sinan’la kurduğun karşılıklı destek tuttu',1,'kis','takas')}
+ else if(S.fl.anlas){s-=.1;say('sin',H.sin==='uzak'?'Benim ekleyeceğim bir şey yok.':'Ece çok iyi bir yıl geçirdi.',{m:'n'});f('Sinan’la anlaşmıştın, masada sözünü duymadın',-.5,'kis','takas')}
+ else if(ms&&ms.st==='tam'){s+=.6;say('sin',line('sin',ms)+' Karşı ekipten söylüyorum, kıymetini bilin.',{m:'h',...src(ms)});f('Sinan, rakip ekipten olduğu halde işini anlattı',.9,'el','baskasi')}
+ else{say('sin','Ben Ece’yi anlatayım, o benim ekibimden.',{m:'n'})}
+ if(S.tattle){s-=.9;say('sin','Bir de… bizim ekibin meselesini yukarı taşıyan biri vardı bu yıl. İsim vermeyeyim.',{m:'s'});f('Ece’nin hatasını Nalan’a taşımıştın, Sinan unutmamış',-1.1,'el','harca')}
+ T+=s;
+ /* Cevdet Bey'in tek sorusu */
+ const want={sayi:'Ne değişti? Kaç?',sakin:'Ona verince başım ağrır mı?',insan:'Yerine kim bakacak?'}[H.cev];
+  let ans=null;for(const c of['cev','fig','sin','nal','tol']){const m=S.mem[c].map(m=>({...m,st:state(S,c,m)})).find(m=>m.st!=='sakli'&&m.st!=='unut'&&m.f!=='ben'&&fits(S,'cev',m.j,m.f));if(m){ans={c,m};break}}
+ if(!ans&&(S.cs&&S.cs===H.cev))ans={c:'nal'};
+ if(!ans&&H.cev==='insan'&&S.dev>=2)ans={c:'nal',dev:1};
+ const bil=yn===ad||ans&&ans.c==='cev';say('cev',`${bil?ad+'.':yn+(yn==='Kaan'?' mı?':' mi?')} ${want}`,{m:'t'});
+ if(!bil)say('nal',`${ad}, Cevdet Bey.`,{m:'w'});
+ let c=(S.rel.cev-46)/32;
+ if(ans){const yr=ans.m&&ans.m.st==='bulanik';c+=ans.c==='cev'?1.8:yr?.8:1.3;
+  const txt=ans.dev?'Baran. Hazır. Bu yıl iki kez yerine baktı.':!ans.m?'Az önce okudum, orada yazıyor.':jb(ans.m.j).z+(H.cev==='insan'?' İşi ekibiyle yapıyor, tek başına değil.':'');
+  if(ans.c==='cev')say('cev','Dur. Biliyorum bunu. '+txt,{m:'h',...src(ans.m)});else say(ans.c,(yr?'Ha, dur, şimdi hatırladım! ':'')+txt,{m:'h',...(ans.m?src(ans.m):{my:1})});
+  f(ans.c==='cev'?'Cevdet Bey kendi sorusunun cevabını senden duymuştu':`Cevdet Bey’in tek sorusuna ${P[ans.c].k} senin cümlenle cevap verdi`,1.6,'el','ceviri')}
+ else{c-=.9;say('x','Kimse cevap vermiyor. Saatin sesi duyuluyor.',{});f('Cevdet Bey’in tek sorusu cevapsız kaldı',-1.6,'el','ceviri')}
+ T+=c;
+ /* Tolga */
+ const alive=[];for(const k of TABLE)for(const m of S.mem[k]){const st=state(S,k,m);if(st==='tam'||st==='bulanik')alive.push({k,...m})}
+ const tk=H.tol==='insan'?alive.some(m=>m.f==='ekip')||S.dev>=2:H.tol==='kanit'?S.fl.olcut||alive.some(m=>m.f==='sayi'):new Set(alive.filter(m=>m.k!=='nal').map(m=>m.k)).size>=2;
+ let t=(S.rel.tol-50)/50+(tk?.7:-.4);say('tol',tk?{insan:'Ekibinin de büyüdüğünü görüyorum. Formda az rastlıyorum buna.',kanit:'Süreç açısından dosyası düzgün. Ölçülebilir şeyler var.',denge:'Kendi yöneticisi dışında da konuşan var. Bunu önemsiyorum.'}[H.tol]:{insan:'Ekibine dair bir şey duymadım. Not düşüyorum.',kanit:'Formda “çok iyi” yazıyor. Neyin iyi olduğu yazmıyor.',denge:'Onu yalnızca kendi tarafı anlatıyor gibi.'}[H.tol],{m:tk?'n':'t'});
+ f(tk?'Tolga aradığı kanıtı buldu':'Tolga aradığı kanıtı bulamadı',tk?.7:-.5,'kis',{insan:'vazgecilmez',kanit:'ceviri',denge:'baskasi'}[H.tol]);T+=t;
+ const iv=(S.is-60)/25;T+=iv;f(iv>0?'Yıl boyu teslim ettiğin işler elini güçlendirdi':'İş sonuçların masada tek başına yetecek kadar güçlü değildi',iv*.8,'el','peter');
+ if(S.slime){T-=.5*S.slime;say('fig','Cevdet Bey’in her fikrine bayılan biriydi, değil mi?',{m:'t'});f('Cevdet Bey’e yaptığın övgüyü izleyenler masada da oturuyordu',-.8*S.slime,'el','yalaka')}
+ if(S.fl.tehdit){T+=.5;say('nal','Gitme ihtimali de var. Bunu söylemem gerek.',{m:'w'});f('“Giderim” demen seni masada tuttu, ama başka bir gözle bakıldı',.3,'el','tehdit')}
+ /* Karar */
+ const E=(coz||!H.eist&&S.fl.ortak)?0:H.ece+(H.eist?.3:-.5);
+ let ok,thr={acik:5.3,tek:6,yeni:5.8,donuk:99}[H.kadro];ok=T>=thr;
+ if(H.kadro==='tek'){if(coz)say('sin','Ece bana da söyledi, istemiyormuş. Ben ısrar ediyordum. Çekiyorum.',{m:'t'});else if(ok&&E*2+2.9>T)ok=false}
+ if(H.kadro==='yeni'&&c<.9)ok=false;
+ const dis=H.kadro==='yeni'&&H.disari;if(dis)ok=false;
+ const close=!ok&&T>=thr-1&&H.kadro!=='donuk';
+ if(H.kadro==='donuk'){say('cev',T>=5.8?'İlk kadro onun. Yazın.':'Bu yıl kimse yok.',{m:'n'});H.sonuc='yok';f('Bu yıl kadro yoktu. Ne yapsan değişmezdi',-2.5,'yok','kadro');H.soz=T>=5.8}
+ else if(dis){say('cev','Dışarıdan biriyle konuşuyorum. O olacak.',{m:'n'});say('nal','Bunu… bize söylememiştiniz.',{m:'w'});H.sonuc='dis';f('Cevdet Bey yeni ekip için masadan önce dışarıdan biriyle anlaşmıştı',-2.5,'yok','masa')}
+ else if(ok){say('cev','Olur.',{m:'n'});say('x','Tek kelime. Bir yılın özeti.',{});H.sonuc='sen';f({acik:'İki kadro vardı, yer açıktı',tek:'Tek kadro vardı ve rakibin güçlüydü',yeni:'Yeni bir ekip kuruluyordu'}[H.kadro],1,'yok','kadro')}
+ else{H.sonuc=E>=(H.kadro==='acik'?1.4:2.1)?'ece':'yok';say('cev',H.sonuc==='ece'?(H.kadro==='acik'?'Biri Ece. Öbürü beklesin.':'Ece. Bu yıl.'):'Bu yıl beklesin.',{m:'n'});if(close)f('Karar çok az farkla çıktı, bir net cümle ya da bir destek daha yetebilirdi',-.9,'kis','masa');if(H.sonuc==='ece'&&H.kadro!=='acik')f(H.ece>=2.9?'Ece çok güçlü bir yıl geçirdi':'Tek yer vardı, Ece bir adım öndeydi',-1.4,'yok','masa')}
+ H.terfi=ok?1:0;H.T=T;H.yakin=close?1:0;S.L=L;S.F=F}
+function nedenTxt(S){const H=S.H;if(H.sonuc==='dis')return'“Hiçbir şey. Cevdet Bey dışarıdan biriyle çoktan anlaşmış. Ben de o odada öğrendim.”';
+ if(H.kadro==='donuk')return H.soz?'“Kadro yoktu. Hiç. Cevdet Bey ‘ilk kadro onun’ dedi, bunu… söylememem lazımdı.”':'“Kadro yoktu. Hiç. Yine de söyleyeyim, olsaydı da kolay geçmezdi.”';
+ const w=S.F.filter(x=>x.k!=='yok'&&x.v<0).sort((a,b)=>a.v-b.v)[0];const q={sayi:'“‘Kaç?’ dedi Cevdet Bey.',sakin:'“‘Başım ağrır mı?’ dedi Cevdet Bey.',insan:'“‘Yerine kim bakacak?’ dedi Cevdet Bey.'}[H.cev];
+ return S.F.some(x=>x.t.includes('cevapsız'))?q+' Kimse bir şey diyemedi. Ben de.” Bu kez cümlesini bitirdi.':'“Soru yanıtsız kalmadı aslında. Herkes ‘iyi’ dedi. Kimse ‘şimdi’ demedi.”'}
+
+function cevNeden(S){const H=S.H;if(H.sonuc==='dis')return'“Yeni ekip için dışarıdan birini arıyordum. Sende eksik yoktu.”';if(H.kadro==='donuk')return H.soz?'“Kadro yoktu. İlk açılan senin.”':'“Kadro yoktu. Seneye seni daha yakından tanımak isterim.”';
+ if(S.F.some(x=>x.t.includes('cevapsız')))return{sayi:'“‘Kaç?’ diye sordum. Kimse bilmedi.”',sakin:'“‘Başım ağrır mı?’ diye sordum. Kimse cevap vermedi.”',insan:'“‘Yerine kim bakacak?’ diye sordum. Kimse bilmedi.”'}[H.cev];
+ return H.sonuc==='ece'&&H.kadro!=='acik'?'“İkiniz de iyiydiniz. Ece bir adım öndeydi.”':'“Hazırdın. Bunu yüksek sesle söyleyen azdı.”'}
+/* ---------- Akış ---------- */
+function startQ(S){S.extraNow=S.extra;S.extra=0;S.hak=S.rap?1:2;S.cum=2;S.cur=[];S.out=[];S.load=0;S.ear=[];S.ph='is'}
+function event(S){const q=S.q,p=EV[q].filter(e=>!e.if||e.if(S)).filter(e=>!(e.id==='ikimiz'&&S.toldNo));const r=S.H.ev[q-1];
+ if(q===4&&p[0].id==='cumle')return r<.72?p[0]:p[1+Math.floor((r-.72)/.281*(p.length-1))]||p[0];return p[Math.floor(r*p.length)]}
+const afterEv=S=>AV[S.ph.slice(-2)];
+function close(S){const H=S.H;S.hist.push([S.en,S.is,S.sv,iliski(S)]);S.ear=[];
+ const due=S.Q.filter(x=>x.at<=S.q);S.Q=S.Q.filter(x=>x.at>S.q);
+ for(const x of due){ap(S,{en:x.en,is:x.is,sv:x.sv,rel:x.rel});S.ear.push(x.r);S.dec.push({q:S.q,src:x.src,r:x.r,l:x.l,k:'el'})}
+ if(S.q===1)S.ear.push(EAR.cev[H.cev]);if(S.q===2||S.q===3)S.ear.push(EAR.kadro[H.kadro][(S.q+H.ears[0])%2]);if(S.q===4)S.ear.push(EAR.son);
+ ap(S,{en:S.hay>0?23:20,is:-7});S.rap=0;
+ if(S.en<=17){S.rap=1;S.ear.unshift('Doktor sana üç gün rapor yazdı. “Bir şeyin yok, yalnızca yorgunsun” dedi. Gelecek çeyreğe daha dar başlıyorsun.');ap(S,{en:22})}
+ S.ph='kapanis'}
+function finish(S){const A=S.path==='A',il=iliski(S);let e;
+ if(S.burn>=2&&il<54||il<40)e='kopru';else if(A)e=S.sv>=30&&S.en>=30?'masa':'unvan';
+ else e={kal:'yil',devam:'yil',uzman:'uzman',yan:'yan',dis:'yan'}[S.fin];
+ S.end=e;S.ph='karne'}
+/* Tek seçim uygula. n: o ekranda verilen sayı */
+function step(S,n){
+ if(n>=1290){const v=['iste','emin','yok'][n-1290];S.niyet=v;if(S.ph==='niyet'){S.niyet0=v;startQ(S)}return S}
+ switch(S.ph){
+ case'is':{const d=S.H.deck[S.q-1];S.cur=d.filter((_,i)=>n>>i&1);S.out=d.filter((_,i)=>!(n>>i&1));
+  for(const id of S.cur){const j=jb(id);ap(S,{...j.fx,is:Math.round(j.fx.is*.7)});ap(S,{rel:{[j.w]:j.er||6},g:j.g,dev:j.dev});S.done.push(id)}
+  if(S.cur.length<yer(S))ap(S,{en:5*(yer(S)-S.cur.length)});S.rep=[];S.ph=S.out.length?'cevap':'gorus';break}
+ case'cevap':S.out.forEach((id,i)=>{const j=jb(id),r=Math.floor(n/3**i)%3,w=j.w;
+   if(r===0)ap(S,{rel:{[w]:w==='ece'||w==='bar'?-4:-3}});
+   if(r===1){if(w==='bar')ap(S,{rel:{bar:2},dev:.5});else{S.load++;ap(S,{rel:{bar:S.load>1?-7:3,[w]:S.load>1?-3:1},is:2,dev:S.load===1&&!S.fl['d'+S.q]?.5:0});S.fl['d'+S.q]=1;
+     if(S.load===2)S.Q.push({at:S.q+1,rel:{bar:-5},is:-3,r:'Baran iki gün üst üste ışıkları kapatan kişi olmuş. Birini kapatmayı unutmuş.',src:`${S.q}. çeyrekte Baran’a aynı anda birden çok iş devretmiştin.`,l:'yuk'})}}
+   if(r===2){S.bak++;S.Q.push({at:S.q+1,rel:{[w]:S.H.fig==='soz'&&w==='fig'?-15:-9},r:{nal:`Nalan: “${j.n} diye bir şey vardı… bakıyordun değil mi? Bakıyordun sanki.”`,cev:`Cevdet Bey: “${j.n}?” Tek kelimesi buydu.`,fig:`Figen: “Bakarız demiştin! Ben de bakıyorum, takvime!”`,tol:`Tolga: “Süreç açısından, ${j.n.toLocaleLowerCase('tr')} konusunda bir güncelleme var mıydı?”`,sin:`Sinan: “O ${j.n.toLocaleLowerCase('tr')} ne oldu? Şaka değil bu sefer.”`,ece:'Ece bir şey sormadı. Sormaması fark ediliyordu.',bar:'Baran: “Ben o konuyu… kendim hallettim. Sorun değil.”'}[w],src:`${S.q}. çeyrekte “${j.n}” için “bakarız” demiştin.`,l:'bakariz'})}
+   if(j.sk&&r!==1)S.Q.push({at:S.q+1,...j.sk})});S.ph='gorus';break;
+ case'gorus':{const c=KEYS[Math.floor(n/100)],o=n%100;S.hak--;let out;
+  if(o<10){const q=ASK[c][o];S.asked[c+o]=1;out=q.a(S);ap(S,{rel:q.rel});if(q.k)S.learn[q.k]=1;S.last={c,t:q.t,r:`“${out[0]}”`,w:out[1],ty:'sor'};S.notes.push({c,q:S.q,t:q.t,r:S.last.r})}
+  else if(o<20){const w=WANT[c][o-10];S.asked[w.id]=(S.asked[w.id]||0)+1;out=w.do(S);S.last={c,t:w.t,r:out[0],w:out[1],ty:'iste'}}
+  else{const k=o-20,m={j:S.done[Math.floor(k/4)],f:FK[k%4],q:S.q,d:1};S.mem[c].push(m);S.said.push({c,...m});ap(S,{rel:{[c]:m.f==='ben'?-2:2}});const h=HEAR[c][m.f];S.last={c,t:'“'+jb(m.j).s[m.f]+'”',r:h[0],w:h[1],ty:'anlat'}}
+  S.ph='gorusson';break}
+ case'gorusson':S.ph=S.hak>0?'gorus':S.cur.length?'cumle':'koridor';break;
+ case'cumle':if(n===0){S.cum=0;S.ph='koridor';break}{const k=n-1,c=TABLE[Math.floor(k/16)],m={j:S.cur[Math.floor(k%16/4)],f:FK[k%4],q:S.q};S.mem[c].push(m);S.said.push({c,...m});ap(S,{rel:{[c]:m.f==='ben'?-2:1}});const h=HEAR[c][m.f];S.cum--;S.last={c,t:'“'+jb(m.j).s[m.f]+'”',r:h[0],w:h[1],ty:'anlat'};S.ph='cumleson'}break;
+ case'cumleson':S.ph=S.cum>0?'cumle':'koridor';break;
+ case'koridor':{const e=event(S),o=e.o[n];ap(S,o);if(e.id==='ikimiz'&&n===2)S.geri=1;S.dec.push({q:S.q,e:e.h,src:o.t});S.last={c:e.w,t:o.t,r:o.r,w:o.w,ev:e.id,i:n};S.ph='koridorson';break}
+ case'koridorson':close(S);break;
+ case'kapanis':if(S.q<4){S.q++;startQ(S)}else{masa(S);S.ph='masa'}break;
+ case'masa':S.ph='haber';S.nw=S.H.terfi?'offer':S.toldNo?'uz':'no';break;
+ case'haber':{const o=NEWS[S.nw].o[n];S.q=5;ap(S,{rel:null,...(o.dyn?o.dyn(S):{})});S.path=o.go;if(o.go==='C'&&S.nw==='offer'){S.red=1;S.H.sonuc=S.H.eist?'ece':'dis'}S.last={c:'nal',t:o.t,r:typeof o.r==='function'?o.r(S):o.r,w:o.w};S.ph='haberson';break}
+ case'haberson':S.ph=S.path+'1';break;
+ case'A1':case'A2':case'B1':case'C1':{const k=S.ph;AF[k].it.forEach((x,i)=>{if(n>>i&1){ap(S,x.fx);S.dec.push({q:5,src:x.n})}});
+   if(k==='B1'&&n&2)S.ndn=cevNeden(S);S.ph='ev'+k;break}
+ case'evA1':case'evA2':case'evB1':case'evC1':{const o=afterEv(S).o[n];ap(S,o);S.last={c:afterEv(S).w,t:o.t,r:o.r,w:o.w};S.ph='es'+S.ph.slice(-2);break}
+ case'esA1':S.ph='A2';break;case'esA2':S.ph='m2';break;
+ case'esB1':case'esC1':S.ph='final';break;
+ case'm2':{S.m2=M2.map((_,i)=>i).filter(i=>n>>i&1);S.m2ok=S.m2.some(i=>M2[i].tg.includes(S.H.cev));S.ph='m2s';break}
+ case'm2s':{const o=M2S[n];ap(S,o);S.m2n=n;const v=(S.m2ok?1.5:S.m2.some(i=>M2[i].tg.length)?.6:-.3)+S.oto*.5+(S.rel.cev-45)/40+o.v;S.H.bsonuc=v>=1.9?1:0;ap(S,{rel:{bar:S.H.bsonuc?8:-3}});S.ph='m2son';break}
+ case'm2son':finish(S);break;
+ case'final':S.fin=FIN[n].id;finish(S);break}
+ return S}
+function play(seed,ad,acts){const S=fresh(seed,ad);for(const n of acts)step(S,n);return S}
+
+/* ---------- Karne verisi ---------- */
+function dersler(S){const c={};const add=(k,w)=>{if(k&&L[k])c[k]=(c[k]||0)+w};
+ for(const x of S.F||[])add(x.l,Math.abs(x.v));for(const d of S.dec)add(d.l,1.1);
+ if(S.path==='A')add('bedel',1.9);if(S.path==='B')add('red',1.8);if(S.path==='C'||S.end==='uzman')add('uzman',2);if(S.g>=4)add('gorunmez',1.7);if(S.skip)add('atlama',1);
+ const s=Object.entries(c).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+ const r=s.filter(k=>L[k].a).slice(0,3),v=s.filter(k=>!L[k].a).slice(0,2);return[...r,...v]}
+function dene(S){const n=S.said.length,who=new Set(S.said.map(x=>x.c)).size;
+ if(!S.told&&!S.toldNo)return'Ne istediğini, istemediğin de olabilir, Nalan’a ikinci çeyrek bitmeden söyle. Masanın nasıl değiştiğini izle.';
+ if(S.said.filter(x=>x.f==='ben').length>=2)return'Aynı işi bu kez karşındakinin derdiyle ya da bir sayıyla anlat. “Ben” kelimesi hiç geçmesin.';
+ if(n<5)return'Her çeyrekte iki cümle hakkını da kullan. Susmanın masada nasıl duyulduğunu gördün.';
+ if(who<3)return'Cümlelerini en az üç farklı kişiye bırak. Masada tek kişinin övgüsü “kendi adamı” diye duyulur.';
+ if(S.g>=5)return'Görünmeyen işlerden çeyrekte en çok birini al. Kalanlara nedeniyle birlikte hayır de.';
+ if(!S.learn.cev)return'İlk çeyrekte bir görüşme hakkını Cevdet Bey’in neye baktığını öğrenmeye harca.';
+ if(S.dev<2)return'Baran’a daha erken alan aç. Yerine bakacak biri olunca masadaki soru değişiyor.';
+ if(!S.learn.kadro)return'Yılın ilk yarısında kadronun olup olmadığını öğren, çabanı ona göre ayarla.';
+ return'Bu kez niyetini değiştirip oyna. Aynı yıl, başka bir istekle bambaşka görünüyor.'}
+
+/* ---------- Yüzler. ruh hali: n sakin, h memnun, s sert, w sıkıntılı, t düşünceli ---------- */
+const FC={
+ nal:{bg:'#f7b7a3',sk:'#f0c6a4',ha:'#a33b1f',sh:'#274690',st:'nal'},
+ cev:{bg:'#a9bcd6',sk:'#dba888',ha:'#c6cbd3',sh:'#22283f',st:'cev'},
+ fig:{bg:'#ffd36b',sk:'#e8b48c',ha:'#2c1c1a',sh:'#c22f5b',st:'fig'},
+ tol:{bg:'#bfe0d2',sk:'#f2cfae',ha:'#6d4a2c',sh:'#7d89a8',st:'tol'},
+ sin:{bg:'#c7b6ea',sk:'#c98f68',ha:'#1f1a1c',sh:'#f2f2f2',st:'sin'},
+ ece:{bg:'#9fd8e8',sk:'#e9ba95',ha:'#4b2a1b',sh:'#2f8f83',st:'ece'},
+ bar:{bg:'#dfe3c4',sk:'#f0c8a6',ha:'#3c2a1e',sh:'#5b6b3a',st:'bar'}
+};
+function face(k,m='n',cls='',bos){const c=FC[k],d='#1b1f3d',B=[],T=[];
+ if(k==='nal')B.push(`<path d="M30 62Q24 20 61 19Q97 20 91 64Q92 78 82 80H40Q27 78 30 62z" fill="${c.ha}"/>`);
+ if(k==='fig')B.push(`<circle cx="60" cy="15" r="12" fill="${c.ha}"/><path d="M33 58Q29 24 60 23Q91 24 87 58z" fill="${c.ha}"/>`);
+ if(k==='ece')B.push(`<path d="M29 104Q27 84 30 56Q32 20 60 20Q88 20 90 56Q93 84 91 104z" fill="${c.ha}"/>`);
+ if(k==='sin')B.push(`<g fill="${c.ha}"><circle cx="38" cy="36" r="11"/><circle cx="50" cy="26" r="12"/><circle cx="66" cy="25" r="12"/><circle cx="80" cy="33" r="11"/><circle cx="85" cy="46" r="8"/><circle cx="34" cy="48" r="8"/></g>`);
+ /* gövde */
+ B.push(`<path d="M12 122Q14 96 46 91H74Q106 96 108 122z" fill="${c.sh}"/>`);
+ if(k==='cev')B.push(`<path d="M46 90L60 108 74 90V122H46z" fill="#fff"/><path d="M56 99h8l4 23H52z" fill="#8c2f39"/><path d="M46 90L38 100 52 122H30zM74 90L82 100 68 122H90z" fill="#2f3757"/>`);
+ if(k==='sin')B.push(`<path d="M48 91L60 106 72 91z" fill="${c.sk}"/><path d="M46 90L42 100 58 108zM74 90L78 100 62 108z" fill="#d9d9e2"/>`);
+ if(k==='tol')B.push(`<path d="M47 91L60 104 73 91z" fill="#fff"/><path d="M44 92L56 122M76 92L64 122" stroke="#e0a800" stroke-width="3" fill="none"/>`);
+ if(k==='bar')B.push(`<path d="M38 94Q60 112 82 94L86 102Q60 122 34 102z" fill="#47542c"/><path d="M52 106v12M68 106v12" stroke="#e9ecd6" stroke-width="2.500"/>`);
+ if(k==='nal')B.push(`<path d="M46 91L60 110 74 91z" fill="#fff"/>`);
+ if(k==='fig')B.push(`<path d="M46 91Q60 104 74 91" fill="${c.sk}"/><path d="M44 93Q60 110 76 93" stroke="#ffd36b" stroke-width="3.500" fill="none"/>`);
+ if(k==='ece')B.push(`<path d="M46 91Q60 103 74 91z" fill="${c.sk}"/>`);
+ /* boyun ve baş */
+ B.push(`<path d="M51 74h18v16q-9 9-18 0z" fill="${c.sk}"/><path d="M51 80q9 8 18 0v5q-9 7-18 0z" fill="#0000001f"/>`);
+ const wd=k==='cev'||k==='sin'?24:k==='bar'?20.5:22;
+ B.push(`<ellipse cx="${60-wd}" cy="58" rx="4" ry="6" fill="${c.sk}"/><ellipse cx="${60+wd}" cy="58" rx="4" ry="6" fill="${c.sk}"/>`);
+ B.push(`<path d="M${60-wd} 50Q${60-wd} 29 60 29T${60+wd} 50Q${60+wd} 72 ${60+wd*.55} 80Q60 87 ${60-wd*.55} 80Q${60-wd} 72 ${60-wd} 50z" fill="${c.sk}"/>`);
+ /* ön saç */
+ T.push({nal:`<path d="M36 54Q34 28 62 27Q88 28 85 55Q80 42 66 37Q52 48 36 54z" fill="${c.ha}"/>`,
+  cev:`<path d="M35 56Q32 34 46 30Q40 42 39 56zM85 56Q88 34 74 30Q80 42 81 56z" fill="${c.ha}"/><path d="M44 31Q60 24 76 31Q60 29 44 31z" fill="${c.ha}"/>`,
+  fig:`<path d="M37 50Q38 28 60 28T83 50Q74 36 60 36T37 50z" fill="${c.ha}"/>`,
+  tol:`<path d="M37 50Q34 26 58 25Q88 24 84 50Q80 38 74 36Q56 40 46 34Q39 40 37 50z" fill="${c.ha}"/>`,
+  sin:`<path d="M37 48Q40 34 60 34T83 48Q82 30 60 29T37 48z" fill="${c.ha}"/><path d="M36 58Q38 88 60 89T84 58Q82 70 72 71Q66 66 60 69Q54 66 48 71Q38 70 36 58z" fill="${c.ha}"/>`,
+  ece:`<path d="M37 54Q36 28 60 28T83 54Q80 42 72 36Q66 50 37 54z" fill="${c.ha}"/><path d="M37 38Q60 20 83 38L81 32Q60 15 39 32z" fill="#ffc53d"/>`,
+  bar:`<path d="M37 50Q32 24 52 27Q54 18 66 25Q84 20 84 50Q80 40 76 38L70 44 64 36 56 43 50 36 43 44Q39 44 37 50z" fill="${c.ha}"/>`}[k]);
+ /* kaş, göz, ağız */
+ const bw={n:[0,0],h:[-1.5,-1],s:[4,-1],w:[-3.5,2],t:[0,-4]}[m],by=46;
+ const br=k==='cev'?'#9aa1ad':k==='nal'?'#74260f':c.ha,bt=k==='cev'?4:3;
+ T.push(`<g stroke="${br}" stroke-width="${bt}" stroke-linecap="round"><path d="M45 ${by-(m==='s'?2:0)-(m==='w'?-2:0)}L55 ${by+bw[0]}"/><path d="M65 ${by+bw[0]+(m==='t'?-4:0)}L75 ${by-(m==='s'?2:0)-(m==='w'?-2:0)+(m==='t'?-3:0)}"/></g>`);
+ const ey=54;T.push(m==='h'?`<g stroke="${d}" stroke-width="2.600" fill="none" stroke-linecap="round"><path d="M46 ${ey+1}q4-5 8 0M66 ${ey+1}q4-5 8 0"/></g>`:`<g fill="${d}"><circle cx="${m==='t'?52:50}" cy="${m==='t'?ey-1:ey}" r="2.700"/><circle cx="${m==='t'?72:70}" cy="${m==='t'?ey-1:ey}" r="2.700"/></g>`);
+ T.push(`<path d="M60 56q3 6-1 8" stroke="#00000038" stroke-width="2" fill="none" stroke-linecap="round"/>`);
+ if(k==='cev')T.push(`<path d="M47 71Q53 65 60 68Q67 65 73 71Q66 73 60 71Q54 73 47 71z" fill="${c.ha}"/>`);
+ const mc=k==='sin'?'#f4d9c8':k==='fig'||k==='nal'?'#b3303f':'#8a4434',my=k==='cev'?76:74;
+ T.push({n:`<path d="M53 ${my}q7 2.500 14 0" stroke="${mc}" stroke-width="2.600" fill="none" stroke-linecap="round"/>`,
+  h:`<path d="M51 ${my-2}q9 11 18 0z" fill="${mc}"/><path d="M53 ${my-1.5}h14l-2 2.500H55z" fill="#fff"/>`,
+  s:`<path d="M53 ${my+2}q7-5 14 0" stroke="${mc}" stroke-width="2.800" fill="none" stroke-linecap="round"/>`,
+  w:`<path d="M53 ${my+1}q3.500-4 7 0t7 0" stroke="${mc}" stroke-width="2.600" fill="none" stroke-linecap="round"/>`,
+  t:`<path d="M55 ${my+1}l10-2" stroke="${mc}" stroke-width="2.600" fill="none" stroke-linecap="round"/>`}[m]);
+ if(k==='tol')T.push(`<g fill="#ffffff30" stroke="#39415f" stroke-width="2.400"><rect x="42" y="48" width="15" height="12" rx="3"/><rect x="63" y="48" width="15" height="12" rx="3"/><path d="M57 53h6"/></g>`);
+ if(k==='fig')T.push(`<g fill="#ffc53d" stroke="#b27a00"><circle cx="37" cy="69" r="4.500"/><circle cx="83" cy="69" r="4.500"/></g>`);
+ if(k==='bar')T.push(`<path d="M36 92Q32 70 37 66M84 92Q88 70 83 66" stroke="#20243f" stroke-width="0" fill="none"/><path d="M40 90Q60 104 80 90" stroke="#20243f" stroke-width="5" fill="none"/><rect x="34" y="82" width="10" height="15" rx="4" fill="#20243f"/><rect x="76" y="82" width="10" height="15" rx="4" fill="#20243f"/>`);
+ if(k==='nal')T.push(`<rect x="90" y="66" width="12" height="24" rx="3" fill="#1b1f3d" transform="rotate(10 96 78)"/>`);
+ return`<svg class="face ${cls}" viewBox="0 0 120 120" aria-hidden="true">${bos?'':`<rect width="120" height="120" fill="${c.bg}"/>`}${B.join('')}${T.join('')}</svg>`}
+
+/* ---------- Ekranlar ---------- */
+const $=id=>document.getElementById(id),KEY='kapali-kapi-1',SK='kapali-kapi-sonlar';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let G=null,S=null,U={};/* G: kayıt {seed,ad,acts}, U: ekrandaki geçici seçimler */
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const txt=s=>esc(String(s).replace(/\{ad\}/g,G.ad).replace(/\{yanlis\}/g,G.ad==='Kerem'?'Kaan':'Kerem'));
+const MN=['Enerji','İş sonucu','İlişkiler','Sevdiğin iş'];
+const vals=S=>[S.en,S.is,iliski(S),S.sv];
+const win=n=>`<div class="win">${[0,1,2,3,4].map(i=>`<i><b style="height:${clamp((n-i*20)*5)}%"></b></i>`).join('')}</div>`;
+const who=(k,x,m)=>`<div class="who">${face(k,m)}<div><b>${P[k].n}</b><span>${x||P[k].r}</span></div></div>`;
+const big=(k,m)=>`<div class="big">${face(k,m)}<div><b>${P[k].n}</b><br><span>${P[k].r}</span></div></div>`;
+const foot=(a,t,x='',dis)=>`<div class="foot"><div class="w">${x}<button class="go" data-a="${a}" ${dis?'disabled':''}>${t}</button></div></div>`;
+const op=(a,n,t,on,dis)=>`<button class="op" data-a="${a}" data-n="${n}" ${on===undefined?'':`aria-pressed="${!!on}"`} ${dis?'disabled':''}>${t}</button>`;
+const QN=q=>['Birinci','İkinci','Üçüncü','Dördüncü'][q-1]+' çeyrek';
+const yorgun=e=>e<=-11?'Çok yorar':e<=-7?'Yorar':'Hafif';
+const STL={tam:'Olduğu gibi kaldı',bulanik:'Yarısı kaldı',carpik:'Başka bir şeye dönüştü',unut:'Unutuldu',sakli:'Kendine sakladı'};
+const react=(btn)=>{const l=S.last;return`${big(l.c,l.w)}<p class="say mine">${l.ty==='anlat'?`<span class="q">${txt(l.t)}</span>`:txt(l.t)}</p><p class="say">${txt(l.r)}</p>`+foot('dev',btn)};
+const bits=()=>(U.b||[]).reduce((a,i)=>a+(1<<i),0);
+const secim=(k,hd)=>{const A=AF[k],b=U.b||[];return`<h2>${A.h}</h2><p>${A.d}</p><div class="ops">${A.it.map((x,i)=>op('tik',i,`<b>${x.n}</b><br><span class="mut sm">${x.m}</span>`,b.includes(i),b.length>=3&&!b.includes(i))).join('')}</div>`+foot('bit','Bunları seç',`<p>${b.length} / 3 seçtin</p>`,b.length!==3)};
+const olay=(k,e,d)=>`<h2>${e.h}</h2>${big(e.w,S.ph.startsWith('ev')?'t':'n')}<p class="say">${txt(d)}</p><div class="ops">${e.o.map((o,i)=>op('sec',i,txt(o.t))).join('')}</div>`;
+const V={
+ niyet:()=>`<h2>Yıl başlıyor</h2><p>Rıhtım Yazılım’da Expert seviyesinde Product Owner’sın. Aralıkta beş kişi bir odaya girip kimin Manager olacağına karar verecek. Sen içeride olmayacaksın.</p><p>Şu an ne istiyorsun? Fikrini istediğin an Defter’den değiştirebilirsin.</p><div class="ops">${op('sec',1290,'Manager olmak istiyorum.')}${op('sec',1291,'Emin değilim.')}${op('sec',1292,'İstemiyorum.')}</div>`,
+ is(){const d=S.H.deck[S.q-1],b=U.b||[],y=yer(S);
+  return`<h2>Masana gelenler</h2><p>${S.q===1?'Beş kişi senden bir şey istiyor. Hepsine yetişemezsin, kalanlara ne diyeceğini birazdan seçeceksin.':`${QN(S.q)}. Beş yeni istek var.`}${S.rap?' Yorgunsun, bu çeyrekte yalnızca iki işe yerin var.':S.extraNow?' Önceden açtığın yer sayesinde bu çeyrekte dört iş alabilirsin.':''}</p><div class="ops">${d.map((id,i)=>{const j=jb(id),on=b.includes(i);return op('tik',i,`${who(j.w,P[j.w].r)}<h3>${j.n}</h3><span>“${j.m}”</span><span class="mut sm">${yorgun(j.fx.en)}</span>`,on,b.length>=y&&!on).replace('class="op"','class="op job"')}).join('')}</div>`+foot('bit','Bu işleri al',`<p>${b.length} / ${y} iş seçtin</p>`,!b.length)},
+ cevap(){const r=U.r||{};return`<h2>Almadığın işler</h2><p>Bu kişiler cevap bekliyor.</p>${S.out.map((id,i)=>{const j=jb(id);return`<section class="grp">${who(j.w,j.n)}<div class="ops">${['Hayır derim, nedenini de söylerim.',j.w==='bar'?'“Önce sen dene, takılırsan gel” derim.':'Baran’a devrederim.','“Bakarız” derim.'].map((t,n)=>op('rep',i*3+n,t,r[i]===n)).join('')}</div></section>`}).join('')}`+foot('cev','Cevapları ver','',S.out.some((_,i)=>r[i]===undefined))},
+ gorus(){const c=U.c;if(!c)return`<h2>Kiminle konuşacaksın?</h2><p>${S.hak===1?'Bu çeyrekte bir görüşme hakkın kaldı.':'Bu çeyrekte iki görüşme hakkın var.'} Her görüşmede tek bir şey yapabilirsin: sormak, istemek ya da işini anlatmak.</p><div class="ppl">${KEYS.map(k=>`<button data-a="kisi" data-n="${k}">${face(k)}${P[k].k}<span>${P[k].r}</span></button>`).join('')}</div>`;
+  const ci=KEYS.indexOf(c);
+  if(U.an){const js=S.done.filter(d=>!S.mem[c].some(m=>m.j===d));if(U.j===undefined)return`${who(c)}<h2>Hangi işini anlatacaksın?</h2><div class="ops">${js.map(d=>op('anj',S.done.indexOf(d),`${jb(d).n}`)).join('')}</div><button class="ln" data-a="geri">Geri dön</button>`;
+   return`${who(c)}<h2>Nasıl anlatacaksın?</h2><div class="ops">${shuf(FK,rng(S.seed+S.q*7+U.j)).map(f=>op('sec',ci*100+20+U.j*4+FK.indexOf(f),`“${jb(S.done[U.j]).s[f]}”`)).join('')}</div><button class="ln" data-a="geri">Başka bir iş seç</button>`}
+  const qs=ASK[c].map((q,i)=>S.asked[c+i]?'':op('sec',ci*100+i,q.t)).join(''),ws=WANT[c].map((w,i)=>(!w.if||w.if(S))&&!S.asked[w.id]?op('sec',ci*100+10+i,w.t):'').join('');
+  const an=TABLE.includes(c)&&S.done.some(d=>!S.mem[c].some(m=>m.j===d));
+  return`${big(c,S.rel[c]<36?'s':S.rel[c]>=66?'h':'n')}<p class="say">${txt(OPEN[c][S.q-1])}</p>${qs?`<section class="grp"><h3>Sor</h3><div class="ops">${qs}</div></section>`:''}${ws?`<section class="grp"><h3>İste</h3><div class="ops">${ws}</div></section>`:''}${an?`<section class="grp"><h3>Anlat</h3><div class="ops">${op('anl',0,'Yaptığın bir işi anlat.')}</div></section>`:''}<button class="ln" data-a="geri">Başka biriyle konuş</button>`},
+ gorusson:()=>react(S.hak>0?'Sıradaki görüşme':'Devam et'),
+ cumle(){const j=U.j,f=U.f,t=U.t;const fs=j===undefined?[]:shuf(FK,rng(S.seed+S.q*31+j));
+  return`<h2>Ardında bir cümle bırak</h2><p>${S.q===1&&S.cum===2?'Yaptığın iş kendini anlatmıyor. Birinin aklında hangi cümleyle kalsın? ':''}${S.cum===2?'Bu çeyrekte iki cümlen var.':'Bir cümlen daha var.'}</p><section class="grp"><h3>Hangi iş?</h3><div class="ops">${S.cur.map((d,i)=>op('cj',i,jb(d).n,j===i)).join('')}</div></section>${j!==undefined?`<section class="grp" id="s2"><h3>Hangi cümle?</h3><div class="ops">${fs.map(x=>op('cf',x,`“${jb(S.cur[j]).s[x]}”`,f===x)).join('')}</div></section>`:''}${f?`<section class="grp" id="s3"><h3>Kime?</h3><div class="ppl">${TABLE.map(k=>{const v=S.mem[k].some(m=>m.j===S.cur[j]);return`<button data-a="ct" data-n="${k}" aria-pressed="${t===k}" ${v?'disabled':''}>${face(k)}${P[k].k}<span>${v?'Bunu duydu':P[k].r}</span></button>`}).join('')}</div></section>`:''}<button class="ln" data-a="sus">${S.cum===2?'Bu çeyrek bir şey anlatma':'Başka bir şey anlatma'}</button>`+foot('bırak','Cümleyi bırak','',!t)},
+ cumleson:()=>react('Devam et'),
+ koridor(){const e=event(S);return olay('',e,e.d)},
+ koridorson:()=>react('Çeyreği kapat'),
+ kapanis(){const o=U.old||vals(S);return`<h2>${QN(S.q)} bitti</h2><div class="sum">${vals(S).map((n,i)=>`<div><span>${MN[i]}</span>${win(n)}<span>${n>o[i]+1?'Arttı':n<o[i]-1?'Azaldı':'Aynı'}</span></div>`).join('')}</div><section class="grp"><h3>Kulağına gelenler</h3><ul class="ear">${S.ear.map(x=>`<li>${txt(x)}</li>`).join('')}</ul></section>`+foot('dev',S.q<4?`${QN(S.q+1).replace(/k$/,'ğe')} geç`:'Kapı kapanıyor')},
+ masa(){const i=U.i||0,L=S.L,cur=L[i],sp=cur.w==='x'?null:cur.w;
+  return`<div class="oda"><div class="cam" role="img" aria-label="Buzlu camın arkasında beş kişi${sp?', konuşan '+P[sp].k:''}">${['fig','nal','cev','tol','sin'].map(k=>face(k,k===sp?cur.m||'n':'n',k===sp?'on':'',1)).join('')}</div><div class="masa"></div></div>${i===0?'<p>Aralık, cuma, 09.30. Kapı kapandı. Gerçekte bu kısmı hiç duyamazsın.</p>':''}<div class="tl">${L.slice(0,i+1).map((l,n)=>`<div ${n===i?'id="son"':''}>${l.w==='x'?`<p class="x">${txt(l.t)}</p>`:`<b>${P[l.w].k}</b><p class="say">${l.my?`<span class="q">${txt(l.t)}</span>`:txt(l.t)}</p>`}${l.sj?`<p class="was">${STL[l.st]}. Senin cümlen: <span class="q">“${jb(l.sj).s[l.sf]}”</span></p>`:''}</div>`).join('')}</div>`+(i<L.length-1?foot('dinle','Dinle'):foot('dev','Kapı açılıyor'))},
+ haber(){const n=NEWS[S.nw];return`<h2>Aynı gün, 16.00</h2>${big('nal',n.w)}<p class="say">${txt(typeof n.d==='function'?n.d(S):n.d)}</p><div class="ops">${n.o.map((o,i)=>op('sec',i,txt(o.t))).join('')}</div>`},
+ haberson:()=>react('Yeni yıla geç'),
+ A1:()=>secim('A1'),A2:()=>secim('A2'),B1:()=>secim('B1'),C1:()=>secim('C1'),
+ evA1:()=>evv(),evA2:()=>evv(),evB1:()=>evv(),evC1:()=>evv(),
+ esA1:()=>react('Devam et'),esA2:()=>react('Toplantıya gir'),esB1:()=>react('Karar ver'),esC1:()=>react('Karar ver'),
+ m2(){const b=U.b||[],ok=i=>!M2[i].k||S.know+(S.dev>=2?1:0)>=M2[i].k;return`<h2>Bu kez içeridesin</h2><div class="oda" style="position:static"><div class="cam">${['fig','nal','cev','tol','sin'].map(k=>face(k,'n',k==='tol'?'on':'',1)).join('')}</div><div class="masa"></div></div><p class="say">“Süreç açısından kıdemli analistliğe bir kişi geçecek. İki aday var: Baran ve Sinan Bey’in ekibinden Umut.”</p><p>Baran kapının dışında ve bu odada ne konuşulduğunu bilmiyor. Onun için iki cümlen var.</p><div class="ops">${M2.map((m,i)=>ok(i)?op('tik',i,m.t,b.includes(i),b.length>=2&&!b.includes(i)):'').join('')}</div>${M2.some((m,i)=>!ok(i))?'<p class="mut sm">Baran’ı daha yakından tanısaydın söyleyecek başka şeylerin de olurdu.</p>':''}`+foot('bit','Söyle',`<p>${b.length} / 2 cümle</p>`,b.length!==2)},
+ m2s(){const q=M2Q[S.H.cev];return`<h2>Cevdet Bey soruyor</h2>${who('cev','',S.m2ok?'h':'t')}<p class="say">${q}</p><p>${S.m2ok?'Cevabı az önce verdin. Başını sallıyor.':'Söylediklerin bu soruya cevap vermiyor. Saatin sesini duyuyorsun.'}</p>${who('sin','','h')}<p class="say">“Bu yıl Umut geçsin. Seneye Baran’a hiç ses çıkarmam.”</p><div class="ops">${M2S.map((o,i)=>op('sec',i,o.t)).join('')}</div>`},
+ m2son(){const b=S.H.bsonuc;return`<h2>${b?'“Baran. Olur.”':'“Umut. Bu yıl.”'}</h2>${big('bar',b?'h':'w')}<p>${b?'Çıkışta Baran’a sen söyledin. Kulaklığını ters taktı.':'Çıkışta Baran’a sen söyledin. “Sorun değil” dedi. Bu cümleyi artık tanıyorsun.'}</p><p>${S.m2.some(i=>!M2[i].tg.length)?'“Çok çalışkan” ve “kefilim” odada iki saniye yaşadı. Geçen yıl senin için de böyle cümleler kurulmuş olabilir.':'Odaya somut iki cümle bıraktın. İkisi de sen çıktıktan sonra orada kaldı.'}</p>`+foot('dev','Yılın karnesi')},
+ final:()=>`<h2>Karar senin</h2>${S.ndn?`<p>Cevdet Bey’e nedenini sordun. Cevabı: ${txt(S.ndn)}</p>`:''}<p>Masanın kararı bitti. Bu kısım yalnızca sana ait.</p><div class="ops">${FIN.map((f,i)=>f.if(S)?op('sec',i,typeof f.t==='function'?f.t(S):f.t):'').join('')}</div>`,
+ karne(){const e=END[S.end],K={el:'Elindeydi',kis:'Kısmen elindeydi',yok:'Elinde değildi'},NV={iste:'istiyordun',emin:'emin değildin',yok:'istemiyordun'};
+  const F=S.F.filter(x=>Math.abs(x.v)>=.2).sort((a,b)=>Math.abs(b.v)-Math.abs(a.v)).slice(0,8),D=S.dec.filter(d=>d.l),H=S.H;
+  const grp=k=>{const f=F.filter(x=>x.k===k);return f.length?`<h3>${K[k]}</h3><ul>${f.map(x=>`<li><span class="${x.v>0?'pos':'neg'}">${x.v>0?'İşine yaradı':'Seni zorladı'}</span>${txt(x.t)}.</li>`).join('')}</ul>`:''};
+  const T=S.said.filter(m=>TABLE.includes(m.c)),seen=store.get(SK)||[];
+  const PA=[['kadro',{donuk:'Bu yıl hiç Manager kadrosu yoktu.',acik:'İki Manager kadrosu vardı.',tek:'Tek bir kadro vardı.',yeni:H.disari?'Yeni bir ekip kuruluyordu, ama Cevdet Bey dışarıdan biriyle çoktan anlaşmıştı.':'Yeni bir ekip kuruluyordu, son söz Cevdet Bey’deydi.'}[H.kadro]],
+   ['nal',`Nalan ${({yuk:'üstünden yük alacak birini arıyordu',surpriz:'yukarıdan kötü haber duymaktan korkuyordu',vitrin:'yukarıya gösterecek bir sayı arıyordu'})[H.nal]}. ${H.fear==='kayip'?'Seni kaybetmekten de çekiniyordu.':'Atlanmaya da hiç gelemiyordu.'}`],
+   ['cev',`Cevdet Bey ${({sayi:'sayı',sakin:'sorunsuzluk',insan:'insan yetiştiren birini'})[H.cev]} arıyordu.`],
+   ['fig',`Figen ${({soz:'sözünü tutanı',hiz:'hızlı olanı',fayda:'kendi işine ne olduğunu söyleyeni'})[H.fig]} hatırlıyordu.`],
+   ['tol',`Tolga ${({insan:'ekibin büyüyüp büyümediğine',kanit:'ölçülebilir kanıta',denge:'başka birimden birinin konuşmasına'})[H.tol]} bakıyordu.`],
+   ['sin',`Sinan ${({rakip:'baştan beri Ece’yi geçirmek istiyordu',takas:'karşılığı olan desteği seviyordu ve sözünü tutardı',uzak:'kimseye karışmak istemiyordu'})[H.sin]}.`],
+   ['eist',H.eist?'Ece de gerçekten Manager olmak istiyordu.':'Ece aslında Manager olmak istemiyordu.'],
+   ['bar',`Baran ${({buyu:'senin yaptığın işi yapmak',git:'başka bir yere gitmeyi düşünmekle kalmak arasında seçim yapmak',rahat:'bulunduğu yerde huzurla çalışmak'})[H.bar]} istiyordu.`]];
+  return`<div class="verd"><h1>${e.n}</h1><p>${txt(e.d(S))}</p><p class="sm">Yılın başında Manager olmak konusunda ${NV[S.niyet0]}${S.niyet!==S.niyet0?`, yıl biterken ${NV[S.niyet]}`:''}.</p></div>
+  <div class="sum">${vals(S).map((n,i)=>`<div><span>${MN[i]}</span>${win(n)}<span>${n}</span></div>`).join('')}</div>
+  <section class="sec"><h2>Bu sonuç nereden çıktı?</h2>${grp('el')}${grp('kis')}${grp('yok')}</section>
+  ${D.length?`<section class="sec"><h2>Sonradan önüne gelenler</h2><ul>${D.map(d=>`<li><b>${txt(d.src)}</b><span>${d.q}. çeyrek sonunda: ${txt(d.r)}</span></li>`).join('')}</ul></section>`:''}
+  <section class="sec"><h2>Cümlelerin yolculuğu</h2>${T.length?`<ul>${T.map(m=>`<li><span><span class="q">“${jb(m.j).s[m.f]}”</span></span><span class="mut sm">${P[m.c].ded}, ${m.q}. çeyrek. ${STL[state(S,m.c,m)]}.</span></li>`).join('')}</ul>`:'<p>Bu yıl kimseye bir işini anlatmadın. Masada konuşulanların hepsi başkalarının tahminiydi.</p>'}</section>
+  <section class="sec"><h2>Perde arkası</h2><p class="mut sm">Bunlar her oyunda değişir.</p><ul>${PA.map(([k,t])=>`<li>${t}<span class="mut sm">${S.learn[k]?'Bunu sorup öğrenmiştin.':'Bunu sormamıştın.'}</span></li>`).join('')}</ul></section>
+  <section class="sec"><h2>Bu yıldan kalan dersler</h2><ul>${dersler(S).map(k=>{const l=L[k];return`<li><span class="tag ${l.a?'a':''}">${l.a?'Araştırma':'Varsayım'}</span><span>${l.t}</span>${l.a?`<span class="mut sm"><a href="${l.u}" target="_blank" rel="noopener">${l.s}</a></span>`:''}</li>`}).join('')}</ul><p class="mut sm">Varsayım etiketli dersler oyunu tasarlarken yaptığımız tahminlere dayanır. Araştırmaların çoğu yurt dışında yapıldı.</p></section>
+  <section class="sum"><h3>Sıradaki oyunda dene</h3><p>${dene(S)}</p></section>
+  <section class="sec"><h2>Gördüğün sonlar</h2><ul class="ends">${Object.keys(END).map(k=>`<li class="${seen.includes(k)?'ok':''}">${seen.includes(k)?END[k].n:'Henüz görmedin'}</li>`).join('')}</ul></section>`+foot('yeni','Yeniden oyna')}
+};
+const evv=()=>{const e=afterEv(S);return olay('',e,e.d(S))};
+
+/* ---------- Kayıt ve devam kodu ---------- */
+const kod=()=>`K1.${G.seed.toString(36)}.${G.acts.map(n=>n.toString(36).padStart(2,'0')).join('')}.${encodeURIComponent(G.ad)}`;
+function coz(s){const m=/^K1\.([0-9a-z]+)\.([0-9a-z]*)\.(\S*)$/.exec(String(s).trim());if(!m||m[2].length%2)return null;
+ try{const g={seed:parseInt(m[1],36),ad:decodeURIComponent(m[3]).slice(0,20)||'Deniz',acts:(m[2].match(/../g)||[]).map(x=>parseInt(x,36))};play(g.seed,g.ad,g.acts);return g}catch(e){return null}}
+function yukle(g){try{S=play(g.seed,g.ad,g.acts);if(!V[S.ph])throw 0;G=g;U={};return true}catch(e){S=null;G=null;return false}}
+function yeniOyun(ad){const son=store.get(KEY+'-son');let seed,i=0;do{seed=Math.floor(Math.random()*2147483647)}while(son&&world(seed).kadro===son&&i++<20);
+ G={seed,ad:ad||'Deniz',acts:[]};S=fresh(seed,G.ad);U={};draw(1)}
+function act(n){const old=S.ph==='is'?vals(S):U.q0||null,ph=S.ph;const keep=ph==='is'?vals(S):U.q0;
+ G.acts.push(n);step(S,n);U={q0:keep};if(S.ph==='kapanis')U.old=keep;
+ if(S.ph==='karne'){const a=store.get(SK)||[];if(!a.includes(S.end))store.set(SK,a.concat(S.end));store.set(KEY+'-son',S.H.kadro)}draw(1)}
+
+/* ---------- Çizim ---------- */
+function bar(){const t=S.ph==='niyet'?'Yıl başı':S.ph==='masa'?'Aralık':S.ph==='karne'?'Karne':S.q<5?QN(S.q):'Yeni yıl';
+ $('bar').innerHTML=`<div class="w"><div class="top"><b>${t}</b><button data-a="defter">Defter</button></div><div class="ms">${vals(S).map((n,i)=>`<div role="img" aria-label="${MN[i]} yüzde ${n}"><span>${MN[i]}</span>${win(n)}</div>`).join('')}</div></div>`}
+function draw(top){const g=!!S;$('intro').hidden=g;$('game').hidden=!g;$('bar').hidden=!g;
+ if(g){bar();$('game').innerHTML=`<div class="w">${V[S.ph]()}</div>`;store.set(KEY,G)}else{$('kodhata').hidden=true}
+ if(top)window.scrollTo(0,0)}
+function defter(){const no={iste:0,emin:1,yok:2}[S.niyet],T=S.said.slice().reverse(),N=S.notes.slice().reverse();
+ $('defter').innerHTML=`<div class="w"><div class="hd"><h2>Defter</h2><button class="ln" data-a="kapat">Kapat</button></div>
+ ${S.niyet&&S.ph!=='karne'?`<section class="grp"><h3>Şu an ne istiyorsun?</h3><div class="seg">${['Manager olmak','Emin değilim','İstemiyorum'].map((t,i)=>op('niy',i,t,i===no)).join('')}</div><p class="mut sm">Bu yalnızca senin bildiğin niyetin. Birine söylemediysen kimse bilmiyor.</p></section>`:''}
+ <section class="grp"><h3>Bıraktığın cümleler</h3>${T.length?`<ul class="nt">${T.map(m=>`<li><span><span class="q">“${jb(m.j).s[m.f]}”</span></span><span class="mut sm">${P[m.c].ded}, ${m.q}. çeyrek</span></li>`).join('')}</ul>`:'<p class="mut">Henüz kimseye bir şey anlatmadın.</p>'}</section>
+ <section class="grp"><h3>Sorup duydukların</h3>${N.length?`<ul class="nt">${N.map(m=>`<li><b class="sm">${P[m.c].k}, ${m.q}. çeyrek</b><span class="mut sm">${m.t}</span><span>${txt(m.r)}</span></li>`).join('')}</ul>`:'<p class="mut">Henüz kimseye bir şey sormadın.</p>'}</section>
+ <section class="grp"><h3>Devam kodu</h3><p class="mut sm">Oyun bu telefonda kendiliğinden saklanır. Safari uzun süre açılmayan sitelerin kaydını silebilir, bu kod yedeğindir.</p><textarea id="kod" rows="3" readonly>${esc(kod())}</textarea><button class="op" data-a="kopya" style="text-align:center">Kodu kopyala</button></section>
+ <section class="grp" id="sifir">${U.sil?`<p>Bu oyun silinsin mi?</p>${op('sil2',0,'Sil, baştan başla')}${op('silno',0,'Vazgeç')}`:`<button class="ln" data-a="sil" style="justify-self:start">Baştan başla</button>`}</section></div>`;
+ $('defter').hidden=false;document.body.style.overflow='hidden'}
+const kapat=()=>{$('defter').hidden=true;document.body.style.overflow=''};
+const git=id=>{const e=$(id);if(e)e.scrollIntoView({block:id==='son'?'end':'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+const A={
+ dev:()=>act(0),sec:n=>act(+n),
+ tik:n=>{n=+n;const b=U.b=U.b||[];const i=b.indexOf(n);i<0?b.push(n):b.splice(i,1);draw()},
+ bit:()=>act(bits()),
+ rep:n=>{U.r=U.r||{};U.r[Math.floor(n/3)]=n%3;draw()},
+ cev:()=>act(S.out.reduce((a,_,i)=>a+U.r[i]*3**i,0)),
+ kisi:n=>{U.c=n;draw(1)},anl:()=>{U.an=1;draw(1)},anj:n=>{U.j=+n;draw(1)},
+ geri:()=>{if(U.j!==undefined)U.j=undefined;else if(U.an)U.an=0;else U.c=null;draw(1)},
+ cj:n=>{U.j=+n;U.f=U.t=undefined;draw();git('s2')},cf:n=>{U.f=n;U.t=undefined;draw();git('s3')},ct:n=>{U.t=n;draw()},
+ 'bırak':()=>act(1+TABLE.indexOf(U.t)*16+U.j*4+FK.indexOf(U.f)),sus:()=>act(0),
+ dinle:()=>{U.i=(U.i||0)+1;draw();git('son')},
+ defter,kapat:()=>{U.sil=0;kapat();draw()},
+ niy:n=>{const u=U;G.acts.push(1290+ +n);step(S,1290+ +n);U=u;store.set(KEY,G);defter()},
+ kopya:b=>{const t=$('kod');const ok=()=>{document.querySelector('[data-a=kopya]').textContent='Kopyalandı'};
+  const eski=()=>{t.focus();t.select();t.setSelectionRange(0,99999);try{document.execCommand('copy')&&ok()}catch(e){}};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t.value).then(ok,eski);else eski()},
+ sil:()=>{U.sil=1;defter();git('sifir')},silno:()=>{U.sil=0;defter()},sil2:()=>{kapat();store.del(KEY);S=G=null;U={};draw(1)},
+ yeni:()=>{const ad=G.ad;yeniOyun(ad)},
+ basla:()=>yeniOyun($('ad').value.trim().slice(0,20)),
+ kodac:()=>{$('kodkutu').hidden=false;$('kodac').hidden=true;$('kodgir').focus()},
+ kodyukle:()=>{const g=coz($('kodgir').value);if(g&&yukle(g))draw(1);else $('kodhata').hidden=false}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled&&A[b.dataset.a])A[b.dataset.a](b.dataset.n)});
+{const g=store.get(KEY);if(g&&Array.isArray(g.acts))yukle(g);draw()}
+
+})();
+</script>
+</body>
+</html>
