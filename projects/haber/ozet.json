@@ -1,53 +1,65 @@
 {
-  "tarih": "2026-12-31",
+  "tarih": "2027-01-01",
   "maddeler": [
     {
-      "baslik": "FBI, Google'ın Gemini kodlarının çalınmasını soruşturuyor",
-      "metin": "The Verge'ün aktardığına göre FBI, Google'a yapılan siber saldırıyı inceliyor. Saldırganlar, kısa süre önce yayımlanan iki Gemini modelinin kodunu ele geçirmişti.",
+      "baslik": "Yılın son gününde iki yeni model: Grok 5 ve River-1-Base",
+      "metin": "Simon Willison'ın yazdığına göre iki ayrı laboratuvar 2026'nın son gününde birer model daha çıkardı. SpaceX cephesinden Grok 5 geldi; River-1-Base ise 2,66 trilyon parametreli ve ağırlıkları açık bir model olarak duyuruldu.",
       "linkler": [
         {
-          "ad": "The Verge",
-          "url": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi"
+          "ad": "Simon Willison",
+          "url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/"
+        },
+        {
+          "ad": "SpaceX SI",
+          "url": "https://spacexsi.com/news/grok-5"
+        },
+        {
+          "ad": "River",
+          "url": "https://river.ai/river-1-base"
         }
       ]
     },
     {
-      "baslik": "Beş teknoloji CEO'su yapay zeka güvenliği için Kongre'de konuşacak",
-      "metin": "Webrazzi'nin aktardığına göre aralarında Altman, Musk ve Zuckerberg'in de olduğu beş CEO, 9 Şubat 2027'de ABD Kongresi'nde ifade verecek. Tarihi, Temsilciler Meclisi Enerji ve Ticaret Komitesi'nin yeni başkanı Frank Pallone duyurdu.",
+      "baslik": "İddia: SpaceX, Grok'u geliştirirken gizlice Claude'u kullandı",
+      "metin": "Webrazzi'nin aktardığı iddiaya göre SpaceX, Grok'u geliştirmek için rakibi Anthropic'in modellerinden bir yılı aşkın süre gizlice yararlandı.",
       "linkler": [
         {
           "ad": "Webrazzi",
-          "url": "https://webrazzi.com/2026/12/30/altman-musk-ve-zuckerberg-dahil-bes-teknoloji-ceosu-yapay-zeka-guvenligi-icin-abd-kongresinde-ifade-verecek/"
+          "url": "https://webrazzi.com/2026/12/31/spacexin-groku-egitmek-icin-gizlice-claudeu-kullandigi-ortaya-cikti/"
         }
       ]
     },
     {
-      "baslik": "Kaliforniya'da müşteriye gerçek bir insanla görüşme hakkı geliyor",
-      "metin": "Washington Post'un haberine göre Kaliforniya'da müşterilerin bir insanla görüşmek istemesi yakında yasal bir hak olacak.",
+      "baslik": "Google'dan sonra Anthropic de siber saldırı girişimlerinin hedefi oldu",
+      "metin": "Webrazzi'nin Reuters'a dayandırdığı habere göre Anthropic, Gemini kodlarının çalınmasına benzer saldırı girişimleriyle karşılaştı.",
       "linkler": [
         {
-          "ad": "Washington Post",
-          "url": "https://www.washingtonpost.com/nation/2026/12/30/california-is-giving-customers-right-speak-human/"
+          "ad": "Webrazzi",
+          "url": "https://webrazzi.com/2026/12/31/anthropic-de-google-gibi-siber-saldirilarin-hedefi-oldu/"
         }
       ]
     },
     {
-      "baslik": "Snapchat, gençlere günde 90 dakika sınırı getirecek",
-      "metin": "The Verge'e göre Snapchat, çocuk güvenliği davasındaki uzlaşma kapsamında gençler için günlük süre sınırını ve gece kısıtlamalarını kabul etti. Algoritmanın belirlediği akış için de yeni denetim seçenekleri gelecek.",
+      "baslik": "ABD, savaş ve terör üzerine tahmin piyasası bahislerini yasakladı",
+      "metin": "Yahoo Finance'in haberine göre savaş ve terörle bağlantılı tahmin piyasası sözleşmelerini yasaklayan düzenleme yasalaştı. Bu, ülkede bu alandaki ilk yasa.",
       "linkler": [
         {
-          "ad": "The Verge",
-          "url": "https://www.theverge.com/tech/1063552/snapchat-child-safety-lawsuit-settlement"
+          "ad": "Yahoo Finance",
+          "url": "https://finance.yahoo.com/markets/article/us-enacts-first-law-regulating-prediction-market-bets-banning-contracts-tied-to-war-terrorism-203922227.html"
         }
       ]
     },
     {
-      "baslik": "Ürün: PM rolü 2030'a kadar \"ürün geliştiren kişi\"ye dönüşebilir",
-      "metin": "Product Growth'un yeni bölümünde Products That Count kurucusu SC Moatti, ürün yöneticiliğinin nasıl değişeceğini anlatıyor. Bölüm, artık bir kişinin neden 12 kişilik iş yapabildiğini ve en iyi ürün liderlerinin nasıl yatırımcı gibi düşündüğünü ele alıyor.",
+      "baslik": "Ürün: Sprint'i ajanların değil, insanların saatine göre planlayın",
+      "metin": "Scrum.org'daki iki yazı, yapay zeka ajanları gece boyunca iş bitirdiğinde ekipte nelerin değiştiğini ele alıyor. Biri sabah biriken işi kimin kontrol edeceğini soruyor, diğeri Daily Scrum'da neye bakılacağını anlatıyor.",
       "linkler": [
         {
-          "ad": "Product Growth",
-          "url": "https://www.news.aakashg.com/p/sc-moatti-podcast"
+          "ad": "Scrum.org: Sabah kontrolü",
+          "url": "https://www.scrum.org/resources/blog/ai-works-all-night-who-checks-it-morning"
+        },
+        {
+          "ad": "Scrum.org: Daily Scrum",
+          "url": "https://www.scrum.org/resources/blog/daily-scrum-ai-agents-what-look-when-work-was-done-overnight"
         }
       ]
     }
