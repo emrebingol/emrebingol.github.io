@@ -494,19 +494,19 @@ async function join(){
   ctlShow('Bağlanıyor','Telefon ve bilgisayar aynı Wi-Fi ağında olursa en iyisi.');
   try{if(!self.Peer)await lib('peerjs.min.js')}catch{ctlShow('Yüklenemedi','Sayfayı yenileyip tekrar dene.',{btn:'Bağlan'});return}
   peer?.destroy();pad=null;const p=peer=new self.Peer(opt),bad=m=>{if(pad?.open)return;pad=null;ctlShow('Bağlanamadım',m,{code:true,btn:'Tekrar dene'})};
-  const to=setTimeout(()=>{if(!pad?.open){p.destroy();bad('Zaman aşımı. İki cihaz aynı Wi-Fi ağında mı, bilgisayardaki sayfa açık mı?')}},15000);
+  const to=setTimeout(()=>{if(!pad?.open){p.destroy();bad('Telefon ve bilgisayar birbirini bulamadı. İkisini aynı Wi-Fi ağına al, VPN varsa kapat ve tekrar dene.')}},25000);
   p.on('error',e=>{clearTimeout(to);bad(e.type==='peer-unavailable'?'Bu kodla açık bir ekran bulamadım. Koda yeniden bak.':'Bağlantı hatası ('+e.type+').')});
-  p.on('open',()=>{const c=p.connect(ROOM+code,{reliable:true});pad={open:false,send:d=>c.send(d)};samples=0;
-    c.on('open',()=>{clearTimeout(to);pad.open=true;const m=load('model',null);if(m)c.send({m,o:load('acik',0)});
+  p.on('open',()=>{const c=p.connect(ROOM+code,{reliable:true});pad={c,open:false,send:d=>c.send(d)};samples=0;
+    c.on('open',()=>{if(pad?.c!==c){c.close();return}clearTimeout(to);seen=performance.now();pad.open=true;const m=load('model',null);if(m)c.send({m,o:load('acik',0)});
       try{navigator.wakeLock?.request('screen').then(()=>{},()=>{})}catch{}
       ctlShow('Bağlandı','Bilgisayar ekranına bak.',{btn:'Başla'});
       setTimeout(()=>{if(samples<3&&pad?.open)$('cp').textContent=NO},1500)});
-    let seen=performance.now();const iv=setInterval(()=>{if(performance.now()-seen>7000){clearInterval(iv);if(pad){pad=null;try{c.close()}catch{}ctlShow('Bağlantı koptu','Ağ kesildi ya da telefon uykuya geçti.',{code:true,btn:'Yeniden bağlan'})}}},1500);
+    let seen=performance.now();const iv=setInterval(()=>{if(!pad||pad.c!==c){clearInterval(iv);return}if(pad.open&&performance.now()-seen>7000){clearInterval(iv);if(pad){pad=null;try{c.close()}catch{}ctlShow('Bağlantı koptu','Ağ kesildi ya da telefon uykuya geçti.',{code:true,btn:'Yeniden bağlan'})}}},1500);
     c.on('data',d=>{seen=performance.now();if(!d||typeof d!=='object')return;if(d.p!=null)c.send({p:d.p,q:performance.now()});
       if(d.v)try{navigator.vibrate?.(+d.v)}catch{}
       if(d.s==='play')ctlShow('Ekrana bak','Telefonu sıkıca kavra, maç bilgisayarda.',{stop:true});
       else if(d.s)ctlShow(d.s==='res'?'Maç bitti':'Hazır','Bilgisayar ekranına bak.',{btn:String(d.b||'Devam')})});
-    c.on('close',()=>{clearInterval(iv);if(!pad)return;pad=null;ctlShow('Bağlantı koptu','Bilgisayardaki sayfa kapandı ya da ağ kesildi.',{code:true,btn:'Yeniden bağlan'})})})}
+    c.on('close',()=>{clearInterval(iv);if(pad?.c!==c||!pad.open)return;pad=null;ctlShow('Bağlantı koptu','Bilgisayardaki sayfa kapandı ya da ağ kesildi.',{code:true,btn:'Yeniden bağlan'})})})}
 $('cgo').onclick=join;$('cback').onclick=()=>{pad=null;peer?.destroy();peer=null;dead=false;history.replaceState(null,'',location.pathname);home()};$('rback').onclick=()=>{peer?.destroy();peer=null;home()};
 {let h;const q=$('cstop');q.addEventListener('pointerdown',()=>{h=setTimeout(()=>pad?.open&&pad.send({stop:1}),700)});for(const x of['pointerup','pointerleave','pointercancel'])q.addEventListener(x,()=>clearTimeout(h));q.addEventListener('contextmenu',e=>e.preventDefault())}
 
