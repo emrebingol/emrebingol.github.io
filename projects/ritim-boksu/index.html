@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Ritim boksu</title>
-<meta name="claude:search" content="Ritim boksu: telefonu elde tutup müziğe yumruk atılan kısa bir dövüş oyunu. Üç tık sesinden sonra zil çalınca vurulur, korna çalınca eğilinir, rakibin canı bitince nakavt olur. Düz yumruk, kroşe ve aparkat ayrı ayrı tanınır, rauntlar arasında el değiştirilir. Üç çizgi film rakibi, raunt müziği ve sonunda puan ile zamanlama grafiği var. Rhythm boxing, boss fight, phone motion controller game.">
+<meta name="claude:search" content="Ritim boksu: telefonu elde tutup müziğe yumruk atılan kısa bir dövüş oyunu. Üç tık sesinden sonra zil çalınca vurulur, korna çalınca eğilinir, rakibin canı bitince nakavt olur. Düz yumruk, kroşe ve aparkat ayrı ayrı tanınır, rauntlar arasında el değiştirilir. Oyun bilgisayar ekranında açılıp telefon QR kodla kumanda olarak bağlanabilir. Üç çizgi film rakibi, raunt müziği ve sonunda puan ile zamanlama grafiği var. Rhythm boxing, boss fight, phone motion controller game.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffd21f">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -68,16 +68,52 @@ body.done #ring{height:30vh}
 #foes small{display:block;font-weight:500;font-size:14px}
 .warn{background:var(--ink);color:var(--white);padding:12px 14px;border-radius:8px;font-size:16px;line-height:1.4}
 </style>
+<style>
+@media (min-width:860px){
+  #app{max-width:none;height:100%;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+  #hud{grid-column:1/-1;padding:18px 36px 12px}#foe{font-size:44px}#round{font-size:28px}#hp{height:34px}
+  #ring,body.play #ring,body.done #ring{grid-column:1;grid-row:2;width:100%;height:100%;min-height:0}
+  .pane,#play{grid-column:2;grid-row:2;overflow-y:auto;padding:24px 36px}
+  body #app #play{justify-content:center;gap:26px;padding:24px 36px}body #row{font-size:28px}body #sub{font-size:30px}
+  body #play #phase{font-size:min(9vw,19vh)}body #play #phase.msg{font-size:min(4.8vw,11vh);padding:10px 0}
+  body #play #beats i{height:min(120px,16vh)}body #play #beats svg.ic{width:64px;height:64px}body #play #quit{margin-top:10px}
+}
+#qr{background:#fff;padding:14px;border-radius:8px;width:min(260px,100%);line-height:0}#qr svg{width:100%;height:auto;display:block}
+#code{font:400 64px/1 Anton,Impact,sans-serif;letter-spacing:.06em}
+#cin{font:700 30px/1 Barlow,system-ui,sans-serif;width:100%;height:60px;border:3px solid var(--ink);border-radius:8px;background:var(--white);color:var(--ink);text-align:center;text-transform:uppercase;letter-spacing:.2em}
+body.ctl #ring{display:none}
+#ctl{min-height:100vh;align-content:center;text-align:center;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#ok{background:var(--ink);color:var(--white);padding:10px 14px;border-radius:8px;font-weight:700}
+</style>
+<section id="room" class="pane" hidden>
+  <h2>Telefonunu bağla</h2>
+  <p>iPhone kamerasını aç, kareye tut, çıkan linke dokun.</p>
+  <div id="qr"></div>
+  <p>Olmazsa telefonda bu sayfayı aç, <b>Bilgisayara bağlan</b>'a bas ve kodu yaz:</p>
+  <div id="code">&nbsp;</div>
+  <p id="rst" class="note">Oda hazırlanıyor</p>
+  <button id="rback">Vazgeç</button>
+</section>
+<section id="ctl" class="pane" hidden>
+  <h2 id="ch">Bilgisayara bağlan</h2>
+  <p id="cp">Bilgisayar ekranındaki kodu yaz.</p>
+  <input id="cin" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Oda kodu">
+  <button class="main" id="cgo">Bağlan</button>
+  <button id="cstop" hidden>Maçı bitirmek için basılı tut</button>
+  <button id="cback">Ana ekran</button>
+</section>
 <section id="start" class="pane">
   <div style="display:grid;gap:8px"><h1 id="sname"></h1><p id="sline"></p></div>
+  <p id="ok" hidden>Telefon bağlı, kumanda hazır</p>
   <div id="foes"></div>
   <button class="main" id="go">Maça başla</button>
+  <button id="link"></button>
   <div class="rule" aria-hidden="true"><i>3<small>tık</small></i><i>2<small>tık</small></i><i>1<small>tık</small></i><i class="v">Vur!<small>zil</small></i></div>
   <div class="rule" aria-hidden="true"><i>3<small>korna</small></i><i>2<small>korna</small></i><i>1<small>korna</small></i><i class="d">Eğil!<small>rüzgâr</small></i></div>
   <div class="rule three" id="types" aria-hidden="true"></div>
   <p>Zilde, söylenen yumruğu at. Korna duyarsan çömel, sonraki yumrukların çift hasar verir. Rauntlar arasında telefonu öbür eline geçirirsin.</p>
   <p class="warn">Telefonu sıkıca kavra, varsa bilekliğini tak. Önünde iki kol boyu boşluk olsun, dirseğini sonuna kadar kilitleme.</p>
-  <p class="note">Kulaklık ya da yüksek ses çok şey değiştirir. Ses gelmezse iPhone'da sessiz modu kapat.</p>
+  <p class="note">Rakibi görerek oynamak için bu sayfayı bilgisayarda aç, telefonu kumanda yap. Yalnız telefonla oynarsan sesi takip et, ses gelmezse sessiz modu kapat.</p>
   <button id="teach">Yumruklarımı yeniden öğret</button>
   <button id="tap">Sensörsüz, dokunarak dene</button>
 </section>
@@ -140,7 +176,7 @@ const med=a=>{const s=[...a].sort((x,y)=>x-y),n=s.length;return n?(s[(n-1)>>1]+s
 const nf=(x,d=0)=>x.toLocaleString('tr-TR',{minimumFractionDigits:d,maximumFractionDigits:d});
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('ritim-boksu-'+k))??d}catch{return d}}, save=(k,v)=>{try{localStorage.setItem('ritim-boksu-'+k,JSON.stringify(v))}catch{}};
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const show=id=>{for(const s of['start','fail','play','res'])$(s).hidden=s!==id;$('hud').hidden=id!=='play';document.body.className=id==='play'?'play':id==='res'?'done':'';scrollTo(0,0)};
+const show=id=>{for(const s of['start','fail','play','res','room','ctl'])$(s).hidden=s!==id;$('hud').hidden=id!=='play';document.body.className=id==='play'?'play':id==='res'?'done':id==='ctl'?'ctl':'';scrollTo(0,0);tell()};
 
 /* ---------- rakipler ---------- */
 const TY={d:{n:'Düz',how:'Kolunu dümdüz öne uzat'},k:{n:'Kroşe',how:'Dirsek bükük, yandan savur'},a:{n:'Aparkat',how:'Aşağıdan yukarı vur'},x:{n:'Vur',how:''}};
@@ -275,7 +311,7 @@ function tick(){
   while(g.i<g.ev.length&&g.ev[g.i][0]<now+.2){const[t,f]=g.ev[g.i++];if(t>now-.05)f(Math.max(t,now))}
   const s=g.segs.find(s=>now<s.t1);
   if(s&&s!==g.seg){g.seg=s;if(g.done&&s.hand!==g.hnow){g.hnow=s.hand;g.base=g.bs[s.hand];g.thr=Math.max(11,g.base*.4)}if(s.label)phase(s.label,'msg');$('sub').textContent=s.sub;if(s.voice)say(s.voice);if(s.rnd)$('round').textContent=s.rnd+'. raunt';
-    $('beats').innerHTML=Array.from({length:4},(_,i)=>`<i class="${s.pat.includes(i)?(s.type==='duck'?'dk':'on'):''}">${ic(s.ty[s.pat.indexOf(i)])}</i>`).join('')}
+    const pv=s.type==='call'?g.segs.find((x,j)=>j>g.segs.indexOf(s)&&x.type==='hit'):s;$('beats').innerHTML=Array.from({length:4},(_,i)=>`<i class="${pv.pat.includes(i)?(s.type==='duck'?'dk':'on'):''}">${ic(pv.ty[pv.pat.indexOf(i)])}</i>`).join('')}
   if(!g.done&&now>g.calEnd+.3){g.done=true;if(g.train){stop();learn(g);return}if(!calibrate(g)){stop();fail('Yumrukları yakalayamadım',g.cal.length?`Isınmada ${g.cal.length} yumruk algıladım, zile denk gelen en az 2 tane gerekiyordu. Tıklarda bekle, zil çalınca bir kez sertçe vur.`:'Isınmada hiç yumruk algılamadım. Kolunu öne doğru hızla uzat ve sonunda sertçe durdur.');return}}
   for(const x of g.tg)if(!x.hit&&!x.miss&&now>x.t+.6){x.miss=1;if(g.combo>4)cheer(now,.7,.1);g.combo=0;$('combo').textContent='Seri 0';word('Kaçtı')}
   for(const d of g.dg)if(d.ok==null&&now>d.t+.5){dodge(g,d)}
@@ -288,7 +324,7 @@ function dodge(g,d){
 function calibrate(g){
   const e=[],p=[];g.calT.forEach(({t})=>{let b=null;for(const h of g.cal)if(Math.abs(h.tm-t)<.45&&(!b||Math.abs(h.tm-t)<Math.abs(b.tm-t)))b=h;if(b){e.push(b.tm-t);p.push(b.pk)}});
   if(e.length<2)return false;
-  g.off=g.off0=Math.max(-.15,Math.min(.2,med(e)));g.base=med(p);g.thr=Math.max(11,g.base*.4);g.base0=g.base;g.bs=[g.base,g.base*.85];g.hnow=0;save('ayar',1);return true}
+  g.off=g.off0=Math.max(-.15,Math.min(.35,med(e)));g.base=med(p);g.thr=Math.max(11,g.base*.4);g.base0=g.base;g.bs=[g.base,g.base*.85];g.hnow=0;save('ayar',1);return true}
 function finish(g,ko){
   g.over=true;g.koR=ko?g.seg?.rnd||3:0;const t=ctx.currentTime;g.duck.gain.cancelScheduledValues(t);g.duck.gain.setValueAtTime(g.duck.gain.value,t);g.duck.gain.linearRampToValueAtTime(0,t+.25);g.fx.gain.setValueAtTime(1,t);
   if(ko){dead=true;smack(t,2);grunt(t+.05,true);tone(t,90,28,1.1,1,'sine',out);smack(t+1.05,2);cheer(t+.1,3.6,.75);for(let i=0;i<5;i++)bell(t+1.3+i*.17,.7);setTimeout(()=>{if(game===g)say('Nakavt!')},700);phase('Nakavt!','v')}
@@ -318,14 +354,19 @@ function learn(g){
 /* ---------- yumruk algılama ---------- */
 let det={p:null,armed:true,last:-9},grav=null,vl=0;
 addEventListener('devicemotion',e=>{
-  const a=e.acceleration,b=e.accelerationIncludingGravity;let x,gr;
+  const a=e.acceleration,b=e.accelerationIncludingGravity,q=e.rotationRate||{};let x,gr;
   if(a&&a.x!=null){x=[a.x,a.y,a.z];if(b&&b.x!=null)gr=[b.x-a.x,b.y-a.y,b.z-a.z]}
   else{if(!b||b.x==null)return;const y=[b.x,b.y,b.z];if(!grav)grav=y;grav=y.map((v,i)=>grav[i]*.92+v*.08);gr=grav;x=y.map((v,i)=>v-grav[i])}
+  const now=performance.now(),lag=now-e.timeStamp,ts=lag>0&&lag<200?e.timeStamp:now,rr=[q.beta||0,q.gamma||0,q.alpha||0];
+  if(pad){samples++;if(pad.open)pad.send([ts,...x,...(gr||[0,0,0]),...rr].map((v,i)=>i?Math.round(v*100)/100:Math.round(v*10)/10));return}
+  if(!remote)motion(ts,x,gr,rr)});
+// ts: bu cihazın saatine göre ölçüm anı (ms). Uzaktan gelen ölçümler önce bu saate çevrilir
+function motion(ts,x,gr,rr){
   samples++;const g=game;if(!g||g.over||mode!=='motion')return;
-  const lag=performance.now()-e.timeStamp,t=ctx.currentTime-(lag>0&&lag<200?lag/1000:0),gm=gr?Math.hypot(...gr):0;
+  const t=ctx.currentTime-Math.max(0,Math.min(400,performance.now()-ts))/1000,gm=gr?Math.hypot(...gr):0;
   vl+=((gm>2?(x[0]*gr[0]+x[1]*gr[1]+x[2]*gr[2])/gm:0)-vl)*.25;g.vb.push([t,vl]);if(g.vb.length>160)g.vb.shift();
-  const q=e.rotationRate||{};g.buf.push({t,a:x,g:gr||[0,0,0],r:[q.beta||0,q.gamma||0,q.alpha||0]});if(g.buf.length>90)g.buf.shift();
-  feed(t,Math.hypot(...x))});
+  g.buf.push({t,a:x,g:gr||[0,0,0],r:rr});if(g.buf.length>90)g.buf.shift();
+  feed(t,Math.hypot(...x))}
 function feed(t,m){
   const d=det,g=game,thr=g.thr;
   if(!d.p){if(m<thr*.7)d.armed=true;if(m>thr&&d.armed&&t-d.last>.28){d.p={t,tm:t,on:t,pk:m};d.armed=false}else return}
@@ -415,6 +456,60 @@ function result(g){
   if(!ko)dead=false;show('res')}
 let act=null;function fail(a,b,c='Tekrar dene',f=null){$('ft').textContent=a;$('fp').textContent=b;$('again1').textContent=c;act=f;$('tap2').textContent=f?'Ana ekran':'Dokunarak dene';show('fail')}
 
+/* ---------- bilgisayar ekranı + telefon kumandası ---------- */
+// Yalnız hareket ölçümleri gider. Bağlantıyı PeerJS'in açık sunucusu kurar, sonra iki cihaz doğrudan konuşur
+const desk=matchMedia('(pointer:fine)').matches,ROOM='ritim-boksu-oda-',opt=self.peerOptions||{};
+let peer=null,remote=null,pad=null;
+const lib=f=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=f;e.onload=ok;e.onerror=no;document.head.append(e)});
+const LBL={start:'go',res:'again2',fail:'again1'};
+function tell(){if(!remote)return;const id=['start','res','fail','play'].find(i=>!$(i).hidden);try{remote.c.send({s:id||'',b:LBL[id]?$(LBL[id]).textContent:''})}catch{}}
+async function host(){
+  audio();say(' ');show('room');$('qr').textContent='';$('code').textContent='\u00a0';$('rst').textContent='Oda hazırlanıyor';
+  try{if(!self.Peer)await lib('peerjs.min.js');if(!self.qrcode)await lib('qrcode.js')}catch{$('rst').textContent='Bağlantı dosyası yüklenemedi, sayfayı yenile.';return}
+  peer?.destroy();const code=Array.from(crypto.getRandomValues(new Uint8Array(5)),x=>'ACDEFHJKLMNPRTUVXY34679'[x%23]).join('');
+  const p=peer=new self.Peer(ROOM+code,opt);
+  p.on('open',()=>{const u=location.origin+location.pathname+'?oda='+code,q=self.qrcode(0,'M');q.addData(u);q.make();$('qr').innerHTML=q.createSvgTag({cellSize:6,margin:0,scalable:true});$('code').textContent=code;$('rst').textContent='Telefon bekleniyor'});
+  p.on('error',e=>{if(!remote)$('rst').textContent='Bağlantı kurulamadı ('+e.type+'). Sayfayı yenileyip tekrar dene.'});
+  p.on('connection',c=>{
+    if(remote){c.on('open',()=>c.close());return}
+    c.on('open',()=>{
+      const R=remote={c,off:null,rt:[],seen:performance.now()};const ping=()=>{try{c.send({p:performance.now()})}catch{}};for(let i=0;i<8;i++)setTimeout(ping,i*120);R.iv=setInterval(()=>{if(performance.now()-R.seen>6000){bye();try{c.close()}catch{}}else ping()},1500);
+      $('ok').hidden=false;home()});
+    c.on('data',d=>{const R=remote;if(!R||R.c!==c)return;R.seen=performance.now();
+      if(Array.isArray(d)){if(R.off==null||d.length<10)return;const n=d.map(Number);if(n.every(isFinite))motion(Math.min(performance.now(),n[0]+R.off),n.slice(1,4),n.slice(4,7),n.slice(7,10))}
+      else if(d&&typeof d==='object'){
+        if(d.p!=null){const now=performance.now(),rtt=now-d.p;R.rt.push([rtt,(d.p+now)/2-d.q]);if(R.rt.length>24)R.rt.shift();R.off=R.rt.reduce((a,b)=>b[0]<a[0]?b:a)[1];R.rtt=rtt}
+        if(d.m&&!load('model',null)&&d.m.mu&&d.m.sd&&d.m.acc){save('model',d.m);save('acik',Math.max(load('acik',0),Math.min(2,+d.o||0)));if(!$('start').hidden)home()}
+        if(d.go){const id=['start','res','fail'].find(i=>!$(i).hidden);if(id)$(LBL[id]).click()}
+        if(d.stop&&game){stop();home()}}});
+    const bye=()=>{if(remote?.c!==c)return;clearInterval(remote.iv);remote=null;$('ok').hidden=true;stop();goText();fail('Telefonun bağlantısı koptu','Telefonda Yeniden bağlan düğmesine bas. Sayfa açık ve önde kalsın. Olmazsa aşağıdan yeni kod al.','Yeni kod al',host)};
+    c.on('close',bye);c.on('error',bye)})}
+function ctlShow(h,p,{code=false,btn='',stop=false}={}){$('ch').textContent=h;$('cp').textContent=p;$('cin').hidden=!code;$('cgo').hidden=!btn;$('cgo').textContent=btn;$('cstop').hidden=!stop;$('cback').hidden=stop}
+function ctl(code){show('ctl');$('cin').value=code||'';ctlShow('Bilgisayara bağlan',code?'Hareket iznini ver, telefon kumanda olsun.':'Bilgisayar ekranındaki kodu yaz.',{code:!code,btn:'Bağlan'})}
+async function join(){
+  if(pad?.open){pad.send({go:1});return}
+  const code=$('cin').value.trim().toUpperCase();if(code.length<5){$('cp').textContent='Kod 5 haneli, bilgisayar ekranında yazıyor.';return}
+  const P=self.DeviceMotionEvent;let ans='';if(P?.requestPermission)try{ans=await P.requestPermission()}catch{}
+  if(ans==='denied'){$('cp').textContent=DENIED;return}
+  ctlShow('Bağlanıyor','Telefon ve bilgisayar aynı Wi-Fi ağında olursa en iyisi.');
+  try{if(!self.Peer)await lib('peerjs.min.js')}catch{ctlShow('Yüklenemedi','Sayfayı yenileyip tekrar dene.',{btn:'Bağlan'});return}
+  peer?.destroy();pad=null;const p=peer=new self.Peer(opt),bad=m=>{if(pad?.open)return;pad=null;ctlShow('Bağlanamadım',m,{code:true,btn:'Tekrar dene'})};
+  const to=setTimeout(()=>{if(!pad?.open){p.destroy();bad('Zaman aşımı. İki cihaz aynı Wi-Fi ağında mı, bilgisayardaki sayfa açık mı?')}},15000);
+  p.on('error',e=>{clearTimeout(to);bad(e.type==='peer-unavailable'?'Bu kodla açık bir ekran bulamadım. Koda yeniden bak.':'Bağlantı hatası ('+e.type+').')});
+  p.on('open',()=>{const c=p.connect(ROOM+code,{reliable:true});pad={open:false,send:d=>c.send(d)};samples=0;
+    c.on('open',()=>{clearTimeout(to);pad.open=true;const m=load('model',null);if(m)c.send({m,o:load('acik',0)});
+      try{navigator.wakeLock?.request('screen').then(()=>{},()=>{})}catch{}
+      ctlShow('Bağlandı','Bilgisayar ekranına bak.',{btn:'Başla'});
+      setTimeout(()=>{if(samples<3&&pad?.open)$('cp').textContent=NO},1500)});
+    let seen=performance.now();const iv=setInterval(()=>{if(performance.now()-seen>7000){clearInterval(iv);if(pad){pad=null;try{c.close()}catch{}ctlShow('Bağlantı koptu','Ağ kesildi ya da telefon uykuya geçti.',{code:true,btn:'Yeniden bağlan'})}}},1500);
+    c.on('data',d=>{seen=performance.now();if(!d||typeof d!=='object')return;if(d.p!=null)c.send({p:d.p,q:performance.now()});
+      if(d.v)try{navigator.vibrate?.(+d.v)}catch{}
+      if(d.s==='play')ctlShow('Ekrana bak','Telefonu sıkıca kavra, maç bilgisayarda.',{stop:true});
+      else if(d.s)ctlShow(d.s==='res'?'Maç bitti':'Hazır','Bilgisayar ekranına bak.',{btn:String(d.b||'Devam')})});
+    c.on('close',()=>{clearInterval(iv);if(!pad)return;pad=null;ctlShow('Bağlantı koptu','Bilgisayardaki sayfa kapandı ya da ağ kesildi.',{code:true,btn:'Yeniden bağlan'})})})}
+$('cgo').onclick=join;$('cback').onclick=()=>{pad=null;peer?.destroy();peer=null;dead=false;history.replaceState(null,'',location.pathname);home()};$('rback').onclick=()=>{peer?.destroy();peer=null;home()};
+{let h;const q=$('cstop');q.addEventListener('pointerdown',()=>{h=setTimeout(()=>pad?.open&&pad.send({stop:1}),700)});for(const x of['pointerup','pointerleave','pointercancel'])q.addEventListener(x,()=>clearTimeout(h));q.addEventListener('contextmenu',e=>e.preventDefault())}
+
 /* ---------- düğmeler ---------- */
 const DENIED='Hareket izni reddedilmiş görünüyor. Safari sekmesini tamamen kapat, sayfayı yeniden aç ve sorduğunda İzin Ver de.';
 const NO='Bu cihazdan hareket verisi gelmiyor. Telefonda, sayfayı başka bir uygulamanın içinden değil doğrudan Safari ya da Chrome ile aç.';
@@ -424,18 +519,18 @@ async function start(train){
   try{
     mode='motion';const a=audio();
     const P=self.DeviceMotionEvent;
-    if(P?.requestPermission){let ans='';try{ans=await P.requestPermission()}catch{}if(ans==='denied'){fail('Sensör izni gerekiyor',DENIED);return}}
+    if(!remote&&P?.requestPermission){let ans='';try{ans=await P.requestPermission()}catch{}if(ans==='denied'){fail('Sensör izni gerekiyor',DENIED);return}}
     await a;samples=0;$('go').textContent='Sensör aranıyor';
     for(let i=0;i<15&&samples<3;i++)await new Promise(r=>setTimeout(r,100));
     goText();
-    if(samples<3){fail('Sensöre ulaşamadım',NO);return}
+    if(samples<3){fail('Sensöre ulaşamadım',remote?'Telefondan hareket verisi gelmiyor. Telefonda sayfayı yenile, hareket iznini ver ve yeniden bağlan.':NO);return}
     dead=false;const tr=train===true||!load('model',null);drawBoss(tr?0:foe);begin(tr);
   }catch(e){goText();stop();fail('Başlatamadım','Sayfayı yenileyip tekrar dene.')}
   finally{busy=false}}
 async function startTap(){if(busy)return;mode='tap';say(' ');await audio();dead=false;drawBoss(foe);begin()}
-const goText=()=>{$('go').textContent=load('model',null)?'Maça başla':'Önce yumruklarını öğret';$('teach').hidden=!load('model',null)};
+const goText=()=>{const need=desk&&!remote;$('go').textContent=need?'Telefonu kumanda yap':load('model',null)?'Maça başla':'Önce yumruklarını öğret';$('teach').hidden=need||!load('model',null);$('link').hidden=desk;$('link').textContent='Bilgisayara bağlan'};
 const home=()=>{dead=false;fall=0;menu();goText();show('start')};
-$('go').onclick=()=>start();$('teach').onclick=()=>start(true);$('tap').onclick=startTap;$('tap2').onclick=()=>act?home():startTap();$('again1').onclick=()=>act?act():home();$('home').onclick=home;
+$('go').onclick=()=>desk&&!remote?host():start();$('link').onclick=()=>ctl('');$('teach').onclick=()=>start(true);$('tap').onclick=startTap;$('tap2').onclick=()=>act?home():startTap();$('again1').onclick=()=>act?act():home();$('home').onclick=home;
 $('types').innerHTML=['d','k','a'].map(k=>`<i>${ic(k)}${TY[k].n}<small>${{d:'öne',k:'yandan',a:'alttan'}[k]}</small></i>`).join('');
 $('again2').onclick=()=>{foe=+$('again2').dataset.i;save('rakip',foe);mode==='tap'?startTap():start()};
 const tapHit=()=>{const g=game;if(!g||g.over||mode!=='tap')return;const t=ctx.currentTime;if(g.seg?.type==='duck'){const d=g.dg.find(d=>d.seg===g.seg);if(d&&Math.abs(t-d.t)<.4)d.tap=1;return}const p={t,tm:t,on:t,pk:35,fired:true};launch(p,t);land(p)};
@@ -446,7 +541,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&game){stop
 $('fun').onclick=e=>{const b=e.target.closest('button');if(!b)return;fun=b.dataset.f;document.querySelectorAll('#fun button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(report+(fun?`\nKeyif: ${fun}`:''));$('copy').textContent='Kopyalandı'}catch{$('copy').textContent='Kopyalanamadı, ekran görüntüsü al'}};
 self.ritim={get game(){return game},get now(){return ctx?.currentTime}};
-menu();goText();requestAnimationFrame(draw);
+menu();goText();{const o=new URLSearchParams(location.search).get('oda');if(o)ctl(o.replace(/[^a-z0-9]/gi,'').slice(0,5))}requestAnimationFrame(draw);
 }
 </script>
 </body>
