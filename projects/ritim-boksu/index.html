@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Ritim boksu</title>
+<meta name="claude:search" content="Ritim boksu: telefonu elde tutup müziğe yumruk atılan kısa bir oyun denemesi. Sayfa hareket sensöründen yumruğun zamanını ve sertliğini ölçer, dinle ve tekrarla turları oynatır, sonunda puan ve erken-geç grafiği gösterir. Sarı zemin üzerinde kırmızı kum torbası. Rhythm boxing, phone motion controller game, punch test.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffd21f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ritim boksu">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#ffd21f;--ink:#17120a;--red:#d8182b;--deep:#8f0c1b;--white:#fffdf5}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip;overscroll-behavior:none}
+h1,h2,.big{font:400 44px/1.05 Anton,Impact,sans-serif;margin:0}
+p{margin:0}
+button{font:700 18px/1.2 Barlow,system-ui,sans-serif;min-height:52px;padding:12px 22px;border:3px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+body.play{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button.main{background:var(--ink);color:var(--white);font-size:21px;min-height:62px}
+button:focus-visible{outline:4px solid var(--red);outline-offset:3px}
+button[aria-pressed=true]{background:var(--ink);color:var(--white)}
+[hidden]{display:none!important}
+#app{min-height:100%;max-width:560px;margin:auto;display:flex;flex-direction:column}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+
+<style>
+#ring{display:block;width:100%;height:clamp(250px,46vh,430px);flex:none}
+body.play #ring{height:52vh}
+body.done #ring{display:none}
+</style>
+<svg id="ring" viewBox="0 0 400 400" preserveAspectRatio="xMidYMin slice" role="img" aria-label="Kırmızı kum torbası">
+  <defs>
+    <linearGradient id="lea" x1="0" x2="1"><stop offset="0" stop-color="#f0384a"/><stop offset=".45" stop-color="#d8182b"/><stop offset="1" stop-color="#8f0c1b"/></linearGradient>
+    <clipPath id="cb"><path d="M148 92q52-20 104 0l6 214q-58 30-116 0z"/></clipPath>
+  </defs>
+  <path d="M-200 340H600V400H-200z" fill="#f2b400"/>
+  <g stroke-width="9" fill="none"><path d="M-200 214q400 26 800 0" stroke="#fffdf5"/><path d="M-200 262q400 28 800 0" stroke="#d8182b"/><path d="M-200 310q400 30 800 0" stroke="#17120a"/></g>
+  <ellipse id="shade" cx="200" cy="366" rx="74" ry="11" fill="#c78f00"/>
+  <g id="bag">
+    <path d="M200-60V46M200 44L158 88M200 44L242 88M200 44V80" stroke="#17120a" stroke-width="6" fill="none"/>
+    <circle cx="200" cy="44" r="8" fill="#17120a"/>
+    <g id="body">
+      <path d="M148 92q52-20 104 0l6 214q-58 30-116 0z" fill="url(#lea)"/>
+      <g clip-path="url(#cb)">
+        <path d="M130 84h140v24q-70 20-140 0z" fill="#17120a"/>
+        <path d="M130 178q70 20 140 0v44q-70 20-140 0z" fill="#fffdf5"/>
+        <path d="M130 284q70 22 140 0v50H130z" fill="#17120a"/>
+        <path d="M164 80q-8 120-6 250" stroke="#fff" stroke-opacity=".35" stroke-width="9" fill="none"/>
+        <path d="M232 80q22 120 12 250h40V80z" fill="#4a0009" fill-opacity=".28"/>
+      </g>
+      <circle cx="200" cy="205" r="11" fill="#d8182b"/>
+    </g>
+  </g>
+  <path id="burst" opacity="0" fill="#fffdf5" stroke="#17120a" stroke-width="5" stroke-linejoin="round" d="M0-70L14-30 50-50 32-12 72 0 32 14 48 52 12 32 0 70-14 32-50 48-32 12-72 0-32-14-48-50-12-30z"/>
+</svg>
+
+<style>
+#start,#fail,#res{padding:20px max(20px,env(safe-area-inset-left)) 32px;display:grid;gap:16px;align-content:start}
+#start ol{margin:0;padding-left:1.3em;display:grid;gap:6px}
+.note{font-size:15px;line-height:1.4}
+.warn{background:var(--red);color:#fff;padding:12px 14px;border-radius:8px;font-size:16px;line-height:1.4}
+</style>
+<section id="start">
+  <h1>Ritim boksu</h1>
+  <p>Telefon elinde, müziğe yumruk at. Ekrana bakmana gerek yok, sesi takip et. Yaklaşık bir buçuk dakika sürer.</p>
+  <ol>
+    <li>Isınma: her vuruşta bir yumruk.</li>
+    <li>Dinle: ritmi duyarsın. Sonra aynısını yumrukla.</li>
+    <li>Final: durmadan, her vuruşta.</li>
+  </ol>
+  <button class="main" id="go">Başla</button>
+  <button id="tap">Sensörsüz, dokunarak dene</button>
+  <p class="warn">Telefonu sıkıca kavra, varsa bilekliğini tak. Önünde iki kol boyu boşluk olsun, dirseğini sonuna kadar kilitleme.</p>
+  <p class="note">Sesi aç, ses gelmezse iPhone'da sessiz modu kapat. Ana ekrana eklersen uygulama gibi açılır.</p>
+  <p class="note" id="rec" hidden></p>
+</section>
+
+<section id="fail" hidden>
+  <h2 id="ft"></h2>
+  <p id="fp"></p>
+  <button class="main" id="again1">Tekrar dene</button>
+  <button id="tap2">Dokunarak dene</button>
+</section>
+
+<style>
+#play{flex:1;padding:14px 20px 20px;display:flex;flex-direction:column;gap:12px;text-align:center}
+#phase{font-size:clamp(44px,14vw,68px)}
+#beats{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+#beats i{height:34px;border-radius:6px;background:#f2b400}
+#beats i.on{background:var(--ink)}
+#beats i.ok{background:var(--red)}
+#beats i.now{box-shadow:0 0 0 4px var(--white)}
+#row{display:flex;justify-content:space-between;font-weight:700}
+#quit{margin-top:auto;position:relative;z-index:3}
+#pad{position:fixed;inset:0;z-index:2;touch-action:none}
+</style>
+<section id="play" hidden>
+  <div id="row"><span id="combo">Seri 0</span><span id="last">&nbsp;</span></div>
+  <h2 id="phase" aria-live="off">Hazır ol</h2>
+  <p id="sub">&nbsp;</p>
+  <div id="beats" aria-hidden="true"></div>
+  <button id="quit">Bitirmek için basılı tut</button>
+  <div id="pad"></div>
+</section>
+
+<style>
+#res{padding-top:28px}
+#score{font-size:clamp(120px,38vw,190px);line-height:.95}
+#figs{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;margin:0}
+#figs dt{font-size:15px}#figs dd{margin:0;font:400 32px/1.1 Anton,Impact,sans-serif}
+#plot{position:relative;height:150px;background:var(--white);border-radius:8px;overflow:hidden}
+#plot::before{content:"";position:absolute;inset:50% 0 auto;border-top:3px solid var(--ink)}
+#plot i{position:absolute;border-radius:50%;background:var(--red);transform:translate(-50%,-50%)}
+#plot i.miss{background:none;border:3px solid var(--ink);width:12px;height:12px}
+#plot span{position:absolute;left:10px;font-size:14px;font-weight:700}
+#fun{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#fun button{padding:8px;font-size:16px}
+</style>
+<section id="res" hidden>
+  <h2 id="verdict"></h2>
+  <div class="big" id="score"></div>
+  <dl id="figs"></dl>
+  <div id="plot" role="img" aria-label="Her vuruşun erken ya da geç oluşu"></div>
+  <p class="note" id="plotnote"></p>
+  <p><b>Keyifli miydi?</b></p>
+  <div id="fun"><button data-f="Sıkıcı" aria-pressed="false">Sıkıcı</button><button data-f="Fena değil" aria-pressed="false">Fena değil</button><button data-f="Bir tur daha" aria-pressed="false">Bir tur daha</button></div>
+  <button class="main" id="again2">Tekrar oyna</button>
+  <button id="copy">Sonucu kopyala</button>
+</section>
+</div>
+
+<script>
+{
+const $=i=>document.getElementById(i), show=id=>{for(const s of['start','fail','play','res'])$(s).hidden=s!==id;document.body.className=id==='play'?'play':id==='res'?'done':'';scrollTo(0,0)};
+const BPM=96,B=60/BPM,BAR=4*B,G=9.81;
+const PATS=[[0,2],[0,2],[0,1,2],[0,2,3],[0,1,3],[0,1.5,3],[1,2,3],[0,1,2.5],[0,1.5,3],[0,1,2,3],[0,1,2.5],[0,1,2,3]];
+const med=a=>{const s=[...a].sort((x,y)=>x-y),n=s.length;return n?(s[(n-1)>>1]+s[n>>1])/2:0};
+const nf=(x,d=0)=>x.toLocaleString('tr-TR',{minimumFractionDigits:d,maximumFractionDigits:d});
+let ctx,out,game=null,mode='motion',samples=0,noise;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- ses ---------- */
+function audio(){
+  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}
+  if(!ctx){ctx=new(self.AudioContext||self.webkitAudioContext)({latencyHint:'interactive'});
+    out=ctx.createDynamicsCompressor();out.connect(ctx.destination);
+    noise=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+  return ctx.resume()}
+function tone(t,f0,f1,len,vol,type='sine'){const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+len);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(bus());o.start(t);o.stop(t+len+.02)}
+function hiss(t,len,vol,freq,type='highpass'){const s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=noise;f.type=type;f.frequency.value=freq;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+len);s.connect(f).connect(g).connect(bus());s.start(t,Math.random()*.5);s.stop(t+len+.02)}
+const bus=()=>game?.bus??out;
+const kick=t=>tone(t,140,42,.22,.8), hat=t=>hiss(t,.04,.1,8000), snare=t=>{hiss(t,.14,.28,1800);tone(t,210,140,.09,.2,'triangle')};
+const bass=(t,f)=>tone(t,f,f*.98,.24,.22,'sawtooth');
+const tok=(t,v=.6)=>{tone(t,1250,900,.1,v,'square');hiss(t,.05,v*.5,3000)};
+const rise=t=>{for(let i=0;i<4;i++)hiss(t+i*B/4,.09,.1+i*.09,2500)};
+function thump(q,p){const t=ctx.currentTime;tone(t,190,48,.2,.6+.4*p);hiss(t,.09,.3+.5*p,900,'lowpass');hiss(t,.05,.25+.4*p,2600);if(q===2){tone(t,1318,1318,.22,.22,'triangle');tone(t+.05,1976,1976,.25,.18,'triangle')}}
+function say(s){try{const u=new SpeechSynthesisUtterance(s);u.lang='tr-TR';u.rate=1.15;speechSynthesis.cancel();speechSynthesis.speak(u)}catch{}}
+
+/* ---------- akış ---------- */
+function begin(){
+  const g=game={bus:ctx.createGain(),ev:[],i:0,segs:[],cal:[],calT:[],tg:[],off:0,base:0,thr:14,combo:0,best:0,extra:0,all:[],seg:null};
+  g.bus.connect(out);
+  let t=ctx.currentTime+.35;const t0=t,add=(x,f)=>g.ev.push([x,f]);
+  const seg=(n,type,label,sub,pat,voice)=>{const s={t0:t,t1:t+n*BAR,type,label,sub,pat,voice};g.segs.push(s);t=s.t1;return s};
+  const s0=seg(2,'count','Hazır ol','Isınmada her tok sesinde bir yumruk',[], 'Isınma. Her tok sesinde bir yumruk at.');
+  for(let i=4;i<8;i++)add(s0.t0+i*B,x=>tone(x,880,880,.09,.4));
+  for(let k=0;k<4;k++){const s=seg(1,'cal','Isın','Tok sesinde yumruk at',[0,2]);for(const b of s.pat){g.calT.push(s.t0+b*B);add(s.t0+b*B,x=>tok(x,.6))}}
+  g.calEnd=t;
+  seg(1,'rest','Güzel','Şimdi dinle, sonra aynısını yumrukla',[],'Şimdi dinle, sonra aynısını yumrukla.');
+  PATS.forEach((p,k)=>{
+    const c=seg(1,'call','Dinle',`${k+1} / ${PATS.length}`,p);p.forEach(b=>add(c.t0+b*B,x=>tok(x)));add(c.t0+3.5*B,x=>rise(x));
+    const r=seg(1,'hit','Vur!','Aynı ritim',p);p.forEach(b=>{g.tg.push({t:r.t0+b*B,b,seg:r,hit:null});if(k<3)add(r.t0+b*B,x=>tok(x,.16))})});
+  seg(1,'rest','Final','Durmadan, her vuruşta',[],'Final! Durmadan, her vuruşta.');
+  for(let k=0;k<2;k++){const s=seg(1,'hit','Vur!','Her vuruşta',[0,1,2,3]);s.pat.forEach(b=>{g.tg.push({t:s.t0+b*B,b,seg:s,hit:null});add(s.t0+b*B,x=>tok(x,.16))})}
+  g.end=t+.4;
+  const notes=[55,55,65.4,49],bars=Math.round((t-t0)/BAR);
+  for(let b=2;b<bars;b++)for(let q=0;q<8;q++){const x=t0+b*BAR+q*B/2;if(!(q%2))add(x,kick);if(q===2||q===6)add(x,snare);add(x,hat);if(b>5&&q%4!==1)add(x,y=>bass(y,notes[b%4]))}
+  add(t,x=>{tone(x,880,880,.7,.4,'triangle');tone(x+.25,880,880,.9,.4,'triangle')});
+  g.ev.sort((a,b)=>a[0]-b[0]);
+  g.timer=setInterval(tick,30);det={p:null,armed:true,last:-9};
+  $('combo').textContent='Seri 0';$('last').textContent='\u00a0';show('play');try{navigator.wakeLock?.request('screen').then(w=>{g.wake=w},()=>{})}catch{}
+}
+function stop(){if(!game)return;clearInterval(game.timer);game.bus.gain.value=0;game.bus.disconnect();try{game.wake?.release()}catch{}try{speechSynthesis.cancel()}catch{}const g=game;game=null;return g}
+function tick(){
+  const g=game,now=ctx.currentTime;
+  while(g.i<g.ev.length&&g.ev[g.i][0]<now+.18){const[t,f]=g.ev[g.i++];if(t>now-.05)f(Math.max(t,now))}
+  const s=g.segs.find(s=>now<s.t1);
+  if(s&&s!==g.seg){g.seg=s;$('phase').textContent=s.label;$('sub').textContent=s.sub;if(s.voice)say(s.voice);
+    $('beats').innerHTML=Array.from({length:8},(_,i)=>`<i class="${s.pat.includes(i/2)?'on':''}"></i>`).join('')}
+  if(!g.done&&now>g.calEnd+.35){g.done=true;if(!calibrate(g)){stop();fail('Yumrukları yakalayamadım',g.cal.length?`Isınmada ${g.cal.length} yumruk algıladım, ritme oturan en az 4 tane gerekiyordu. Biraz daha sert ve her tok sesinde bir kez vur.`:'Isınmada hiç yumruk algılamadım. Kolunu öne doğru hızla uzat ve sonunda sertçe durdur.');return}}
+  if(now>g.end){stop();result(g)}
+}
+function calibrate(g){
+  const e=[],p=[];g.calT.forEach((t,i)=>{let b=null;for(const h of g.cal)if(Math.abs(h.t-t)<.45&&(!b||Math.abs(h.t-t)<Math.abs(b.t-t)))b=h;if(b&&i>0){e.push(b.t-t);p.push(b.pk)}});
+  if(e.length<4)return false;
+  g.off=med(e);g.base=med(p);g.thr=Math.max(11,g.base*.4);return true}
+
+/* ---------- yumruk algılama ---------- */
+let det={p:null,armed:true,last:-9},grav=null;
+addEventListener('devicemotion',e=>{
+  let a=e.acceleration,m;
+  if(a&&a.x!=null)m=Math.hypot(a.x,a.y,a.z);
+  else{a=e.accelerationIncludingGravity;if(!a||a.x==null)return;if(!grav)grav=[a.x,a.y,a.z];grav=[a.x,a.y,a.z].map((v,i)=>grav[i]*.92+v*.08);m=Math.hypot(a.x-grav[0],a.y-grav[1],a.z-grav[2])}
+  samples++;if(!game||mode!=='motion')return;
+  const lag=performance.now()-e.timeStamp,t=ctx.currentTime-(lag>0&&lag<200?lag/1000:0);feed(t,m)});
+function feed(t,m){
+  const d=det,thr=game.thr;
+  if(!d.p){if(m<thr*.7)d.armed=true;if(m>thr&&d.armed&&t-d.last>.4){d.p={t,on:t,pk:m,fired:false};d.last=t;d.armed=false}return}
+  const p=d.p;if(m>p.pk){p.pk=m;if(!p.fired)p.t=t}
+  if(!p.fired&&(m<p.pk*.75||t-p.on>.14)){p.fired=true;punch(p)}
+  if(t-p.on>.24)d.p=null}
+function punch(p){
+  const g=game;if(!g)return;g.all.push(p);
+  const pw=Math.min(1,p.pk/((g.base||35)*1.1));let q=0,word='';
+  if(ctx.currentTime<g.calEnd+.3){g.cal.push(p);q=1}
+  else{const t=p.t-g.off;let b=null;for(const x of g.tg)if(Math.abs(t-x.t)<=.2&&(!b||Math.abs(t-x.t)<Math.abs(t-b.t)))b=x;
+    if(b){const err=t-b.t;if(!b.hit||Math.abs(err)<Math.abs(b.err)){const fresh=!b.hit;b.hit=p;b.err=err;if(fresh){const prev=g.tg[g.tg.indexOf(b)-1];g.combo=prev&&!prev.hit?1:g.combo+1;g.best=Math.max(g.best,g.combo)}}
+      q=Math.abs(err)<=.07?2:1;word=q===2?'Tam!':err<0?'Erken':'Geç';
+      if(g.seg===b.seg)$('beats').children[b.b*2]?.classList.add('ok')}
+    else g.extra++}
+  $('combo').textContent=`Seri ${g.combo}`;$('last').textContent=word+(mode==='motion'?` ${nf(p.pk/G,1)} g`:'');
+  thump(q,pw);try{navigator.vibrate?.(q===2?45:20)}catch{}swing(pw,q)}
+
+/* ---------- torba ---------- */
+let ang=0,vel=0,dent=0,flash=0,side=1,prevT=0;
+function swing(pw,q){side=-side;vel+=side*(60+90*pw)*(calm?.25:1);dent=1;flash=q?1:0;const b=$('burst');b.dataset.x=200-side*48;b.dataset.s=.5+.6*pw}
+function draw(ts){
+  const dt=Math.min(.04,(ts-prevT)/1000||0);prevT=ts;vel+=(-ang*42-vel*2.2)*dt;ang+=vel*dt;dent*=Math.exp(-dt*11);flash*=Math.exp(-dt*8);
+  $('bag').setAttribute('transform',`rotate(${ang.toFixed(2)} 200 -60)`);$('shade').setAttribute('cx',(200-ang*6).toFixed(1));
+  $('body').setAttribute('transform',`translate(200 205) scale(${1-dent*.1} ${1+dent*.04}) translate(-200 -205)`);
+  const b=$('burst');b.setAttribute('opacity',flash>.08?1:0);b.setAttribute('transform',`translate(${b.dataset.x||200} 200) scale(${(b.dataset.s||1)*(1.3-flash*.4)})`);
+  if(game?.seg){const k=Math.floor((ctx.currentTime-game.seg.t0)/(B/2))%8;[...$('beats').children].forEach((e,i)=>e.classList.toggle('now',i===k))}
+  requestAnimationFrame(draw)}
+requestAnimationFrame(draw);
+
+/* ---------- sonuç ---------- */
+let report='',fun='';
+function result(g){
+  const n=g.tg.length,hit=g.tg.filter(x=>x.hit),motion=mode==='motion',peaks=hit.map(x=>x.hit.pk/G);
+  const pts=x=>{const a=Math.abs(x.err),tm=a<=.05?1:Math.max(.25,1-(a-.05)/.2),s=motion?Math.min(1,x.hit.pk/(g.base*1.1)):1;return tm*60+s*40};
+  const score=Math.round(hit.reduce((s,x)=>s+pts(x),0)/n),ms=hit.length?hit.reduce((s,x)=>s+Math.abs(x.err),0)/hit.length*1000:0,tam=hit.filter(x=>Math.abs(x.err)<=.07).length;
+  const avg=peaks.reduce((a,b)=>a+b,0)/(peaks.length||1),max=Math.max(0,...peaks);
+  $('verdict').textContent=score>=80?'Ritim sende':score>=55?'Isındın':'Bir tur daha ister';$('score').textContent=score;
+  const f=[['Tutturduğun vuruş',`${hit.length} / ${n}`],['Tam zamanında',`${tam}`],['Ortalama sapma',hit.length?`${nf(ms)} ms`:'yok'],['En uzun seri',`${g.best}`]];
+  if(motion)f.push(['Ortalama sertlik',`${nf(avg,1)} g`],['En sert yumruk',`${nf(max,1)} g`]);
+  $('figs').innerHTML=f.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+  $('plot').innerHTML='<span style="top:6px">Erken</span><span style="bottom:6px">Geç</span>'+g.tg.map((x,i)=>{const l=4+92*i/(n-1);if(!x.hit)return`<i class="miss" style="left:${l}%;top:50%"></i>`;const d=motion?8+10*Math.min(1.3,x.hit.pk/g.base):14;return`<i style="left:${l}%;top:${50+x.err*200}%;width:${d}px;height:${d}px"></i>`}).join('');
+  $('plotnote').textContent=`Soldan sağa tüm vuruşların. Çizgiye yakın olan tam zamanında${motion?', büyük nokta daha sert':''}. İçi boş olan kaçırdığın.`;
+  report=['Ritim boksu sonucu',`Mod: ${motion?'sensör':'dokunma'}`,`Puan: ${score}`,...f.map(([a,b])=>`${a}: ${b}`),`Hedefsiz yumruk: ${g.extra}`,`Ölçülen gecikme: ${nf(g.off*1000)} ms`,motion?`Isınma sertliği: ${nf(g.base/G,1)} g, eşik: ${nf(g.thr/G,1)} g`:''].filter(Boolean).join('\n');
+  if(motion&&score>best()){try{localStorage.setItem('ritim-boksu-best',score)}catch{}}rec();
+  fun='';document.querySelectorAll('#fun button').forEach(b=>b.setAttribute('aria-pressed','false'));$('copy').textContent='Sonucu kopyala';show('res')}
+const best=()=>{try{return+localStorage.getItem('ritim-boksu-best')||0}catch{return 0}},rec=()=>{const b=best();$('rec').hidden=!b;$('rec').textContent=`En iyi puanın: ${b}`};rec();
+function fail(a,b){$('ft').textContent=a;$('fp').textContent=b;show('fail')}
+
+/* ---------- düğmeler ---------- */
+const DENIED='Hareket izni reddedilmiş görünüyor. Safari sekmesini tamamen kapat, sayfayı yeniden aç ve sorduğunda İzin Ver de.';
+const NO='Bu cihazdan hareket verisi gelmiyor. Telefonda, sayfayı başka bir uygulamanın içinden değil doğrudan Safari ya da Chrome ile aç.';
+let busy=false;
+async function start(){
+  if(busy)return;busy=true;
+  try{
+    mode='motion';const a=audio();
+    const D=self.DeviceMotionEvent;
+    if(D?.requestPermission){let ans='';try{ans=await D.requestPermission()}catch{}if(ans==='denied'){fail('Sensör izni gerekiyor',DENIED);return}}
+    await a;samples=0;$('go').textContent='Sensör aranıyor';
+    for(let i=0;i<15&&samples<3;i++)await new Promise(r=>setTimeout(r,100));
+    $('go').textContent='Başla';
+    if(samples<3){fail('Sensöre ulaşamadım',NO);return}
+    begin();
+  }catch(e){$('go').textContent='Başla';fail('Başlatamadım','Sayfayı yenileyip tekrar dene.')}
+  finally{busy=false}}
+async function startTap(){if(busy)return;mode='tap';await audio();begin()}
+$('go').onclick=start;$('tap').onclick=$('tap2').onclick=startTap;$('again1').onclick=()=>show('start');$('again2').onclick=()=>mode==='tap'?startTap():start();
+const tapHit=()=>{if(!game||mode!=='tap')return;const t=ctx.currentTime;punch({t,on:t,pk:35,fired:true})};
+$('pad').addEventListener('pointerdown',e=>{e.preventDefault();tapHit()});
+addEventListener('keydown',e=>{if(!game)return;if(e.code==='Space'&&!e.repeat){e.preventDefault();tapHit()}if(e.key==='Escape'){stop();show('start')}});
+let hold;const q=$('quit');q.addEventListener('pointerdown',()=>{hold=setTimeout(()=>{stop();show('start')},700)});for(const x of['pointerup','pointerleave','pointercancel'])q.addEventListener(x,()=>clearTimeout(hold));q.addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&game){stop();show('start')}});
+$('fun').onclick=e=>{const b=e.target.closest('button');if(!b)return;fun=b.dataset.f;document.querySelectorAll('#fun button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(report+(fun?`\nKeyif: ${fun}`:''));$('copy').textContent='Kopyalandı'}catch{$('copy').textContent='Kopyalanamadı, ekran görüntüsü al'}};
+self.ritim={get game(){return game},get now(){return ctx?.currentTime}};
+}
+</script>
+</body>
+</html>
