@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Ritim boksu</title>
-<meta name="claude:search" content="Ritim boksu: telefonu elde tutup müziğe yumruk atılan kısa bir dövüş oyunu. Üç tık sesinden sonra zil çalınca vurulur, korna çalınca eğilinir, rakibin canı bitince nakavt olur. Üç çizgi film rakibi, raunt müziği ve sonunda puan ile zamanlama grafiği var. Rhythm boxing, boss fight, phone motion controller game.">
+<meta name="claude:search" content="Ritim boksu: telefonu elde tutup müziğe yumruk atılan kısa bir dövüş oyunu. Üç tık sesinden sonra zil çalınca vurulur, korna çalınca eğilinir, rakibin canı bitince nakavt olur. Düz yumruk, kroşe ve aparkat ayrı ayrı tanınır, rauntlar arasında el değiştirilir. Üç çizgi film rakibi, raunt müziği ve sonunda puan ile zamanlama grafiği var. Rhythm boxing, boss fight, phone motion controller game.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffd21f">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -61,6 +61,7 @@ body.done #ring{height:30vh}
 .rule i{font:400 30px/1.1 Anton,Impact,sans-serif;text-align:center;background:var(--tile);border-radius:8px;padding:9px 4px 7px}
 .rule .v{background:var(--red);color:#fff}.rule .d{background:var(--blue);color:#fff}
 .rule small{display:block;font:700 15px/1.3 Barlow,system-ui,sans-serif}
+.three{grid-template-columns:repeat(3,minmax(0,1fr))}.three i{font-size:22px}svg.ic{width:30px;height:30px;display:block;margin:0 auto 2px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
 #foes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 #foes button{padding:8px 4px;font-size:16px;min-height:64px}
 #foes button:disabled{opacity:.55;cursor:not-allowed}
@@ -73,9 +74,11 @@ body.done #ring{height:30vh}
   <button class="main" id="go">Maça başla</button>
   <div class="rule" aria-hidden="true"><i>3<small>tık</small></i><i>2<small>tık</small></i><i>1<small>tık</small></i><i class="v">Vur!<small>zil</small></i></div>
   <div class="rule" aria-hidden="true"><i>3<small>korna</small></i><i>2<small>korna</small></i><i>1<small>korna</small></i><i class="d">Eğil!<small>rüzgâr</small></i></div>
-  <p>Zilde vur, rakibin canını bitir. Korna duyarsan çömel, kaçırırsan rakip toparlanır. Eğildikten sonraki yumrukların çift hasar verir.</p>
+  <div class="rule three" id="types" aria-hidden="true"></div>
+  <p>Zilde, söylenen yumruğu at. Korna duyarsan çömel, sonraki yumrukların çift hasar verir. Rauntlar arasında telefonu öbür eline geçirirsin.</p>
   <p class="warn">Telefonu sıkıca kavra, varsa bilekliğini tak. Önünde iki kol boyu boşluk olsun, dirseğini sonuna kadar kilitleme.</p>
   <p class="note">Kulaklık ya da yüksek ses çok şey değiştirir. Ses gelmezse iPhone'da sessiz modu kapat.</p>
+  <button id="teach">Yumruklarımı yeniden öğret</button>
   <button id="tap">Sensörsüz, dokunarak dene</button>
 </section>
 
@@ -87,11 +90,11 @@ body.done #ring{height:30vh}
 
 <style>
 #play{flex:1;padding:10px 20px 20px;display:flex;flex-direction:column;gap:10px;text-align:center}
-#phase{font-size:clamp(54px,19vw,92px);border-radius:10px;padding:2px 0 6px}
+#phase{font-size:clamp(54px,19vw,92px);border-radius:10px;line-height:1.16;padding:0 0 .12em}
 #phase.msg{font-size:clamp(34px,10vw,50px);padding:22px 0}
 #phase.v{background:var(--red);color:#fff}#phase.d{background:var(--blue);color:#fff}
 #beats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-#beats i{height:26px;border-radius:6px;background:var(--tile)}
+#beats i{height:40px;border-radius:6px;background:var(--tile);color:#fff;display:grid;place-items:center}#beats svg.ic{width:26px;height:26px;margin:0}
 #beats i.on{background:var(--red)}#beats i.dk{background:var(--blue)}#beats i.ok{background:var(--ink)}
 #beats i.now{box-shadow:0 0 0 4px var(--white)}
 #row{display:flex;justify-content:space-between;font-weight:700}
@@ -140,14 +143,17 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const show=id=>{for(const s of['start','fail','play','res'])$(s).hidden=s!==id;$('hud').hidden=id!=='play';document.body.className=id==='play'?'play':id==='res'?'done':'';scrollTo(0,0)};
 
 /* ---------- rakipler ---------- */
-const V1=[3],V2=[2,3],V3=[1,2,3],V4=[0,1,2,3],D='D';
+const TY={d:{n:'Düz',how:'Kolunu dümdüz öne uzat'},k:{n:'Kroşe',how:'Dirsek bükük, yandan savur'},a:{n:'Aparkat',how:'Aşağıdan yukarı vur'},x:{n:'Vur',how:''}};
+const ic=t=>({d:'<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg>',k:'<svg class="ic" viewBox="0 0 24 24"><path d="M3 19C3 9 11 5 20 8M14 3l6 5-5 6"/></svg>',a:'<svg class="ic" viewBox="0 0 24 24"><path d="M12 21V4M5 11l7-7 7 7"/></svg>'}[t]||'');
+const parse=c=>{const q=c.replace('+','').match(/../g);return{call:c[0]!=='+',ty:q.map(x=>x[0]),pat:q.map(x=>+x[1])}};
+const ALL='x0x1x2x3',D='D';
 const FOES=[
  {n:'Çuval Cemil',line:'Yıllarca yumruk yedi, sonunda canlandı.',bg:'#ffd21f',bpm:96,hp:.56,skin:'#dba762',dark:'#a8742f',gl:'#d8182b',gd:'#8f0c1b',pit:1,root:55,
-  r:[[V1,V1,V2,V1,V2,V2,V3,V2],[V2,D,V2,V3,D,V3,V2,V3],[V3,D,V3,V3,D,V3,V4,V4]]},
+  r:[[['d3',2],['k3',2],['d2k3',3]],[['d3',2],['a3',2],D,['+a3',1],['d2a3',2],D,['+d2a3',2]],[['d1d2k3',2],D,['+d1d2k3',2],['d1k2a3',2],D,['+d1k2a3',1],[ALL,2]]]},
  {n:'Beton Baki',line:'Yavaş konuşur, sert durur. Vurdukça çatlar.',bg:'#ff9a4d',bpm:102,hp:.66,skin:'#bdbab1',dark:'#827f76',gl:'#1f5fd6',gd:'#123a8a',pit:.72,root:49,
-  r:[[V2,V2,V3,D,V3,V2,D,V3],[V3,V3,D,V3,V4,D,V3,V4],[D,V3,V4,D,V3,V4,V4,V4]]},
+  r:[[['d2k3',2],['k2a3',2],D,['+k2a3',2],['d1d2k3',2]],[['d2a3',2],D,['+d2a3',2],['d1k2k3',2],D,['+d1k2k3',2]],[['d1k2a3',2],D,['+d1k2a3',2],['d0d1k2a3',2],D,['+a3',1],[ALL,3]]]},
  {n:'Şimşek Şükrü',line:'Gözünü kırparsan kaçırırsın.',bg:'#62d3e8',bpm:110,hp:.74,skin:'#8a5bd0',dark:'#5a3399',gl:'#ffd21f',gd:'#d99a00',pit:1.35,root:58.3,
-  r:[[V3,D,V3,V3,D,V3,V4,V3],[D,V3,V4,D,V3,D,V3,V4],[V3,V4,D,V3,V4,D,V3,V4]]}];
+  r:[[['d1k2a3',3],D,['+d1k2a3',2],['k1k2d3',2],D,['+k1k2d3',1]],[['a1d2k3',2],D,['+a1d2k3',2],D,['d0d1k2a3',3]],[['k1a2k3',2],D,['+k1a2k3',2],D,['d0k1d2a3',3],[ALL,3]]]}];
 const INK='stroke="#17120a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"';
 function drawBoss(i){
   const f=FOES[i];
@@ -196,12 +202,14 @@ function hiss(t,len,vol,freq,type='highpass',to=mus(),q=.7){const s=ctx.createBu
 const kick=t=>{tone(t,150,44,.2,.75);hiss(t,.015,.25,2500)}, hat=(t,v=.09)=>hiss(t,.035,v,8500), clap=t=>{hiss(t,.1,.26,1500,'bandpass');hiss(t+.012,.12,.2,1700,'bandpass')};
 function bass(t,f,len){const o=ctx.createOscillator(),l=ctx.createBiquadFilter(),g=env(t,.34,len);o.type='sawtooth';o.frequency.value=f;l.type='lowpass';l.Q.value=6;l.frequency.setValueAtTime(900,t);l.frequency.exponentialRampToValueAtTime(140,t+len);o.connect(l);l.connect(g);g.connect(mus());o.start(t);o.stop(t+len+.02)}
 const stab=(t,fs,v=.055)=>fs.forEach(f=>tone(t,f,f,.16,v,'sawtooth'));
-const bell=(t,v=.6)=>{for(const[f,a,l]of[[1046,.5,.34],[2093,.3,.26],[2810,.2,.18]])tone(t,f,f*.998,l,a*v,'triangle',fx());hiss(t,.03,.3*v,4500,'highpass',fx())};
+// her yumruğun zili farklı: düz tek, kroşe çift, aparkat yükselen
+const cue=(t,ty)=>{if(ty==='k'){bell(t,.55,.8);bell(t+.1,.45,.8)}else if(ty==='a'){tone(t,420,1500,.2,.34,'triangle',fx());bell(t,.5,1.26)}else bell(t)};
+const bell=(t,v=.6,k=1)=>{for(const[f,a,l]of[[1046,.5,.34],[2093,.3,.26],[2810,.2,.18]])tone(t,f*k,f*k*.998,l,a*v,'triangle',fx());hiss(t,.03,.3*v,4500,'highpass',fx())};
 const tick3=(t,n)=>{const f=[920,920,760,620][n]||920;tone(t,f,f,.07,.42,'square',fx())};
 const horn=(t,n)=>{const f=[120,120,138,155][n]||120;tone(t,f,f*.97,.3,.5,'sawtooth',fx());tone(t,f*1.5,f*1.46,.3,.28,'sawtooth',fx())};
 const woosh=t=>{const f=hiss(t-.12,.42,.9,500,'bandpass',fx(),1.2);f.frequency.setValueAtTime(400,t-.12);f.frequency.exponentialRampToValueAtTime(2600,t+.06);f.frequency.exponentialRampToValueAtTime(300,t+.3)};
-function smack(t,lv){const s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=hits[lv];s.playbackRate.value=.94+Math.random()*.12;g.gain.value=[.9,1.25,1.5][lv];s.connect(g);g.connect(fx());g.connect(room);s.start(t);
-  const m=game?.duck?.gain;if(m){m.cancelScheduledValues(t);m.setValueAtTime(.25,t);m.linearRampToValueAtTime(1,t+.28)}} // müzik yumrukta geri çekilir
+function smack(t,lv,ty){const s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=hits[lv];s.playbackRate.value=({k:.94,a:.84}[ty]||1.04)+Math.random()*.06;g.gain.value=[.9,1.25,1.5][lv];s.connect(g);g.connect(fx());g.connect(room);s.start(t);if(ty==='k'||ty==='a')hiss(t,.16,.3,ty==='a'?1500:800,'bandpass',fx());
+  const m=game?.duck?.gain;if(m){m.cancelScheduledValues(t);m.setValueAtTime(.25,t);m.linearRampToValueAtTime(1,t+.28)}return s} // müzik yumrukta geri çekilir
 const whiff=t=>hiss(t,.14,.22,1100,'bandpass',fx());
 function grunt(t,hard){const p=FOES[foe].pit,o=ctx.createOscillator(),g=env(t,hard?.9:.5,hard?.3:.17);o.type='sawtooth';o.frequency.setValueAtTime(190*p,t);o.frequency.exponentialRampToValueAtTime((hard?75:110)*p,t+.28);for(const f of[620*p,1080*p]){const b=ctx.createBiquadFilter();b.type='bandpass';b.frequency.value=f;b.Q.value=5;o.connect(b);b.connect(g)}g.connect(fx());g.connect(room);o.start(t);o.stop(t+.34)}
 function cheer(t,len,v){const s=ctx.createBufferSource(),b=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=noise;s.loop=true;b.type='bandpass';b.frequency.setValueAtTime(700,t);b.frequency.linearRampToValueAtTime(1250,t+len*.3);b.Q.value=.8;g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(v,t+len*.2);g.gain.exponentialRampToValueAtTime(.001,t+len);s.connect(b);b.connect(g);g.connect(out);g.connect(room);s.start(t);s.stop(t+len)}
@@ -209,44 +217,53 @@ function say(s){try{const u=new SpeechSynthesisUtterance(s);u.lang='tr-TR';u.rat
 
 /* ---------- maç ---------- */
 const dmg=(q,pw,combo,x2)=>[.4,.7,1][q]*(.65+.55*Math.min(1.25,pw))*(1+Math.min(combo,20)*.02)*(x2?2:1);
-function begin(){
-  const F=FOES[foe],B=60/F.bpm,BAR=4*B,known=load('ayar',null);
-  const g=game={F,B,mus:ctx.createGain(),fx:ctx.createGain(),duck:ctx.createGain(),ev:[],i:0,segs:[],cal:[],calT:[],tg:[],dg:[],off:0,base:0,thr:14,combo:0,best:0,extra:0,x2:0,rnd:0,vb:[]};
+function begin(train){
+  const F=FOES[foe],B=60/F.bpm,BAR=4*B,known=load('ayar',null),model=load('model',null);
+  const g=game={F,B,mus:ctx.createGain(),fx:ctx.createGain(),duck:ctx.createGain(),ev:[],i:0,segs:[],cal:[],calT:[],tg:[],dg:[],off:0,base:0,thr:14,combo:0,best:0,extra:0,x2:0,rnd:0,vb:[],buf:[],train,model,hand:0,dur:.15,bs:[0,0]};if(model)g.mu=[model.mu,Object.fromEntries(Object.entries(model.mu).map(([k,v])=>[k,mirror(v)]))];
   g.mus.connect(g.duck);g.duck.connect(out);g.fx.connect(out);
   {const s=ctx.createBufferSource(),b=ctx.createBiquadFilter();g.cr=ctx.createGain();s.buffer=noise;s.loop=true;b.type='bandpass';b.frequency.value=650;b.Q.value=.6;g.cr.gain.value=.03;s.connect(b);b.connect(g.cr);g.cr.connect(g.fx);s.start();g.crs=s}
   let t=ctx.currentTime+.35;const add=(x,f)=>g.ev.push([x,f]),at=(x,f)=>add(x,y=>setTimeout(()=>{if(game===g)f()},Math.max(0,(x-ctx.currentTime)*1000)));
-  const seg=(type,label,sub,pat,voice,n=1)=>{const s={t0:t,t1:t+n*BAR,type,label,sub,pat,voice,rnd:g.rnd};g.segs.push(s);t=s.t1;
-    if(pat.length)for(let k=0;k<4;k++){const x=s.t0+k*B;if(type==='duck')k<3?add(x,y=>horn(y,3-k)):add(x,y=>woosh(y));else if(pat.includes(k))add(x,y=>bell(y));else add(x,y=>tick3(y,pat[0]-k))}return s};
-  if(!known){seg('msg','Zilde vur','Üç tık hazırlık, sonra zil',[],'Üç tık sesi duyacaksın. Ardından zil çalınca vur.',2);const s=seg('demo','','Sen bekle, ben gösteriyorum',V1);add(s.t0+3*B,x=>smack(x,1));at(s.t0+3*B,()=>impact(.8,1))}
-  seg('msg','Isınma','Zilde vur, rakip gardını aldı',[],'Isınma. Zilde vur.');
-  for(let k=0;k<(known?3:4);k++)g.calT.push(seg('cal','','Isınma, zilde vur',V1).t0+3*B);
+  const seg=(type,label,sub,pat,voice,n=1,ty=[])=>{const s={t0:t,t1:t+n*BAR,type,label,sub,pat,voice,rnd:g.rnd,ty,hand:g.hand};g.segs.push(s);t=s.t1;
+    if(pat.length)for(let k=0;k<4;k++){const x=s.t0+k*B,nx=pat.find(p=>p>k);if(type==='duck')k<3?add(x,y=>horn(y,3-k)):add(x,y=>woosh(y));else if(pat.includes(k))add(x,y=>cue(y,ty[pat.indexOf(k)]));else if(nx)add(x,y=>tick3(y,nx-k))}return s};
+  if(train){
+    seg('msg','Önce tanışalım','Telefonu güçlü eline al',[],'Telefonu güçlü eline al. Her zilde bir yumruk at.',2);
+    for(const y of['d','k','a']){seg('msg',TY[y].n,TY[y].how,[],{d:'Düz yumruk. Kolunu öne uzat.',k:'Kroşe. Dirseğin bükük, yandan savur.',a:'Aparkat. Aşağıdan yukarı vur.'}[y],2);
+      for(let k=0;k<4;k++){const s=seg('cal','',TY[y].how,[1,3],0,1,[y,y]);for(const b of s.pat)g.calT.push({t:s.t0+b*B,c:1,ty:y})}}
+    g.calEnd=t;g.end=1e9;g.max=g.hp=1}
+  else{
+  if(!known){seg('msg','Zilde vur','Üç tık hazırlık, sonra zil',[],'Üç tık sesi duyacaksın. Ardından zil çalınca vur.',2)}
+  seg('msg','Isınma','Telefon güçlü elinde, düz yumruk',[],'Isınma. Zilde düz yumruk.');
+  for(let k=0;k<3;k++)g.calT.push({t:seg('cal','','Isınma, düz yumruk',[3],0,1,['d']).t0+3*B,c:1,ty:'d'});
   g.calEnd=t;
   const names=['Birinci','İkinci','Üçüncü'],roots=[1,.7937,1.1892,.8909];let bar=0;
   const chord=(r,k)=>[2,3,4].map(m=>F.root*r*m*(k?2:1)*(m===3?.9975:1));
-  F.r.forEach((bars,ri)=>{
-    g.rnd=ri+1;const teach=bars.includes(D)&&!load('egildi',0)&&!g.taught;if(teach)g.taught=true;
-    const m=seg('msg',`${ri+1}. raunt`,teach?'Korna duyunca çömel':ri===2?'Son raunt, bitir şunu!':'Zilde vur',[],teach?`${names[ri]} raunt. Korna duyunca eğil. Sonra çift vurursun.`:ri===2?'Son raunt! Bitir şunu!':`${names[ri]} raunt!`,teach?2:1);
-    for(let b=0;b<(m.t1-m.t0)/B-.5;b++){add(m.t0+b*B,x=>kick(x));if(b%2)add(m.t0+b*B,x=>hat(x,.07))}
-    add(m.t1-B,x=>{bell(x,.4);bell(x+.16,.4)});
-    bars.forEach((p,bi)=>{
-      const s=p===D?seg('duck','','Çömel!',V1):seg('hit','',p.length===1?'Tek yumruk':p.length+' yumruk',p);
-      if(p===D){g.dg.push({t:s.t0+3*B,seg:s});at(s.t0+2.75*B,()=>{atk=1})}
-      else p.forEach(b=>g.tg.push({t:s.t0+b*B,b,seg:s,hit:null,x2:0}));
-      // müzik: her rauntta yeni katman
-      const r=roots[(bar>>1)%4];bar++;
+  const music=(s,ri,soft)=>{const r=roots[(bar>>1)%4];bar++;
       for(let q=0;q<8;q++){const x=s.t0+q*B/2;
         if(!(q%2))add(x,kick);add(x,y=>hat(y,q%2?.12:.06));
-        if([0,1,3,4,6,7][q%8]!==undefined&&q!==2)add(x,y=>bass(y,F.root*r*(q===3||q===7?2:1),B*.45));
+        if(q!==2&&q!==5)add(x,y=>bass(y,F.root*r*(q===3||q===7?2:1),B*.45));
+        if(soft)continue;
         if(q===2||q===6)add(x,clap);
         if(ri>0&&q%2)add(x,y=>stab(y,chord(r,0)));
-        if(ri>1)for(const h of[0,.5]){const a=chord(r,1)[(q*2+h*2)%3];add(x+h*B/2,y=>tone(y,a,a,.1,.07,'square'))}}
-      if(bi===bars.length-1)for(let k=0;k<4;k++)add(s.t1-B+k*B/4,y=>hiss(y,.07,.1+k*.06,1800))})});
+        if(ri>1)for(const h of[0,.5]){const a=chord(r,1)[(q*2+h*2)%3];add(x+h*B/2,y=>tone(y,a,a,.1,.07,'square'))}}};
+  F.r.forEach((blocks,ri)=>{
+    if(ri){g.hand=ri%2;const s=seg('swap','El değiştir',ri===1?'Telefonu öbür eline al':'Telefonu güçlü eline geri al',[],ri===1?'Mola. Telefonu öbür eline al, sıkıca tut.':'Mola. Telefonu güçlü eline geri al.',3);for(let b=4;b<12;b+=2)add(s.t0+b*B,x=>kick(x))}
+    g.rnd=ri+1;const teach=blocks.includes(D)&&!load('egildi',0)&&!g.taught;if(teach)g.taught=true;
+    const m=seg('msg',`${ri+1}. raunt`,teach?'Korna duyunca çömel':ri===2?'Son raunt, bitir şunu!':'Söylenen yumruğu at',[],teach?`${names[ri]} raunt. Korna duyunca eğil. Sonra çift vurursun.`:ri===2?'Son raunt! Bitir şunu!':`${names[ri]} raunt!`,teach?2:1);
+    for(let b=0;b<(m.t1-m.t0)/B-.5;b++){add(m.t0+b*B,x=>kick(x));if(b%2)add(m.t0+b*B,x=>hat(x,.07))}
+    add(m.t1-B,x=>{bell(x,.4);bell(x+.16,.4)});
+    for(const bl of blocks){
+      if(bl===D){const s=seg('duck','','Çömel!',[3]);g.dg.push({t:s.t0+3*B,seg:s});at(s.t0+2.75*B,()=>{atk=1});music(s,ri);continue}
+      const c=parse(bl[0]),names2=c.ty.map(y=>TY[y].n),free=c.ty[0]==='x';
+      if(c.call){const s=seg('call',free?'Durmadan vur!':names2.join(' · '),free?'Her zilde, istediğin yumruk':'Sıradaki kombinasyon',[],free?'Durmadan vur!':names2.join(', '));music(s,ri,1);if(c.pat[0]===0)for(let k=1;k<4;k++)add(s.t0+k*B,y=>tick3(y,4-k))}
+      for(let n=0;n<bl[1];n++){const s=seg('hit','',free?'Durmadan':names2.join(' · '),c.pat,0,1,c.ty);c.pat.forEach((b,i)=>g.tg.push({t:s.t0+b*B,b,ty:c.ty[i],seg:s,hit:null,x2:0}));music(s,ri)}}
+    for(let k=0;k<4;k++)add(t-B+k*B/4,y=>hiss(y,.07,.1+k*.06,1800))});
   g.end=t+.5;
   // rakibin canı: kusursuz oyunun belirli bir payı
   let c=0,x2=0,T=0,ps=null;for(const s of g.segs){if(s.type==='duck')x2=1;else if(s.type==='hit'){for(let k=0;k<s.pat.length;k++)T+=dmg(2,1,c++,x2);x2=0}}
   g.max=g.hp=T*F.hp;
+  }
   g.ev.sort((a,b)=>a[0]-b[0]);g.timer=setInterval(tick,25);det={p:null,armed:true,last:-9};fall=0;dead=false;atk=0;
-  $('foe').textContent=F.n;$('round').textContent='Isınma';$('combo').textContent='Seri 0';$('last').textContent='\u00a0';hpBar();
+  $('foe').textContent=train?'Antrenman':F.n;$('round').textContent=train?'':'Isınma';$('hp').hidden=!!train;$('combo').textContent='Seri 0';$('last').textContent='\u00a0';hpBar();
   show('play');phase('Hazır ol','msg');try{navigator.wakeLock?.request('screen').then(w=>{g.wake=w},()=>{})}catch{}
 }
 const hpBar=()=>{const k=Math.max(0,game.hp/game.max);for(const e of $('hp').children)e.style.transform=`scaleX(${k})`;const c=$('crack');if(c)[...c.children].forEach((e,i)=>e.setAttribute('opacity',k<1-.2*(i+1)?1:0))};
@@ -257,26 +274,46 @@ function tick(){
   const g=game;if(!g||g.over)return;const now=ctx.currentTime;
   while(g.i<g.ev.length&&g.ev[g.i][0]<now+.2){const[t,f]=g.ev[g.i++];if(t>now-.05)f(Math.max(t,now))}
   const s=g.segs.find(s=>now<s.t1);
-  if(s&&s!==g.seg){g.seg=s;if(s.label)phase(s.label,'msg');$('sub').textContent=s.sub;if(s.voice)say(s.voice);if(s.rnd)$('round').textContent=s.rnd+'. raunt';
-    $('beats').innerHTML=Array.from({length:4},(_,i)=>`<i class="${s.pat.includes(i)?(s.type==='duck'?'dk':'on'):''}"></i>`).join('')}
-  if(!g.done&&now>g.calEnd+.3){g.done=true;if(!calibrate(g)){stop();fail('Yumrukları yakalayamadım',g.cal.length?`Isınmada ${g.cal.length} yumruk algıladım, zile denk gelen en az 2 tane gerekiyordu. Tıklarda bekle, zil çalınca bir kez sertçe vur.`:'Isınmada hiç yumruk algılamadım. Kolunu öne doğru hızla uzat ve sonunda sertçe durdur.');return}}
+  if(s&&s!==g.seg){g.seg=s;if(g.done&&s.hand!==g.hnow){g.hnow=s.hand;g.base=g.bs[s.hand];g.thr=Math.max(11,g.base*.4)}if(s.label)phase(s.label,'msg');$('sub').textContent=s.sub;if(s.voice)say(s.voice);if(s.rnd)$('round').textContent=s.rnd+'. raunt';
+    $('beats').innerHTML=Array.from({length:4},(_,i)=>`<i class="${s.pat.includes(i)?(s.type==='duck'?'dk':'on'):''}">${ic(s.ty[s.pat.indexOf(i)])}</i>`).join('')}
+  if(!g.done&&now>g.calEnd+.3){g.done=true;if(g.train){stop();learn(g);return}if(!calibrate(g)){stop();fail('Yumrukları yakalayamadım',g.cal.length?`Isınmada ${g.cal.length} yumruk algıladım, zile denk gelen en az 2 tane gerekiyordu. Tıklarda bekle, zil çalınca bir kez sertçe vur.`:'Isınmada hiç yumruk algılamadım. Kolunu öne doğru hızla uzat ve sonunda sertçe durdur.');return}}
   for(const x of g.tg)if(!x.hit&&!x.miss&&now>x.t+.6){x.miss=1;if(g.combo>4)cheer(now,.7,.1);g.combo=0;$('combo').textContent='Seri 0';word('Kaçtı')}
   for(const d of g.dg)if(d.ok==null&&now>d.t+.5){dodge(g,d)}
   if(now>g.end)finish(g,false)}
 function dodge(g,d){
   const v=g.vb.filter(x=>x[0]>d.t-.5&&x[0]<d.t+.45).map(x=>x[1]);d.rg=v.length?Math.max(...v)-Math.min(...v):0;d.ok=mode==='tap'?!!d.tap:d.rg>3.5;
   const now=ctx.currentTime;
-  if(d.ok){g.x2=d.t;save('egildi',1);word('Sıyrıldın, çift hasar!');cheer(now,.8,.2);$('beats').children[3]?.classList.add('ok');const i=g.segs.indexOf(d.seg),n=g.segs[i+1];for(const x of g.tg)if(x.seg===n)x.x2=1}
-  else{g.combo=0;$('combo').textContent='Seri 0';g.hp=Math.min(g.max,g.hp+g.max*.05);hpBar();word('Yumruk yedin');smack(now,0);shake=1}}
+  if(d.ok){g.x2=d.t;save('egildi',1);word('Sıyrıldın, çift hasar!');cheer(now,.8,.2);$('beats').children[3]?.classList.add('ok');const i=g.segs.indexOf(d.seg),n=g.segs.find((s,j)=>j>i&&s.type==='hit');for(const x of g.tg)if(x.seg===n)x.x2=1}
+  else{d.ok=false;g.combo=0;$('combo').textContent='Seri 0';g.hp=Math.min(g.max,g.hp+g.max*.05);hpBar();word('Yumruk yedin');smack(now,0);shake=1}}
 function calibrate(g){
-  const e=[],p=[];g.calT.forEach(t=>{let b=null;for(const h of g.cal)if(Math.abs(h.tm-t)<.45&&(!b||Math.abs(h.tm-t)<Math.abs(b.tm-t)))b=h;if(b){e.push(b.tm-t);p.push(b.pk)}});
+  const e=[],p=[];g.calT.forEach(({t})=>{let b=null;for(const h of g.cal)if(Math.abs(h.tm-t)<.45&&(!b||Math.abs(h.tm-t)<Math.abs(b.tm-t)))b=h;if(b){e.push(b.tm-t);p.push(b.pk)}});
   if(e.length<2)return false;
-  g.off=g.off0=Math.max(-.15,Math.min(.2,med(e)));g.base=med(p);g.thr=Math.max(11,g.base*.4);save('ayar',1);return true}
+  g.off=g.off0=Math.max(-.15,Math.min(.2,med(e)));g.base=med(p);g.thr=Math.max(11,g.base*.4);g.base0=g.base;g.bs=[g.base,g.base*.85];g.hnow=0;save('ayar',1);return true}
 function finish(g,ko){
   g.over=true;g.koR=ko?g.seg?.rnd||3:0;const t=ctx.currentTime;g.duck.gain.cancelScheduledValues(t);g.duck.gain.setValueAtTime(g.duck.gain.value,t);g.duck.gain.linearRampToValueAtTime(0,t+.25);g.fx.gain.setValueAtTime(1,t);
   if(ko){dead=true;smack(t,2);grunt(t+.05,true);tone(t,90,28,1.1,1,'sine',out);smack(t+1.05,2);cheer(t+.1,3.6,.75);for(let i=0;i<5;i++)bell(t+1.3+i*.17,.7);setTimeout(()=>{if(game===g)say('Nakavt!')},700);phase('Nakavt!','v')}
   else{for(let i=0;i<3;i++)bell(t+i*.2,.8);cheer(t,1.6,.25);say('Süre doldu.');phase('Süre doldu','msg')}
   $('sub').textContent='\u00a0';g.ko=setTimeout(()=>{if(game===g){stop();result(g)}},ko?3300:1900)}
+
+/* ---------- yumruk türü ---------- */
+// 13 özellik: yola çıkış yönü, yumruğun başında ve sonunda telefonun duruşu, bilek dönüşü, yukarı-aşağı pay
+const mirror=v=>v.map((x,i)=>[0,3,6,10,11].includes(i)?-x:x); // öbür el, aynadaki görüntüsü
+function feat(g,tm){
+  const w=g.buf.filter(x=>x.t>tm-.24&&x.t<tm-.02),unit=v=>{const n=Math.hypot(...v)||1;return v.map(x=>x/n)};if(w.length<4)return null;
+  const im=[0,0,0],ro=[0,0,0];let up=0,pt=w[0].t;for(const x of w){const dt=Math.min(.05,x.t-pt);pt=x.t;const u=unit(x.g);for(let i=0;i<3;i++){im[i]+=x.a[i]*dt;ro[i]+=x.r[i]*dt;up+=x.a[i]*u[i]*dt}}
+  const n=Math.hypot(...im)||1;return[...im.map(x=>x/n),...unit(w[0].g),...unit(w[w.length-1].g),...ro.map(x=>x/60),up/n]}
+const mean=L=>L[0].map((_,i)=>L.reduce((s,v)=>s+v[i],0)/L.length);
+const dist=(v,m,sd)=>v.reduce((s,x,i)=>s+((x-m[i])/sd[i])**2,0)/v.length;
+const nearest=(v,mu,sd)=>{const q=Object.keys(mu).map(k=>[dist(v,mu[k],sd),k]).sort((a,b)=>a[0]-b[0]);return{k:q[0][1],d:q[0][0],of:Object.fromEntries(q.map(([d,k])=>[k,d]))}};
+function fit(S){const mu={},K=Object.keys(S);for(const k of K)mu[k]=mean(S[k]);let n=0;const v=mu[K[0]].map(()=>0);for(const k of K)for(const x of S[k]){n++;x.forEach((y,i)=>v[i]+=(y-mu[k][i])**2)}return{mu,sd:v.map(x=>Math.max(.18,Math.sqrt(x/Math.max(1,n-K.length))))}}
+function learn(g){
+  const S={d:[],k:[],a:[]};for(const c of g.calT){let b=null;for(const h of g.cal)if(h.f&&Math.abs(h.tm-c.t)<.5&&(!b||Math.abs(h.tm-c.t)<Math.abs(b.tm-c.t)))b=h;if(b)S[c.ty].push(b.f)}
+  const few=Object.keys(S).filter(k=>S[k].length<4);
+  if(few.length){fail('Biraz eksik kaldı',`${few.map(k=>TY[k].n).join(' ve ')} için yeterince yumruk yakalayamadım. Her zilde bir kez, hızlı ve net vur.`,'Yeniden öğret',()=>start(true));return}
+  const acc={};for(const k of Object.keys(S)){let ok=0;S[k].forEach((x,i)=>{const T={...S,[k]:S[k].filter((_,j)=>j!==i)},m=fit(T);if(nearest(x,m.mu,m.sd).k===k)ok++});acc[k]=[ok,S[k].length]}
+  const m=fit(S),weak=Object.keys(acc).filter(k=>acc[k][0]/acc[k][1]<.7);save('model',{...m,acc});menu();
+  const line=Object.keys(acc).map(k=>`${TY[k].n} ${acc[k][0]}/${acc[k][1]}`).join(', ');
+  fail(weak.length?'Bir kısmını tanıdım':'Yumruklarını tanıdım',`Doğru ayırdığım: ${line}. `+(weak.length?`${weak.map(k=>TY[k].n).join(' ve ')} karışabiliyor, maçta onu yanlış saymayacağım. İstersen daha belirgin atarak yeniden öğret.`:'Maçta söylenen yumruğu atarsan tam hasar verirsin.'),'Maça başla',()=>start())}
 
 /* ---------- yumruk algılama ---------- */
 let det={p:null,armed:true,last:-9},grav=null,vl=0;
@@ -287,46 +324,54 @@ addEventListener('devicemotion',e=>{
   samples++;const g=game;if(!g||g.over||mode!=='motion')return;
   const lag=performance.now()-e.timeStamp,t=ctx.currentTime-(lag>0&&lag<200?lag/1000:0),gm=gr?Math.hypot(...gr):0;
   vl+=((gm>2?(x[0]*gr[0]+x[1]*gr[1]+x[2]*gr[2])/gm:0)-vl)*.25;g.vb.push([t,vl]);if(g.vb.length>160)g.vb.shift();
+  const q=e.rotationRate||{};g.buf.push({t,a:x,g:gr||[0,0,0],r:[q.beta||0,q.gamma||0,q.alpha||0]});if(g.buf.length>90)g.buf.shift();
   feed(t,Math.hypot(...x))});
 function feed(t,m){
   const d=det,g=game,thr=g.thr;
   if(!d.p){if(m<thr*.7)d.armed=true;if(m>thr&&d.armed&&t-d.last>.28){d.p={t,tm:t,on:t,pk:m};d.armed=false}else return}
   const p=d.p;if(m>p.pk){p.pk=m;p.tm=t}
+  // gerçek darbe beklenenden erken geldiyse sesi öne al
+  if(p.src&&p.at>t+.03&&p.pk>(g.base||1e9)*.8&&m<p.pk*.75){const now=ctx.currentTime;if(p.at>now+.02){try{p.src.stop()}catch{}p.at=now;smack(now,p.lv,p.ty);p.src=null}}
   if(!p.fired&&(m>(g.base||0)*.5||t-p.on>.1)){p.fired=true;launch(p,t)}
   if((t-p.tm>.12&&t-p.on>.14)||t-p.on>.5){d.last=p.tm;d.p=null;land(p)}}
-// Yumruk yola çıkınca: zil birazdan çalacaksa ses tam zile oturur, geçtiyse hemen çalar
+// Yumruk yola çıkınca darbenin anını tahmin eder: zile yakınsa ses zile oturur, değilse tahmin edilen ana
 function launch(p,t){
-  const g=game,now=ctx.currentTime;let b=null;
-  if(g.seg?.type==='duck')return;
-  for(const T of [...g.calT.map(c=>({t:c,c:1})),...g.tg])if(T.t-t<.24&&T.t-t>-.32&&!g['s'+T.t]&&(!b||Math.abs(T.t-t)<Math.abs(b.t-t)))b=T;
-  if(!b){whiff(now);return}
-  g['s'+b.t]=1;const at=Math.max(now,b.t),lv=b.c?1:b.x2||g.combo>=12?2:1;smack(at,lv);setTimeout(()=>{if(game===g)impact(lv===2?1.15:.85,lv)},(at-now)*1000)}
+  const g=game,now=ctx.currentTime;let b=null;if(g.seg?.type==='duck')return;
+  for(const T of[...g.calT,...g.tg])if(T.t-t<.26&&T.t-t>-.32&&!T.snd&&(!b||Math.abs(T.t-t)<Math.abs(b.t-t)))b=T;
+  if(!b){if(g.seg?.type==='hit')whiff(now);return}
+  b.snd=1;const late=Math.min(.06,ctx.outputLatency||.02),pred=mode==='tap'||p.pk>(g.base||1e9)*.9?now:p.on+g.dur-late,at=Math.max(now,Math.abs(pred-b.t)<.07?b.t:pred);
+  p.lv=b.c?1:b.x2||g.combo>=12?2:1;p.ty=b.ty;p.at=at;p.src=smack(at,p.lv,b.ty);setTimeout(()=>{if(game===g)impact(p.lv===2?1.15:.85,p.lv,b.ty)},(at-now)*1000)}
 // Yumruk bitince: en sert anına göre puan ve hasar
 function land(p){
   const g=game;if(!g||g.over)return;
+  p.f=mode==='motion'?feat(g,p.tm):null;g.dur+=.2*(Math.max(.05,Math.min(.22,p.tm-p.on))-g.dur);
   if(p.tm<g.calEnd+.25){g.cal.push(p);word(mode==='motion'?nf(p.pk/G,1)+' g':'');return}
   const t=p.tm-g.off,pw=p.pk/g.base;let b=null;
   for(const x of g.tg)if(!x.hit&&Math.abs(t-x.t)<=.3&&(!b||Math.abs(t-x.t)<Math.abs(t-b.t)))b=x;
   if(!b){if(g.seg?.type!=='duck')g.extra++;return}
   const err=t-b.t,a=Math.abs(err),q=a<=.07?2:a<=.14?1:0;b.hit=p;b.err=err;g.off+=.15*Math.max(-.12,Math.min(.12,err));
-  const now=ctx.currentTime;if(!g['s'+b.t]){g['s'+b.t]=1;smack(now,0);impact(.6,1)}
-  g.combo++;g.best=Math.max(g.best,g.combo);const d=dmg(q,pw,g.combo,b.x2);g.hp-=d;hpBar();
+  const now=ctx.currentTime;if(!b.snd){b.snd=1;smack(now,0,b.ty);impact(.6,1,b.ty)}
+  // tür: yalnız güvenle ayırabildiğimiz yanlışlar sayılır
+  let wrong=false;const h=b.seg.hand;b.pw=pw;if(p.f&&g.mu&&b.ty!=='x'){const c=nearest(p.f,g.mu[h],g.model.sd),A=g.model.acc[b.ty];b.got=c.k;
+    if(c.k!==b.ty&&A[0]/A[1]>=.7&&c.of[b.ty]>c.d*1.6)wrong=true;else{const m=g.mu[h][b.ty];for(let i=0;i<m.length;i++)m[i]+=(h?.25:.08)*(p.f[i]-m[i])}}
+  b.wrong=wrong;if(h){g.bs[1]+=.2*(p.pk-g.bs[1]);if(g.hnow===1){g.base=g.bs[1];g.thr=Math.max(11,g.base*.4)}}
+  g.combo++;g.best=Math.max(g.best,g.combo);const d=dmg(q,pw,g.combo,b.x2)*(wrong?.4:1);g.hp-=d;hpBar();
   grunt(now,b.x2||pw>1.15);if(pw>1.25||g.combo%8===0)cheer(now,.9,.22);
   g.cr.gain.setTargetAtTime(.03+.09*Math.min(1,g.combo/16)+.06*(1-g.hp/g.max),now,.4);
-  $('beats').children[b.b]?.classList.add('ok');$('combo').textContent='Seri '+g.combo;word((q===2?'Tam!':err<0?'Erken':'Geç')+(mode==='motion'?' '+nf(p.pk/G,1)+' g':''));
+  $('beats').children[b.b]?.classList.add('ok');$('combo').textContent='Seri '+g.combo;word((wrong?TY[b.ty].n+' lazımdı':q===2?'Tam!':err<0?'Erken':'Geç')+(mode==='motion'?' '+nf(p.pk/G,1)+' g':''));
   pop(Math.max(1,Math.round(d/g.max*100)),b.x2);if(g.hp<=0)finish(g,true)}
 
 /* ---------- görüntü ---------- */
-let ang=0,vel=0,push=0,hurt=0,flash=0,side=1,prevT=0,atk=0,fall=0,dead=false,shake=0,dm=0;
+let ang=0,vel=0,push=0,hurt=0,flash=0,side=1,prevT=0,atk=0,fall=0,lift=0,dead=false,shake=0,dm=0;
 const SP=Array.from({length:10},()=>({x:0,y:0,vx:0,vy:0,l:0}));$('sparks').innerHTML=SP.map((_,i)=>`<path d="M0-13L4-4 13 0 4 4 0 13-4 4-13 0-4-4z" fill="${i%2?'#fffdf5':'#d8182b'}" stroke="#17120a" stroke-width="3" opacity="0"/>`).join('');
-function impact(pw,lv){side=-side;vel+=side*(190+150*pw)*(calm?.2:1);push=1;hurt=.34;flash=1;if(lv===2&&!calm)shake=1;const b=$('burst');b.dataset.x=200-side*78;b.dataset.s=.34+.34*pw;
+function impact(pw,lv,ty){side=-side;vel+=side*(190+150*pw)*(ty==='k'?1.7:ty==='a'?.4:1)*(calm?.2:1);push=1;lift=ty==='a'?1:0;hurt=.34;flash=1;if(lv===2&&!calm)shake=1;const b=$('burst');b.dataset.x=200-side*78;b.dataset.s=.34+.34*pw;
   if(!calm)for(let i=0;i<(lv===2?10:6);i++){const a=Math.random()*6.28,v=150+Math.random()*260*pw;Object.assign(SP[i],{x:200-side*70,y:180,vx:Math.cos(a)*v,vy:Math.sin(a)*v-90,l:1})}}
 function pop(n,x2){const e=$('dmg');e.textContent='-'+n;e.setAttribute('fill',x2?'#ffd21f':'#fffdf5');e.setAttribute('x',200+side*70);dm=1}
 function pose(now=0,beat=0){
   const h=$('head');if(!h)return;const bob=calm?0:Math.abs(Math.sin(beat*Math.PI))*7;
   const fy=dead?Math.min(1,fall*fall*1.1):0;
   $('man').setAttribute('transform',`translate(0 ${(bob+fy*125).toFixed(1)}) rotate(${(fy*17*side).toFixed(1)} 200 400)`);
-  h.setAttribute('transform',`translate(${(ang*1.1).toFixed(1)} ${(push*-6).toFixed(1)}) rotate(${(ang*.8).toFixed(1)} 200 262) translate(200 180) scale(${(1-push*.07).toFixed(3)} ${(1+push*.04).toFixed(3)}) translate(-200 -180)`);
+  h.setAttribute('transform',`translate(${(ang*1.1).toFixed(1)} ${(push*(lift?-34:-6)).toFixed(1)}) rotate(${(ang*.8).toFixed(1)} 200 262) translate(200 180) scale(${(1-push*.07).toFixed(3)} ${(1+push*.04).toFixed(3)}) translate(-200 -180)`);
   $('torso').setAttribute('transform',`translate(${(ang*.35).toFixed(1)} 0)`);
   const k=Math.sin(Math.min(1,atk)*Math.PI),o=hurt>0?16:0;
   $('gl').setAttribute('transform',`translate(${-o} ${o+bob*.6})`);
@@ -343,7 +388,7 @@ function draw(ts){
   SP.forEach((p,i)=>{const n=$('sparks').children[i];if(p.l<=0){n.setAttribute('opacity',0);return}p.l-=dt*2;p.vy+=620*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;n.setAttribute('opacity',p.l>0?1:0);n.setAttribute('transform',`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${(p.l*300).toFixed(0)})`)});
   const c=$('near');let near=0;
   if(g?.seg&&!g.over){const s=g.seg,k=Math.floor((now-s.t0)/g.B);
-    if(s.pat.length){if(k>=0&&k<4){const v=s.pat.includes(k);phase(v?(s.type==='duck'?'Eğil!':'Vur!'):String(s.pat[0]-k),v?(s.type==='duck'?'d':'v'):'')}
+    if(s.pat.length){if(k>=0&&k<4){const v=s.pat.includes(k);if(v||s.pat.some(p=>p>k))phase(v?(s.type==='duck'?'Eğil!':TY[s.ty[s.pat.indexOf(k)]].n+'!'):String((s.pat.find(p=>p>k)??k)-k),v?(s.type==='duck'?'d':'v'):'')}
       const nx=s.pat.map(b=>s.t0+b*g.B).find(x=>x>now);if(nx&&nx-now<3*g.B){near=1;c.setAttribute('stroke',s.type==='duck'?'#1746b8':'#17120a');c.setAttribute('r',(74+(nx-now)/g.B*40).toFixed(1))}}
     [...$('beats').children].forEach((e,i)=>e.classList.toggle('now',s.pat.length>0&&i===k))}
   c.setAttribute('opacity',near);requestAnimationFrame(draw)}
@@ -352,7 +397,7 @@ function draw(ts){
 let report='',fun='';
 function result(g){
   const seen=g.tg.filter(x=>x.hit||x.miss),n=seen.length||1,hit=seen.filter(x=>x.hit),motion=mode==='motion',peaks=hit.map(x=>x.hit.pk/G),ko=g.koR,F=g.F;
-  const pts=x=>{const a=Math.abs(x.err),tm=a<=.05?1:Math.max(.25,1-(a-.05)/.2),s=motion?Math.min(1,x.hit.pk/(g.base*1.1)):1;return tm*60+s*40};
+  const pts=x=>{const a=Math.abs(x.err),tm=a<=.05?1:Math.max(.25,1-(a-.05)/.2),s=motion?Math.min(1,x.pw/1.1):1;return(tm*60+s*40)*(x.wrong?.5:1)};
   const score=Math.round(hit.reduce((s,x)=>s+pts(x),0)/n),ms=hit.length?hit.reduce((s,x)=>s+Math.abs(x.err),0)/hit.length*1000:0,tam=hit.filter(x=>Math.abs(x.err)<=.07).length,left=Math.max(1,Math.round(g.hp/g.max*100)),dk=g.dg.filter(d=>d.ok!=null),dok=dk.filter(d=>d.ok).length;
   const open=load('acik',0),last=foe===2,fresh=ko&&!last&&foe+1>open;
   if(ko){if(!last)save('acik',Math.max(open,foe+1));const b=load('enhizli',{});b[foe]=Math.min(b[foe]||9,ko);save('enhizli',b)}
@@ -361,19 +406,20 @@ function result(g){
   const nxt=ko&&!last?foe+1:foe;$('again2').textContent=ko?(last?'Tekrar dövüş':`${FOES[nxt].n} ile dövüş`):'Rövanş';$('again2').dataset.i=nxt;
   const f=[['Puan',score],['En uzun seri',g.best],['Tutturduğun vuruş',`${hit.length} / ${seen.length}`],['Tam zamanında',tam],['Ortalama sapma',hit.length?nf(ms)+' ms':'yok'],['Sıyrıldığın yumruk',`${dok} / ${dk.length}`]];
   if(motion)f.push(['Ortalama sertlik',nf(peaks.reduce((a,b)=>a+b,0)/(peaks.length||1),1)+' g'],['En sert yumruk',nf(Math.max(0,...peaks),1)+' g']);
+  const ty=hit.filter(x=>x.got),rt=(L)=>`${L.filter(x=>x.got===x.ty).length} / ${L.length}`;if(ty.length)f.push(['Doğru yumruk',`${ty.filter(x=>!x.wrong).length} / ${ty.length}`]);
   $('figs').innerHTML=f.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
-  $('plot').innerHTML='<span style="top:6px">Erken</span><span style="bottom:6px">Geç</span>'+seen.map((x,i)=>{const l=4+92*i/Math.max(1,n-1);if(!x.hit)return`<i class="miss" style="left:${l}%;top:50%"></i>`;const d=motion?7+8*Math.min(1.3,x.hit.pk/g.base):11;return`<i style="left:${l}%;top:${50+x.err*150}%;width:${d}px;height:${d}px"></i>`}).join('');
+  $('plot').innerHTML='<span style="top:6px">Erken</span><span style="bottom:6px">Geç</span>'+seen.map((x,i)=>{const l=4+92*i/Math.max(1,n-1);if(!x.hit)return`<i class="miss" style="left:${l}%;top:50%"></i>`;const d=motion?7+8*Math.min(1.3,x.pw):11;return`<i style="left:${l}%;top:${50+x.err*150}%;width:${d}px;height:${d}px"></i>`}).join('');
   $('plotnote').textContent=`Soldan sağa tüm vuruşların. Çizgiye yakın olan tam zamanında${motion?', büyük nokta daha sert':''}. İçi boş olan kaçırdığın.`;
-  report=['Ritim boksu sonucu (maç)',`Rakip: ${F.n}, ${ko?ko+'. rauntta nakavt':'kalan can %'+left}`,`Mod: ${motion?'sensör':'dokunma'}`,...f.map(([a,b])=>`${a}: ${b}`),`Hedefsiz yumruk: ${g.extra}`,`Gecikme, ısınmada: ${nf(g.off0*1000)} ms, sonda: ${nf(g.off*1000)} ms`,motion?`Zile göre en sert an (ms): ${seen.map(x=>x.hit?Math.round((x.hit.tm-x.t)*1000):'x').join(' ')}`:'',motion?`Yola çıkıştan en sert ana (ms): ${hit.map(x=>Math.round((x.hit.tm-x.hit.on)*1000)).join(' ')}`:'',motion&&dk.length?`Eğilme hareketi: ${dk.map(d=>nf(d.rg,1)).join(' ')}`:'',motion?`Isınma sertliği: ${nf(g.base/G,1)} g, eşik: ${nf(g.thr/G,1)} g`:''].filter(Boolean).join('\n');
+  report=['Ritim boksu sonucu (maç)',`Rakip: ${F.n}, ${ko?ko+'. rauntta nakavt':'kalan can %'+left}`,`Mod: ${motion?'sensör':'dokunma'}`,...f.map(([a,b])=>`${a}: ${b}`),`Hedefsiz yumruk: ${g.extra}`,`Gecikme, ısınmada: ${nf(g.off0*1000)} ms, sonda: ${nf(g.off*1000)} ms`,motion?`Zile göre en sert an (ms): ${seen.map(x=>x.hit?Math.round((x.hit.tm-x.t)*1000):'x').join(' ')}`:'',motion?`Yola çıkıştan en sert ana (ms): ${hit.map(x=>Math.round((x.hit.tm-x.hit.on)*1000)).join(' ')}`:'',ty.length?`Tür tanıma, güçlü el: ${rt(ty.filter(x=>!x.seg.hand))}, öbür el: ${rt(ty.filter(x=>x.seg.hand))}`:'',ty.length?`İstenen>algılanan: ${ty.map(x=>(x.seg.hand?'*':'')+x.ty+'>'+x.got).join(' ')}`:'',g.model?`Antrenmanda ayırma: ${Object.entries(g.model.acc).map(([k,a])=>TY[k].n+' '+a.join('/')).join(', ')}`:'',motion&&dk.length?`Eğilme hareketi: ${dk.map(d=>nf(d.rg,1)).join(' ')}`:'',motion?`Isınma sertliği: ${nf(g.base0/G,1)} g, öbür el: ${nf(g.bs[1]/G,1)} g`:''].filter(Boolean).join('\n');
   fun='';document.querySelectorAll('#fun button').forEach(b=>b.setAttribute('aria-pressed','false'));$('copy').textContent='Sonucu kopyala';
   if(!ko)dead=false;show('res')}
-function fail(a,b){$('ft').textContent=a;$('fp').textContent=b;show('fail')}
+let act=null;function fail(a,b,c='Tekrar dene',f=null){$('ft').textContent=a;$('fp').textContent=b;$('again1').textContent=c;act=f;$('tap2').textContent=f?'Ana ekran':'Dokunarak dene';show('fail')}
 
 /* ---------- düğmeler ---------- */
 const DENIED='Hareket izni reddedilmiş görünüyor. Safari sekmesini tamamen kapat, sayfayı yeniden aç ve sorduğunda İzin Ver de.';
 const NO='Bu cihazdan hareket verisi gelmiyor. Telefonda, sayfayı başka bir uygulamanın içinden değil doğrudan Safari ya da Chrome ile aç.';
 let busy=false;
-async function start(){
+async function start(train){
   if(busy)return;busy=true;say(' ');
   try{
     mode='motion';const a=audio();
@@ -381,14 +427,16 @@ async function start(){
     if(P?.requestPermission){let ans='';try{ans=await P.requestPermission()}catch{}if(ans==='denied'){fail('Sensör izni gerekiyor',DENIED);return}}
     await a;samples=0;$('go').textContent='Sensör aranıyor';
     for(let i=0;i<15&&samples<3;i++)await new Promise(r=>setTimeout(r,100));
-    $('go').textContent='Maça başla';
+    goText();
     if(samples<3){fail('Sensöre ulaşamadım',NO);return}
-    dead=false;drawBoss(foe);begin();
-  }catch(e){$('go').textContent='Maça başla';stop();fail('Başlatamadım','Sayfayı yenileyip tekrar dene.')}
+    dead=false;const tr=train===true||!load('model',null);drawBoss(tr?0:foe);begin(tr);
+  }catch(e){goText();stop();fail('Başlatamadım','Sayfayı yenileyip tekrar dene.')}
   finally{busy=false}}
 async function startTap(){if(busy)return;mode='tap';say(' ');await audio();dead=false;drawBoss(foe);begin()}
-const home=()=>{dead=false;fall=0;menu();show('start')};
-$('go').onclick=start;$('tap').onclick=$('tap2').onclick=startTap;$('again1').onclick=$('home').onclick=home;
+const goText=()=>{$('go').textContent=load('model',null)?'Maça başla':'Önce yumruklarını öğret';$('teach').hidden=!load('model',null)};
+const home=()=>{dead=false;fall=0;menu();goText();show('start')};
+$('go').onclick=()=>start();$('teach').onclick=()=>start(true);$('tap').onclick=startTap;$('tap2').onclick=()=>act?home():startTap();$('again1').onclick=()=>act?act():home();$('home').onclick=home;
+$('types').innerHTML=['d','k','a'].map(k=>`<i>${ic(k)}${TY[k].n}<small>${{d:'öne',k:'yandan',a:'alttan'}[k]}</small></i>`).join('');
 $('again2').onclick=()=>{foe=+$('again2').dataset.i;save('rakip',foe);mode==='tap'?startTap():start()};
 const tapHit=()=>{const g=game;if(!g||g.over||mode!=='tap')return;const t=ctx.currentTime;if(g.seg?.type==='duck'){const d=g.dg.find(d=>d.seg===g.seg);if(d&&Math.abs(t-d.t)<.4)d.tap=1;return}const p={t,tm:t,on:t,pk:35,fired:true};launch(p,t);land(p)};
 $('pad').addEventListener('pointerdown',e=>{e.preventDefault();tapHit()});
@@ -398,7 +446,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&game){stop
 $('fun').onclick=e=>{const b=e.target.closest('button');if(!b)return;fun=b.dataset.f;document.querySelectorAll('#fun button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(report+(fun?`\nKeyif: ${fun}`:''));$('copy').textContent='Kopyalandı'}catch{$('copy').textContent='Kopyalanamadı, ekran görüntüsü al'}};
 self.ritim={get game(){return game},get now(){return ctx?.currentTime}};
-menu();requestAnimationFrame(draw);
+menu();goText();requestAnimationFrame(draw);
 }
 </script>
 </body>
