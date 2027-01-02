@@ -1,65 +1,57 @@
 {
-  "tarih": "2027-01-01",
+  "tarih": "2027-01-02",
   "maddeler": [
     {
-      "baslik": "Yılın son gününde iki yeni model: Grok 5 ve River-1-Base",
-      "metin": "Simon Willison'ın yazdığına göre iki ayrı laboratuvar 2026'nın son gününde birer model daha çıkardı. SpaceX cephesinden Grok 5 geldi; River-1-Base ise 2,66 trilyon parametreli ve ağırlıkları açık bir model olarak duyuruldu.",
+      "baslik": "Anthropic, Claude sohbet başlıklarını yanlışlıkla üçüncü tarafa iletti",
+      "metin": "The Verge'ün haberine göre Anthropic, sohbet başlıkları ile konum verilerini iki yıldan uzun süre dolandırıcılık önleme platformu Sift'e gönderdiğini açıkladı. Şirket bunun kasıtlı olmadığını söylüyor.",
       "linkler": [
         {
-          "ad": "Simon Willison",
-          "url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/"
+          "ad": "The Verge",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift"
+        }
+      ]
+    },
+    {
+      "baslik": "Plaud: Bir saldırgan özel ses kayıtlarına erişmiş olabilir",
+      "metin": "The Verge'ün aktardığına göre yapay zekalı ses kayıt cihazı üreticisi Plaud, olası bir veri sızıntısını duyurdu. Kayıtların yanı sıra metin dökümleri ve yapay zeka özetleri de ele geçirilmiş olabilir; cihazla kaydedilen herkesi ilgilendiriyor.",
+      "linkler": [
+        {
+          "ad": "The Verge",
+          "url": "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder"
+        }
+      ]
+    },
+    {
+      "baslik": "ABD'de birçok eyalette yeni yapay zeka ve sosyal medya yasaları",
+      "metin": "The Verge'ün derlemesine göre 1 Ocak'ta yürürlüğe giren kurallar çevrimiçi ruh sağlığı risklerini, artan enerji maliyetlerini ve yapay zekayla üretildiği belirtilmeyen deepfake'leri hedef alıyor.",
+      "linkler": [
+        {
+          "ad": "The Verge",
+          "url": "https://www.theverge.com/policy/1062472/state-tech-ai-laws-2027"
+        }
+      ]
+    },
+    {
+      "baslik": "İddia: Codex Desktop, analitik kapalıyken de kod farklarını gönderiyor",
+      "metin": "Codex'in GitHub sayfasında açılan bir hata kaydı, masaüstü uygulamasının analitik kapatılsa bile ham Git diff'lerini analitiğe ilettiğini öne sürüyor. Aracı kullanan ekiplerin takip etmesinde fayda var.",
+      "linkler": [
+        {
+          "ad": "GitHub kaydı",
+          "url": "https://github.com/openai/codex/issues/71902"
         },
         {
-          "ad": "SpaceX SI",
-          "url": "https://spacexsi.com/news/grok-5"
-        },
-        {
-          "ad": "River",
-          "url": "https://river.ai/river-1-base"
+          "ad": "Hacker News",
+          "url": "https://news.ycombinator.com/item?id=51143884"
         }
       ]
     },
     {
-      "baslik": "İddia: SpaceX, Grok'u geliştirirken gizlice Claude'u kullandı",
-      "metin": "Webrazzi'nin aktardığı iddiaya göre SpaceX, Grok'u geliştirmek için rakibi Anthropic'in modellerinden bir yılı aşkın süre gizlice yararlandı.",
+      "baslik": "Ürün: Yapay zeka ajanlarının kullanacağı ürün nasıl yapılır?",
+      "metin": "Product Growth yazarı Opus, Sonnet ve Haiku üzerinde 400'e yakın test yapmış. Yazı, ajanların kullanabildiği, tercih ettiği ve geri döndüğü bir ürünün nasıl geliştirileceğini anlatıyor.",
       "linkler": [
         {
-          "ad": "Webrazzi",
-          "url": "https://webrazzi.com/2026/12/31/spacexin-groku-egitmek-icin-gizlice-claudeu-kullandigi-ortaya-cikti/"
-        }
-      ]
-    },
-    {
-      "baslik": "Google'dan sonra Anthropic de siber saldırı girişimlerinin hedefi oldu",
-      "metin": "Webrazzi'nin Reuters'a dayandırdığı habere göre Anthropic, Gemini kodlarının çalınmasına benzer saldırı girişimleriyle karşılaştı.",
-      "linkler": [
-        {
-          "ad": "Webrazzi",
-          "url": "https://webrazzi.com/2026/12/31/anthropic-de-google-gibi-siber-saldirilarin-hedefi-oldu/"
-        }
-      ]
-    },
-    {
-      "baslik": "ABD, savaş ve terör üzerine tahmin piyasası bahislerini yasakladı",
-      "metin": "Yahoo Finance'in haberine göre savaş ve terörle bağlantılı tahmin piyasası sözleşmelerini yasaklayan düzenleme yasalaştı. Bu, ülkede bu alandaki ilk yasa.",
-      "linkler": [
-        {
-          "ad": "Yahoo Finance",
-          "url": "https://finance.yahoo.com/markets/article/us-enacts-first-law-regulating-prediction-market-bets-banning-contracts-tied-to-war-terrorism-203922227.html"
-        }
-      ]
-    },
-    {
-      "baslik": "Ürün: Sprint'i ajanların değil, insanların saatine göre planlayın",
-      "metin": "Scrum.org'daki iki yazı, yapay zeka ajanları gece boyunca iş bitirdiğinde ekipte nelerin değiştiğini ele alıyor. Biri sabah biriken işi kimin kontrol edeceğini soruyor, diğeri Daily Scrum'da neye bakılacağını anlatıyor.",
-      "linkler": [
-        {
-          "ad": "Scrum.org: Sabah kontrolü",
-          "url": "https://www.scrum.org/resources/blog/ai-works-all-night-who-checks-it-morning"
-        },
-        {
-          "ad": "Scrum.org: Daily Scrum",
-          "url": "https://www.scrum.org/resources/blog/daily-scrum-ai-agents-what-look-when-work-was-done-overnight"
+          "ad": "Product Growth",
+          "url": "https://www.news.aakashg.com/p/build-products-for-ai-agents"
         }
       ]
     }
